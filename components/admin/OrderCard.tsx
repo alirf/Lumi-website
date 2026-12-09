@@ -74,7 +74,7 @@ function PhaseHintBadges({
           className="flex items-center gap-1 rounded bg-primary/10 px-1.5 py-0.5 text-xs text-primary"
           data-testid="order-card-auto-advance-ready"
         >
-          <ArrowRight className="h-3 w-3 animate-pulse" />
+          <ArrowRight className="h-3 w-3 animate-pulse rtl:rotate-180" />
         </span>
       )}
     </>
@@ -148,13 +148,13 @@ export function OrderCard({ order, searchQuery }: OrderCardProps) {
     >
       {/* Phase color accent bar */}
       <div
-        className="absolute left-0 top-0 bottom-0 w-1"
+        className="absolute start-0 top-0 bottom-0 w-1"
         style={{ backgroundColor: order.phase.color }}
       />
       <Link
         href={`/admin/orders/${order.id}`}
         onClick={(e) => e.stopPropagation()}
-        className="block p-3 pl-[18px]"
+        className="block p-3 ps-[18px]"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="space-y-2">
