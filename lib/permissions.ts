@@ -19,7 +19,7 @@
 // client component and needs PERMISSIONS as a *value* to render its matrix.
 // The server-side guards live in lib/authz.ts.
 
-import type { FeatureKey } from "@/lib/features";
+import type { FeatureKey } from "./feature-types";
 
 /**
  * The seeded default role. A fixed id (rather than a cuid) so the migration,
