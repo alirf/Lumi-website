@@ -37,6 +37,11 @@ export const BRAND = "var(--brand-accent)";
 export const BRAND_DIM = "var(--brand-accent-dim)";
 export const BRAND_SOFT = "color-mix(in oklab, var(--brand-accent) 8%, transparent)";
 
+/** Persian calendars treat Friday as the weekend; DE/EN keep Sat-Sun. */
+export function isWeekendDay(date: Date, locale: string): boolean {
+  return locale === "fa" ? date.getDay() === 5 : date.getDay() === 0 || date.getDay() === 6;
+}
+
 /** hex + alpha → rgba() (design helper, kept for bar tints) */
 export function hexA(hex: string, a: number): string {
   const h = hex.replace("#", "");
