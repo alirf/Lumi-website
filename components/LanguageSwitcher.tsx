@@ -6,10 +6,10 @@ import { useTransition } from "react";
 import { setLocale } from "@/i18n/set-locale-action";
 import type { Locale } from "@/i18n/locale";
 
-const LANGUAGES: { locale: Locale; label: string; name: string }[] = [
-  { locale: "fa", label: "FA", name: "فارسی" },
-  { locale: "en", label: "EN", name: "English" },
-  { locale: "de", label: "DE", name: "Deutsch" },
+const LANGUAGES: { locale: Locale; label: string; ariaLabelKey: "switch_to_fa" | "switch_to_en" | "switch_to_de" }[] = [
+  { locale: "fa", label: "FA", ariaLabelKey: "switch_to_fa" },
+  { locale: "en", label: "EN", ariaLabelKey: "switch_to_en" },
+  { locale: "de", label: "DE", ariaLabelKey: "switch_to_de" },
 ];
 
 export function LanguageSwitcher() {
@@ -35,7 +35,8 @@ export function LanguageSwitcher() {
             type="button"
             onClick={() => choose(language.locale)}
             disabled={isPending}
-            aria-label={`Switch to ${language.name}`}
+            aria-label={t(language.ariaLabelKey)}
+            data-locale={language.locale}
             aria-pressed={locale === language.locale}
             lang={language.locale}
             className={`transition-colors disabled:opacity-50 hover:text-foreground ${locale === language.locale ? "font-semibold text-foreground" : ""}`}
