@@ -93,17 +93,17 @@ function fmtMoney(cents: number, locale: "en"): string {
   }).format(cents / 100);
 }
 
-function fmtDate(iso: string | null | undefined, locale: "de" | "en"): string {
+function fmtDate(iso: string | null | undefined, locale: "en"): string {
   if (!iso) return "";
-  return new Date(iso).toLocaleDateString(locale === "de" ? "de-DE" : "en-GB", {
+  return new Date(iso).toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
   });
 }
 
-function fmtQty(value: number, locale: "de" | "en"): string {
-  return new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-GB", {
+function fmtQty(value: number, locale: "en"): string {
+  return new Intl.NumberFormat("en-GB", {
     maximumFractionDigits: 3,
   }).format(value);
 }
