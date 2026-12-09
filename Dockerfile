@@ -11,7 +11,8 @@ COPY package*.json ./
 COPY prisma/schema.prisma ./prisma/schema.prisma
 
 # Reuse downloaded npm tarballs even when the dependency layer must be rebuilt.
-RUN --mount=type=cache,target=/root/.npm npm ci --legacy-peer-deps
+RUN --mount=type=cache,target=/root/.npm npm ci --legacy-peer-deps \
+    && sha256sum package-lock.json | cut -d ' ' -f 1 > node_modules/.package-lock.sha256
 
 # ─── builder ──────────────────────────────────────────────────────────────────
 FROM node:20-alpine AS builder
@@ -25,7 +26,9 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 RUN npx prisma generate
-RUN npm run build
+# Keep Next.js compiler cache across image rebuilds. Source changes still rebuild
+# the app, but Turbopack/Next can reuse cached compilation artifacts.
+RUN --mount=type=cache,id=lumi-next-cache,target=/app/.next/cache npm run build
 
 # Pre-compile seed.ts → seed.js (ts-node not available in slim runner)
 RUN node_modules/.bin/tsc --module commonjs --target ES2020 --esModuleInterop --skipLibCheck prisma/seed.ts
