@@ -636,15 +636,15 @@ export function JobDetailDialog({
             {/* Part search */}
             <div className="relative">
               <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
+                <Search className="absolute start-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
                 <Input
                   placeholder="Auftrag suchen, Teile hinzufügen..."
                   value={partSearch}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  className="text-sm pl-8"
+                  className="text-sm ps-8"
                 />
                 {searchLoading && (
-                  <Loader2 className="absolute right-2.5 top-2.5 h-3.5 w-3.5 animate-spin text-muted-foreground" />
+                  <Loader2 className="absolute end-2.5 top-2.5 h-3.5 w-3.5 animate-spin text-muted-foreground" />
                 )}
               </div>
               {searchResults.length > 0 && (
@@ -658,7 +658,7 @@ export function JobDetailDialog({
                       {order.parts.map((part) => (
                         <button
                           key={part.id}
-                          className="w-full flex items-center gap-2 px-4 py-1.5 text-left text-sm hover:bg-muted transition-colors"
+                          className="w-full flex items-center gap-2 px-4 py-1.5 text-start text-sm hover:bg-muted transition-colors"
                           disabled={addingPart}
                           onClick={() => handleAddPart(part.id)}
                         >
@@ -690,7 +690,7 @@ export function JobDetailDialog({
                   <p className="font-medium truncate">
                     {jp.orderPart.name}
                     {jp.orderPart.quantity > 1 && (
-                      <span className="ml-1.5 text-xs font-normal text-muted-foreground">× {jp.orderPart.quantity}</span>
+                      <span className="ms-1.5 text-xs font-normal text-muted-foreground">× {jp.orderPart.quantity}</span>
                     )}
                   </p>
                   <p className="text-xs text-muted-foreground truncate">
@@ -760,9 +760,9 @@ export function JobDetailDialog({
                 onClick={handleStlDownload}
               >
                 {downloadingStl ? (
-                  <Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" />
+                  <Loader2 className="h-3.5 w-3.5 me-2 animate-spin" />
                 ) : (
-                  <Download className="h-3.5 w-3.5 mr-2" />
+                  <Download className="h-3.5 w-3.5 me-2" />
                 )}
                 STL-Dateien herunterladen
               </Button>
@@ -773,9 +773,9 @@ export function JobDetailDialog({
                 onClick={handle3mfDownload}
               >
                 {downloadingOrca ? (
-                  <Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" />
+                  <Loader2 className="h-3.5 w-3.5 me-2 animate-spin" />
                 ) : (
-                  <Download className="h-3.5 w-3.5 mr-2" />
+                  <Download className="h-3.5 w-3.5 me-2" />
                 )}
                 OrcaSlicer-Projekt (.3mf)
               </Button>
@@ -839,9 +839,9 @@ export function JobDetailDialog({
               onClick={() => fileInputRef.current?.click()}
             >
               {uploadingFile ? (
-                <Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" />
+                <Loader2 className="h-3.5 w-3.5 me-2 animate-spin" />
               ) : (
-                <Upload className="h-3.5 w-3.5 mr-2" />
+                <Upload className="h-3.5 w-3.5 me-2" />
               )}
               Slicing-Datei hochladen (.gcode, .3mf, …)
             </Button>
@@ -873,9 +873,9 @@ export function JobDetailDialog({
                 data-testid="confirm-filament-change-btn"
               >
                 {confirmingChange ? (
-                  <Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" />
+                  <Loader2 className="h-3.5 w-3.5 me-2 animate-spin" />
                 ) : (
-                  <Repeat className="h-3.5 w-3.5 mr-2" />
+                  <Repeat className="h-3.5 w-3.5 me-2" />
                 )}
                 Wechsel erledigt
               </Button>
@@ -927,9 +927,9 @@ export function JobDetailDialog({
                 data-testid="dispatch-btn"
               >
                 {dispatching ? (
-                  <Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" />
+                  <Loader2 className="h-3.5 w-3.5 me-2 animate-spin" />
                 ) : (
-                  <Printer className="h-3.5 w-3.5 mr-2" />
+                  <Printer className="h-3.5 w-3.5 me-2" />
                 )}
                 An Drucker senden
               </Button>
@@ -1002,7 +1002,7 @@ export function JobDetailDialog({
               variant="ghost"
               size="icon"
               aria-label="Job löschen"
-              className="mr-auto h-8 w-8 text-destructive hover:text-destructive"
+              className="me-auto h-8 w-8 text-destructive hover:text-destructive"
               onClick={handleDelete}
             >
               <Trash2 className="h-4 w-4" />
@@ -1012,10 +1012,10 @@ export function JobDetailDialog({
             <Button
               variant="default"
               data-tutorial="druck-verifizieren"
-              className="mr-auto bg-orange-600 hover:bg-orange-700 text-white"
+              className="me-auto bg-orange-600 hover:bg-orange-700 text-white"
               onClick={() => setVerifyOpen(true)}
             >
-              <ShieldCheck className="h-4 w-4 mr-2" />
+              <ShieldCheck className="h-4 w-4 me-2" />
               Druck verifizieren
             </Button>
           )}
