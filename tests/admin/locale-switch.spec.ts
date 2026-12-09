@@ -8,8 +8,8 @@ test.describe("Locale switch — admin user", () => {
     await page.context().clearCookies();
     await page.goto("/auth/signin");
 
-    await page.getByLabel("Email").fill("admin@3dprinting.local");
-    await page.getByLabel("Password").fill("admin123");
+    await page.getByLabel("ایمیل").fill("admin@3dprinting.local");
+    await page.getByLabel("گذرواژه").fill("admin123");
     await page.getByRole("button", { name: /ورود/i }).click();
     await page.waitForURL("**/admin");
 
@@ -24,8 +24,8 @@ test.describe("Locale switch — admin user", () => {
     void seed;
     await page.context().clearCookies();
     await page.goto("/auth/signin");
-    await page.getByLabel("Email").fill("admin@3dprinting.local");
-    await page.getByLabel("Password").fill("admin123");
+    await page.getByLabel("ایمیل").fill("admin@3dprinting.local");
+    await page.getByLabel("گذرواژه").fill("admin123");
     await page.getByRole("button", { name: /ورود/i }).click();
     await page.waitForURL("**/admin");
 
