@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -62,6 +62,8 @@ export function AdminNav({ userRole, companyName = "3D Print CMS", logoUrl = nul
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const t = useTranslations("nav");
+  const locale = useLocale();
+  const isRtl = locale === "fa";
   const tutorial = useTutorial();
 
   const navSections: NavSection[] = [
@@ -133,7 +135,7 @@ export function AdminNav({ userRole, companyName = "3D Print CMS", logoUrl = nul
         <span className="font-semibold text-base leading-tight">{companyName}</span>
       </div>
 
-      <nav aria-label="Admin-Navigation" className="flex-1 px-3 py-4 overflow-y-auto">
+      <nav aria-label={t("knowledge_admin")} className="flex-1 px-3 py-4 overflow-y-auto">
         {navSections.map((section, sectionIndex) => {
           const visibleItems = section.items.filter(
             (item) =>
@@ -166,7 +168,7 @@ export function AdminNav({ userRole, companyName = "3D Print CMS", logoUrl = nul
                       >
                         {active && (
                           <span
-                            className="absolute left-0 top-1 bottom-1 w-[3px] rounded-full"
+                            className="absolute start-0 top-1 bottom-1 w-[3px] rounded-full"
                             style={{ backgroundColor: "var(--brand-accent)" }}
                           />
                         )}
@@ -221,7 +223,7 @@ export function AdminNav({ userRole, companyName = "3D Print CMS", logoUrl = nul
   return (
     <>
       {/* Mobile header bar */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-40 flex items-center gap-3 px-4 h-14 bg-card border-b">
+      <div className="md:hidden fixed top-0 inset-x-0 z-40 flex items-center gap-3 px-4 h-14 bg-card border-b">
         <Button variant="ghost" size="icon" onClick={() => setOpen(true)} aria-label={t("open_menu")}>
           <Menu className="h-5 w-5" />
         </Button>
@@ -229,15 +231,15 @@ export function AdminNav({ userRole, companyName = "3D Print CMS", logoUrl = nul
       </div>
 
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex flex-col w-64 min-h-screen bg-zinc-50/80 border-r">
+      <aside className="hidden md:flex flex-col w-64 min-h-screen bg-zinc-50/80 border-e">
         {navLinks()}
       </aside>
 
       {/* Mobile Sheet */}
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="left" className="w-64 p-0">
+        <SheetContent side={isRtl ? "right" : "left"} className="w-64 p-0">
           <VisuallyHidden>
-            <SheetTitle>Navigation</SheetTitle>
+            <SheetTitle>{t("open_menu")}</SheetTitle>
           </VisuallyHidden>
           <div className="flex flex-col h-full">
             {navLinks(() => setOpen(false))}
