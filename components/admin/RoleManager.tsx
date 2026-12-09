@@ -176,7 +176,7 @@ export function RoleManager({
           <p className="text-muted-foreground text-sm">{t("roles_desc")}</p>
         </div>
         <Button onClick={openCreate}>
-          <Plus className="h-4 w-4 mr-2" />
+          <Plus className="h-4 w-4 me-2" />
           {t("roles_add")}
         </Button>
       </div>
