@@ -9,11 +9,11 @@
 // same way RoleManager.tsx consumes lib/permissions.ts. The DB wrapper lives in
 // lib/landing/page.ts, the seed content in lib/landing/defaults.ts.
 //
-// Localized copy lives INSIDE data as { de, en }. Image paths and layout choices
+// Localized copy lives INSIDE data as { fa, en, de }. Image paths and layout choices
 // stay plain values, so they cannot drift apart between the two languages.
 
 import { z } from "zod";
-import type { Locale } from "@/i18n/locale";
+import { localeFallbacks, type Locale } from "@/i18n/locale";
 
 // ---------------------------------------------------------------------------
 // Localized strings
@@ -30,7 +30,7 @@ export type Localized = z.infer<typeof localized>;
 /** Resolve localized CMS copy using the shared locale fallback order. */
 export function pick(value: Localized | undefined, locale: Locale): string {
   if (!value) return "";
-  const fallbacks: Locale[] = locale === "fa" ? ["fa", "en", "de"] : locale === "en" ? ["en", "de", "fa"] : ["de", "en", "fa"];
+  const fallbacks = localeFallbacks(locale);
   for (const candidate of fallbacks) {
     const text = value[candidate];
     if (text?.trim()) return text;
@@ -276,10 +276,10 @@ export const BLOCK_DEFS: BlockDef[] = [
     defaults: () => ({
       background: "dark",
       eyebrow: emptyLocalized(),
-      headline1: { de: "Deine Idee.", en: "Your idea." },
-      headline2: { de: "Wir drucken sie.", en: "We print it." },
+      headline1: { fa: "ایده شما.", de: "Deine Idee.", en: "Your idea." },
+      headline2: { fa: "ما آن را چاپ می‌کنیم.", de: "Wir drucken sie.", en: "We print it." },
       subheadline: emptyLocalized(),
-      ctaLabel: { de: "Druckauftrag starten", en: "Start a print order" },
+      ctaLabel: { fa: "شروع سفارش چاپ", de: "Druckauftrag starten", en: "Start a print order" },
       ctaHref: "#order-form",
     }),
   },
@@ -290,12 +290,12 @@ export const BLOCK_DEFS: BlockDef[] = [
     defaults: () => ({
       background: "white",
       label: emptyLocalized(),
-      headline: { de: "Darum wir", en: "Why us" },
+      headline: { fa: "چرا ما؟", de: "Darum wir", en: "Why us" },
       items: [
         {
           icon: "Zap",
           tone: "accent",
-          title: { de: "Schnell gedruckt", en: "Printed fast" },
+          title: { fa: "چاپ سریع", de: "Schnell gedruckt", en: "Printed fast" },
           description: emptyLocalized(),
         },
       ],
@@ -308,11 +308,11 @@ export const BLOCK_DEFS: BlockDef[] = [
     defaults: () => ({
       background: "muted",
       label: emptyLocalized(),
-      headline: { de: "So funktioniert's", en: "How it works" },
+      headline: { fa: "مراحل کار", de: "So funktioniert's", en: "How it works" },
       items: [
-        { number: "01", title: { de: "Einreichen", en: "Submit" }, description: emptyLocalized() },
-        { number: "02", title: { de: "Wir drucken", en: "We print" }, description: emptyLocalized() },
-        { number: "03", title: { de: "Abholen", en: "Pick up" }, description: emptyLocalized() },
+        { number: "01", title: { fa: "ثبت سفارش", de: "Einreichen", en: "Submit" }, description: emptyLocalized() },
+        { number: "02", title: { fa: "چاپ توسط ما", de: "Wir drucken", en: "We print" }, description: emptyLocalized() },
+        { number: "03", title: { fa: "تحویل گرفتن", de: "Abholen", en: "Pick up" }, description: emptyLocalized() },
       ],
     }),
   },
@@ -325,7 +325,7 @@ export const BLOCK_DEFS: BlockDef[] = [
     defaults: () => ({
       background: "white",
       label: emptyLocalized(),
-      headline: { de: "Hast du eine Idee?", en: "Got an idea?" },
+      headline: { fa: "ایده‌ای دارید؟", de: "Hast du eine Idee?", en: "Got an idea?" },
       subheadline: emptyLocalized(),
     }),
   },
@@ -336,8 +336,8 @@ export const BLOCK_DEFS: BlockDef[] = [
     defaults: () => ({
       background: "white",
       label: emptyLocalized(),
-      headline: { de: "Überschrift", en: "Headline" },
-      body: { de: "Dein Text …", en: "" },
+      headline: { fa: "عنوان", de: "Überschrift", en: "Headline" },
+      body: { fa: "متن شما…", de: "Dein Text …", en: "" },
     }),
   },
   {
@@ -374,7 +374,7 @@ export const BLOCK_DEFS: BlockDef[] = [
     defaults: () => ({
       background: "white",
       label: emptyLocalized(),
-      headline: { de: "Galerie", en: "Gallery" },
+      headline: { fa: "گالری", de: "Galerie", en: "Gallery" },
       // One empty slot, not zero: it shows where the pictures go, and it is the
       // template ItemToolbar clones for every further entry.
       items: [{ image: "", alt: emptyLocalized(), caption: emptyLocalized() }],
@@ -386,9 +386,9 @@ export const BLOCK_DEFS: BlockDef[] = [
     icon: "MousePointerClick",
     defaults: () => ({
       background: "dark",
-      headline: { de: "Bereit?", en: "Ready?" },
+      headline: { fa: "آماده‌اید؟", de: "Bereit?", en: "Ready?" },
       subheadline: emptyLocalized(),
-      buttonLabel: { de: "Jetzt starten", en: "Get started" },
+      buttonLabel: { fa: "شروع کنید", de: "Jetzt starten", en: "Get started" },
       buttonHref: "#order-form",
     }),
   },
@@ -399,8 +399,8 @@ export const BLOCK_DEFS: BlockDef[] = [
     defaults: () => ({
       background: "muted",
       label: emptyLocalized(),
-      headline: { de: "Häufige Fragen", en: "Frequently asked questions" },
-      items: [{ question: { de: "Frage?", en: "" }, answer: { de: "Antwort.", en: "" } }],
+      headline: { fa: "پرسش‌های متداول", de: "Häufige Fragen", en: "Frequently asked questions" },
+      items: [{ question: { fa: "پرسش؟", de: "Frage?", en: "" }, answer: { fa: "پاسخ.", de: "Antwort.", en: "" } }],
     }),
   },
 ];
