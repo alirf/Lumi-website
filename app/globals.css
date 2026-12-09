@@ -4,6 +4,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Use the bundled Arabic-script family consistently throughout the Persian UI,
+   including components that explicitly request the Tailwind font-sans utility. */
+html[lang="fa"] {
+  --font-geist-sans: var(--font-noto-arabic), sans-serif;
+  font-family: var(--font-noto-arabic), sans-serif;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
