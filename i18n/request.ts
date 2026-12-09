@@ -26,7 +26,9 @@ function mergeMessages(target: MessageTree, source: MessageTree): MessageTree {
         { ...(current as MessageTree) },
         value as MessageTree,
       );
-    } else {
+    } else if (typeof value !== "string" || value.trim() !== "" || target[key] === undefined) {
+      // Treat an empty translation as missing so the next fallback dictionary
+      // remains visible instead of rendering a blank label.
       target[key] = value;
     }
   }
