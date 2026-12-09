@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Users,
   LayoutGrid,
@@ -138,6 +138,8 @@ interface LegendItem {
 
 export function PlanningView({ initialOrders, users, initialEvents, feedEvents }: PlanningViewProps) {
   const t = useTranslations("admin");
+  const locale = useLocale();
+  const weekStartsOn = locale === "fa" ? 6 : 1;
   const names = useDateNames();
   const today = useMemo(() => new Date(), []);
 
@@ -227,12 +229,12 @@ export function PlanningView({ initialOrders, users, initialEvents, feedEvents }
 
   const title = useMemo(() => {
     if (view === "timeline") {
-      const s = startOfWeek(focus);
+      const s = startOfWeek(focus, weekStartsOn);
       const en = addDays(s, 34);
       return `${s.getDate()}. ${names.monthShort(s.getMonth())} – ${en.getDate()}. ${names.monthShort(en.getMonth())} ${en.getFullYear()}`;
     }
     return `${names.monthLong(focus.getMonth())} ${focus.getFullYear()}`;
-  }, [view, focus, names]);
+  }, [view, focus, names, weekStartsOn]);
 
   const goOverdue = () => {
     setView("agenda");
