@@ -72,17 +72,17 @@ export function FileVersionGroup({
           <button
             type="button"
             onClick={() => onToggleExpand(groupKey)}
-            className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground ml-6 transition-colors"
+            className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground ms-6 transition-colors"
           >
             {isExpanded ? (
               <ChevronDown className="h-3 w-3" />
             ) : (
-              <ChevronRight className="h-3 w-3" />
+              <ChevronRight className="h-3 w-3 rtl:rotate-180" />
             )}
             Frühere Versionen ({older.length})
           </button>
           {isExpanded && (
-            <div className="space-y-3 border-l pl-3 ml-2">
+            <div className="space-y-3 border-s ps-3 ms-2">
               {older.map((f) => (
                 <FileListItem
                   key={f.id}
