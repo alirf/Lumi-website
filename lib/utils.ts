@@ -29,6 +29,7 @@ export function formatDateTime(date: Date | string, locale = "de-DE"): string {
 }
 
 export function localeToDateLocale(locale: string): string {
+  if (locale === "fa") return "fa-IR-u-ca-gregory-nu-arabext";
   return locale === "en" ? "en-GB" : "de-DE";
 }
 
