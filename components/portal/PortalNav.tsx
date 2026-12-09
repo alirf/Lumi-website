@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Printer, LogOut } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,7 @@ interface Props {
 
 export function PortalNav({ companyName, customerName }: Props) {
   const router = useRouter();
+  const t = useTranslations("nav");
 
   async function handleSignOut() {
     await fetch("/api/portal/auth/signout", { method: "POST" });
@@ -30,7 +32,7 @@ export function PortalNav({ companyName, customerName }: Props) {
           </Link>
           <span className="text-muted-foreground">/</span>
           <Link href="/portal" className="text-sm font-medium hover:text-primary transition-colors">
-            Mein Konto
+            {t("my_account")}
           </Link>
         </div>
 
@@ -39,16 +41,16 @@ export function PortalNav({ companyName, customerName }: Props) {
           {customerName ? (
             <>
               <span className="text-sm text-muted-foreground hidden sm:inline">
-                Hallo, {customerName}
+                {t("hello_customer", { name: customerName })}
               </span>
               <Button variant="ghost" size="sm" onClick={handleSignOut} className="gap-2">
                 <LogOut className="h-4 w-4" />
-                Abmelden
+                {t("signout")}
               </Button>
             </>
           ) : (
             <Link href="/portal/signin">
-              <Button size="sm">Anmelden</Button>
+              <Button size="sm">{t("signin")}</Button>
             </Link>
           )}
         </div>
