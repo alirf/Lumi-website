@@ -24,11 +24,11 @@ export function PortalNav({ companyName, customerName }: Props) {
 
   return (
     <nav className="border-b bg-background">
-      <div className="container mx-auto px-4 max-w-4xl py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+      <div className="container mx-auto flex flex-wrap items-center justify-between gap-3 px-3 py-3 sm:px-4 sm:py-4 max-w-4xl">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <Link href="/" className="flex min-w-0 items-center gap-2 hover:opacity-80 transition-opacity">
             <Printer className="h-5 w-5 text-primary" />
-            <span className="font-semibold">{companyName}</span>
+            <span className="max-w-[7rem] truncate font-semibold sm:max-w-none">{companyName}</span>
           </Link>
           <span className="text-muted-foreground">/</span>
           <Link href="/portal" className="text-sm font-medium hover:text-primary transition-colors">
@@ -36,7 +36,7 @@ export function PortalNav({ companyName, customerName }: Props) {
           </Link>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
           <LanguageSwitcher />
           {customerName ? (
             <>
