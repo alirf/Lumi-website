@@ -138,6 +138,7 @@ docker compose up --build
 ### اصلاحات اعمال‌شده پس از این لاگ
 
 - نوع `FeatureKey` از ماژول اجرایی `features.ts` به فایل مستقل و بدون وابستگی `feature-types.ts` منتقل شده تا کامپایل مستقل Seed به alias پروژه وابسته نباشد.
+- Dockerfile اکنون خروجی کامپایل‌شده `lib/permissions.js` را نیز به Image نهایی کپی می‌کند؛ فایل Seed در زمان اجرا به آن نیاز دارد.
 - نسخه `@react-three/fiber` به خط 9 و `@react-three/drei` به خط 10 ارتقا داده شده‌اند تا با React 19 سازگار باشند.
 - Lockfile هنوز باید روی محیط محلی با `npm install` بازتولید و سپس دوباره با `npm ci` بررسی شود.
 
