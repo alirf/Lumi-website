@@ -88,13 +88,13 @@ export function ProjectCard({ project }: { project: ProjectCardProject }) {
     >
       {/* Phase color accent bar */}
       <div
-        className="absolute left-0 top-0 bottom-0 w-1"
+        className="absolute start-0 top-0 bottom-0 w-1"
         style={{ backgroundColor: project.projectPhase.color }}
       />
       <Link
         href={`/admin/projects/${project.id}`}
         onClick={(e) => e.stopPropagation()}
-        className="block p-3 pl-[18px]"
+        className="block p-3 ps-[18px]"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="space-y-2">
