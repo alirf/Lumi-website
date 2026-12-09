@@ -1295,7 +1295,7 @@ export function JobTimeline({ machines, jobs, attendance, onJobCreated, onJobUpd
                       >
                         {hitsDowntime && <span className="me-0.5" title="Maschine im Ausfall">⚠</span>}
                         {!hitsDowntime && needsFilamentChange && (
-                          <span className="mr-0.5" title="Filamentwechsel offen">⇄</span>
+                          <span className="me-0.5" title="Filamentwechsel offen">⇄</span>
                         )}
                         {!hitsDowntime && startsUnattended && (
                           <span
