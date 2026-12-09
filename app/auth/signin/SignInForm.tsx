@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
+import { setLocale } from "@/i18n/set-locale-action";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -38,6 +39,9 @@ export function SignInForm() {
       if (result?.error) {
         toast.error(t("invalid_credentials"));
       } else {
+        // Refresh the locale cookie from the signed-in account preference.
+        const response = await fetch("/api/auth/locale", { method: "POST" }).catch(() => null);
+        void response;
         router.push(callbackUrl);
         router.refresh();
       }
