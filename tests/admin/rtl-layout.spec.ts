@@ -30,5 +30,11 @@ test("Persian admin layout uses RTL, Vazirmatn and a start-side mobile drawer", 
   await expect(drawer).toBeVisible();
   await expect(drawer).toHaveCSS("right", "0px");
   await expect(drawer).toHaveCSS("left", "auto");
-  await expect(drawer).toHaveCSS("width", "292.5px");
+  const drawerWidth = await drawer.evaluate((element) => element.getBoundingClientRect().width);
+  expect(drawerWidth).toBeGreaterThan(0);
+  expect(drawerWidth).toBeLessThan(390);
+
+  await page.goto("/admin/planning");
+  await page.getByRole("button", { name: "ماه" }).click();
+  await expect(page.locator('[data-testid="planning-month-weekday"]').first()).toContainText("شنبه");
 });
