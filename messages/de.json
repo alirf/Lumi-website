@@ -500,7 +500,18 @@
     "register_invite_invalid_body": "Dieser Einladungslink ist ungültig. Bitte prüfen Sie den Link aus Ihrer E-Mail.",
     "register_invite_used_body": "Diese Einladung wurde bereits verwendet. Wenn Sie damit ein Konto angelegt haben, melden Sie sich bitte an.",
     "register_invite_expired_body": "Diese Einladung ist abgelaufen. Bitte fordern Sie eine neue Einladung an.",
-    "register_invite_email_locked": "Diese Einladung gilt für diese E-Mail-Adresse."
+    "register_invite_email_locked": "Diese Einladung gilt für diese E-Mail-Adresse.",
+    "auth_rate_limited": "Zu viele Anfragen. Bitte versuche es später erneut.",
+    "auth_invalid_input": "Die eingegebenen Daten sind ungültig.",
+    "auth_invalid_credentials": "E-Mail-Adresse oder Passwort ist falsch.",
+    "register_invalid_input": "Die Registrierungsdaten sind ungültig.",
+    "register_closed_error": "Die Registrierung neuer Kundenkonten ist derzeit deaktiviert.",
+    "register_invite_required_error": "Zum Erstellen eines Kontos ist eine Einladung erforderlich.",
+    "register_invite_invalid_error": "Dieser Einladungslink ist ungültig.",
+    "register_invite_used_error": "Diese Einladung wurde bereits verwendet.",
+    "register_invite_expired_error": "Diese Einladung ist abgelaufen.",
+    "register_invite_email_mismatch_error": "Diese Einladung wurde für eine andere E-Mail-Adresse ausgestellt.",
+    "register_email_already_registered": "Diese E-Mail-Adresse ist bereits registriert."
   },
   "admin": {
     "dashboard_title": "Dashboard",
