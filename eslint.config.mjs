@@ -34,6 +34,14 @@ const eslintConfig = defineConfig([
           destructuredArrayIgnorePattern: "^_",
         },
       ],
+      // New React Compiler diagnostics in eslint-plugin-react-hooks 7.1.x
+      // flag established effect/render patterns throughout the legacy codebase.
+      // Keep them visible as warnings while preserving the core Hooks rules as errors.
+      "react-hooks/set-state-in-effect": "warn",
+      "react-hooks/set-state-in-render": "warn",
+      "react-hooks/purity": "warn",
+      "react-hooks/immutability": "warn",
+      "react-hooks/refs": "warn",
     },
   },
   // Test specs destructure the `seed` fixture purely to trigger the DB
@@ -50,14 +58,6 @@ const eslintConfig = defineConfig([
           destructuredArrayIgnorePattern: "^_",
         },
       ],
-      // New React Compiler diagnostics in eslint-plugin-react-hooks 7.1.x
-      // flag established effect/render patterns throughout the legacy codebase.
-      // Keep them visible as warnings while preserving the core Hooks rules as errors.
-      "react-hooks/set-state-in-effect": "warn",
-      "react-hooks/set-state-in-render": "warn",
-      "react-hooks/purity": "warn",
-      "react-hooks/immutability": "warn",
-      "react-hooks/refs": "warn",
     },
   },
 ]);
