@@ -65,7 +65,7 @@ export function FaqBlock({ data, locale, blockId, editing }: BlockProps<FaqData>
             <details
               key={index}
               open={editing}
-              className={`group relative rounded-xl border ${t.cardBorder} px-6 py-4 [&_summary::-webkit-details-marker]:hidden`}
+              className={`landing-faq-item group relative rounded-xl border ${t.cardBorder} px-6 py-4`}
             >
               {editing && (
                 <ItemToolbar blockId={blockId} index={index} min={1} />

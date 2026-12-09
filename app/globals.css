@@ -893,3 +893,12 @@ html[dir="rtl"] input[type="time"] { direction: ltr; text-align: left; }
   font-size: 12.5px;
 }
 .rs-empty button { color: var(--roadmap-brand-dim); }
+
+/* Native disclosure marker is hidden because the FAQ row renders its own chevron.
+   Keep this out of a Tailwind arbitrary variant to avoid selector escaping issues. */
+.landing-faq-item > summary {
+  list-style: none;
+}
+.landing-faq-item > summary::-webkit-details-marker {
+  display: none;
+}
