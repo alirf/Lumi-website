@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "next-intl";
+
 import { Flag } from "lucide-react";
 import {
   parseYMD,
@@ -91,9 +93,10 @@ function MonthDiamond({ m, col, onClick }: { m: Seg & { col: number }; col: numb
 }
 
 export function PlanningMonth({ focus, today, entries, onSelect }: Props) {
+  const locale = useLocale();
   const names = useDateNames();
   const first = startOfMonth(focus);
-  const gridStart = startOfWeek(first);
+  const gridStart = startOfWeek(first, locale === "fa" ? 6 : 1);
   let weeks = Array.from({ length: 6 }, (_, w) => Array.from({ length: 7 }, (_, d) => addDays(gridStart, w * 7 + d)));
   if (weeks[5].every((d) => d.getMonth() !== focus.getMonth())) weeks = weeks.slice(0, 5);
 
