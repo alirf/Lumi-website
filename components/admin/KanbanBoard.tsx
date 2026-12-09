@@ -79,7 +79,7 @@ function ArchiveDropZone({ archiveCount, isDragging }: { archiveCount: number; i
       <div className="flex items-center gap-2 mb-3 px-1">
         <Archive className="w-4 h-4 text-muted-foreground" />
         <span className="text-sm font-semibold text-muted-foreground">{t("kanban_archive")}</span>
-        <span className="ml-auto text-xs px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
+        <span className="ms-auto text-xs px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
           {archiveCount}
         </span>
       </div>
@@ -543,7 +543,7 @@ export function KanbanBoard({ phases: inputPhases, initialOrders, searchQuery, a
             >
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: phase.color }} />
               {phase.name}
-              <span className="ml-0.5 px-1.5 py-0.5 rounded-full text-xs bg-muted text-muted-foreground">
+              <span className="ms-0.5 px-1.5 py-0.5 rounded-full text-xs bg-muted text-muted-foreground">
                 {getOrdersForPhase(phase.id).length}
               </span>
             </button>
