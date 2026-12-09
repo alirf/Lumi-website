@@ -106,7 +106,7 @@ export function FilterBar({ results = [], users }: FilterBarProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {/* Search input */}
         <div
           className="relative flex-1 min-w-0 md:w-72 md:flex-none"
@@ -115,7 +115,7 @@ export function FilterBar({ results = [], users }: FilterBarProps) {
           }}
           tabIndex={-1}
         >
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+          <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
           <Input
             placeholder={t("filter_search_placeholder")}
             value={query}
@@ -124,25 +124,25 @@ export function FilterBar({ results = [], users }: FilterBarProps) {
             onKeyDown={(e) => {
               if (e.key === "Enter" && results.length === 1) handleItemClick(results[0].id);
             }}
-            className="pl-9 pr-8"
+            className="ps-9 pe-8"
           />
           {query && (
             <button
               onClick={() => handleSearch("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           )}
           {showDropdown && (
-            <div className="absolute top-full mt-1 left-0 right-0 z-50 bg-popover border border-border rounded-lg shadow-lg overflow-hidden max-h-72 overflow-y-auto">
+            <div className="absolute top-full mt-1 inset-x-0 z-50 bg-popover border border-border rounded-lg shadow-lg overflow-hidden max-h-72 overflow-y-auto">
               {results.map((r) => (
                 <button
                   key={r.id}
                   type="button"
                   tabIndex={0}
                   onClick={() => handleItemClick(r.id)}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-accent text-sm transition-colors"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 text-start hover:bg-accent text-sm transition-colors"
                 >
                   <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: r.phase.color }} />
                   <span className="flex-1 min-w-0">
@@ -183,12 +183,12 @@ export function FilterBar({ results = [], users }: FilterBarProps) {
             <Badge
               key={`${pill.key}-${pill.value ?? ""}`}
               variant="secondary"
-              className="flex items-center gap-1 pr-1.5 text-xs h-6"
+              className="flex items-center gap-1 pe-1.5 text-xs h-6"
             >
               {pill.label}
               <button
                 onClick={() => removeFilter(pill.key, pill.value)}
-                className="rounded-sm hover:bg-foreground/10 p-0.5 ml-0.5"
+                className="rounded-sm hover:bg-foreground/10 p-0.5 ms-0.5"
               >
                 <X className="h-3 w-3" />
               </button>
