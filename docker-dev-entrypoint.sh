@@ -9,7 +9,8 @@ installed_hash="$(cat node_modules/.package-lock.sha256 2>/dev/null || true)"
 
 if [ "$lock_hash" != "$installed_hash" ]; then
   echo "package-lock.json changed; refreshing dependencies..."
-  npm ci --legacy-peer-deps
+  HUSKY=0 npm ci --legacy-peer-deps
+  npx prisma generate
   printf '%s\n' "$lock_hash" > node_modules/.package-lock.sha256
 fi
 
