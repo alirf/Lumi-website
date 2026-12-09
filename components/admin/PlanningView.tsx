@@ -298,11 +298,11 @@ export function PlanningView({ initialOrders, users, initialEvents, feedEvents }
             {/* nav */}
             <div className="flex items-center gap-1">
               <Button variant="outline" size="icon" className="h-7 w-7" onClick={() => step(-1)}>
-                <ChevronLeft className="h-4 w-4" />
+                <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
               </Button>
               <span className="min-w-[150px] text-center text-[14.5px] font-semibold">{title}</span>
               <Button variant="outline" size="icon" className="h-7 w-7" onClick={() => step(1)}>
-                <ChevronRight className="h-4 w-4" />
+                <ChevronRight className="h-4 w-4 rtl:rotate-180" />
               </Button>
             </div>
             <Button variant="outline" size="sm" className="h-7" onClick={() => setFocus(new Date())}>
