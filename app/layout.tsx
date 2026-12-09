@@ -46,7 +46,7 @@ export default async function RootLayout({
       <body className={`${geist.variable} ${vazirmatn.variable} ${locale === "fa" ? "font-[var(--font-vazirmatn)]" : ""} antialiased`}>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-background focus:text-foreground focus:rounded-md focus:shadow-lg focus:border focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-background focus:text-foreground focus:rounded-md focus:shadow-lg focus:border focus:outline-none"
         >
           {locale === "fa" ? "رفتن به محتوای اصلی" : locale === "de" ? "Zum Hauptinhalt springen" : "Skip to main content"}
         </a>
@@ -55,7 +55,7 @@ export default async function RootLayout({
             {children}
           </AuthSessionProvider>
         </NextIntlClientProvider>
-        <Toaster richColors position="bottom-right" />
+        <Toaster richColors position={locale === "fa" ? "bottom-left" : "bottom-right"} />
       </body>
     </html>
   );
