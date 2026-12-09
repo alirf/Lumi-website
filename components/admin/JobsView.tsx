@@ -299,13 +299,13 @@ export function JobsView({
         <div className="flex items-center gap-2 flex-wrap">
           <form onSubmit={handleShortCodeSearch} className="flex items-center gap-1.5">
             <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
+              <Search className="absolute start-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
               <Input
                 ref={shortCodeInputRef}
                 value={shortCodeInput}
                 onChange={(e) => setShortCodeInput(e.target.value)}
                 placeholder="Job-ID (Etikett)"
-                className="pl-8 h-8 w-36 text-xs font-mono"
+                className="ps-8 h-8 w-36 text-xs font-mono"
                 maxLength={6}
               />
             </div>
