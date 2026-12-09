@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
+import { DEFAULT_LOCALE, isValidLocale } from "@/i18n/locale";
 
 const schema = z.object({
   name: z.string().min(1).max(100),
@@ -15,6 +16,8 @@ export async function POST(
   { params }: { params: Promise<{ token: string }> }
 ) {
   const { token } = await params;
+  const requestedLocale = req.cookies.get("locale")?.value;
+  const locale = requestedLocale && isValidLocale(requestedLocale) ? requestedLocale : DEFAULT_LOCALE;
   const body = await req.json();
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
@@ -74,6 +77,7 @@ export async function POST(
           role: invite.role,
           teamRoleId,
           restrictedToAssigned: invite.role === "ADMIN" ? null : invite.restrictedToAssigned,
+          locale,
         },
       });
 
