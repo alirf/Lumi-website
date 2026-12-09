@@ -500,7 +500,18 @@
     "register_invite_invalid_body": "This invitation link is not valid. Please check the link from your email.",
     "register_invite_used_body": "This invitation has already been used. If you created an account with it, please sign in.",
     "register_invite_expired_body": "This invitation has expired. Please request a new invitation.",
-    "register_invite_email_locked": "This invitation is tied to this email address."
+    "register_invite_email_locked": "This invitation is tied to this email address.",
+    "auth_rate_limited": "Too many requests. Please try again in a moment.",
+    "auth_invalid_input": "The submitted information is invalid.",
+    "auth_invalid_credentials": "The email address or password is incorrect.",
+    "register_invalid_input": "The registration details are invalid.",
+    "register_closed_error": "New customer registration is currently disabled.",
+    "register_invite_required_error": "An invitation is required to create an account.",
+    "register_invite_invalid_error": "This invitation link is invalid.",
+    "register_invite_used_error": "This invitation has already been used.",
+    "register_invite_expired_error": "This invitation has expired.",
+    "register_invite_email_mismatch_error": "This invitation was issued for a different email address.",
+    "register_email_already_registered": "This email address is already registered."
   },
   "admin": {
     "dashboard_title": "Dashboard",
