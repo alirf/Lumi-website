@@ -114,42 +114,42 @@ function SortablePhaseRow({
 
       {phase.isDefault && (
         <Badge variant="secondary" className="text-xs shrink-0">
-          <Star className="h-3 w-3 mr-1" />
+          <Star className="h-3 w-3 me-1" />
           {t("phase_badge_standard")}
         </Badge>
       )}
 
       {phase.isSurvey && (
         <Badge variant="secondary" className="text-xs shrink-0">
-          <MessageSquare className="h-3 w-3 mr-1" />
+          <MessageSquare className="h-3 w-3 me-1" />
           {t("phase_badge_survey")}
         </Badge>
       )}
 
       {phase.isPrototype && (
         <Badge className="text-xs shrink-0 bg-purple-100 text-purple-700 hover:bg-purple-100">
-          <FlaskConical className="h-3 w-3 mr-1" />
+          <FlaskConical className="h-3 w-3 me-1" />
           {t("phase_badge_prototype")}
         </Badge>
       )}
 
       {phase.isArchive && (
         <Badge className="text-xs shrink-0 bg-slate-100 text-slate-700 hover:bg-slate-100">
-          <Archive className="h-3 w-3 mr-1" />
+          <Archive className="h-3 w-3 me-1" />
           {t("phase_badge_archive")}
         </Badge>
       )}
 
       {gateCount > 0 && (
         <Badge className="text-xs shrink-0 bg-amber-100 text-amber-700 hover:bg-amber-100">
-          <Lock className="h-3 w-3 mr-1" />
+          <Lock className="h-3 w-3 me-1" />
           {t("phase_flow_gate_label")} · {gateCount}
         </Badge>
       )}
 
       {autoCount > 0 && (
         <Badge className="text-xs shrink-0 bg-primary/10 text-primary hover:bg-primary/10">
-          <Zap className="h-3 w-3 mr-1" />
+          <Zap className="h-3 w-3 me-1" />
           {t("phase_flow_auto_label")} · {autoCount}
         </Badge>
       )}
@@ -350,7 +350,7 @@ export function PhaseManager({ initialPhases }: { initialPhases: Phase[] }) {
           </p>
         </div>
         <Button onClick={openCreate}>
-          <Plus className="h-4 w-4 mr-2" />
+          <Plus className="h-4 w-4 me-2" />
           {t("phase_manager_add")}
         </Button>
       </div>
@@ -372,7 +372,7 @@ export function PhaseManager({ initialPhases }: { initialPhases: Phase[] }) {
                   />
                   {!isLast && (
                     <div
-                      className="flex h-6 items-center pl-7"
+                      className="flex h-6 items-center ps-7"
                       data-testid={`phase-connector-${phase.id}`}
                       aria-hidden="true"
                     >
@@ -421,7 +421,7 @@ export function PhaseManager({ initialPhases }: { initialPhases: Phase[] }) {
               <TabsTrigger value="gate" data-testid="phase-tab-gate">
                 {t("phase_tab_gate")}
                 {formData.enterGate.length > 0 && (
-                  <span className="ml-1.5 rounded-full bg-amber-100 px-1.5 text-[10px] font-semibold text-amber-700">
+                  <span className="ms-1.5 rounded-full bg-amber-100 px-1.5 text-[10px] font-semibold text-amber-700">
                     {formData.enterGate.length}
                   </span>
                 )}
@@ -429,7 +429,7 @@ export function PhaseManager({ initialPhases }: { initialPhases: Phase[] }) {
               <TabsTrigger value="auto" data-testid="phase-tab-auto">
                 {t("phase_tab_auto_advance")}
                 {formData.autoAdvance.length > 0 && (
-                  <span className="ml-1.5 rounded-full bg-primary/15 px-1.5 text-[10px] font-semibold text-primary">
+                  <span className="ms-1.5 rounded-full bg-primary/15 px-1.5 text-[10px] font-semibold text-primary">
                     {formData.autoAdvance.length}
                   </span>
                 )}
