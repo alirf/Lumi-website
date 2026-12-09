@@ -9,6 +9,7 @@
 // both the client form and the server routes (/api/orders, /api/uploads).
 
 import { getSettings } from "@/lib/settings";
+import type { Locale } from "@/i18n/locale";
 import {
   buildOrderIntakeConfig,
   type IntakeChannel,
@@ -50,10 +51,12 @@ function parseIntPositive(raw: string | undefined, fallback: number): number {
 
 export function buildOrderFormConfig(
   settings: Record<string, string>,
-  locale: "de" | "en",
+  locale: Locale,
   channel: IntakeChannel = "public",
 ): OrderFormConfig {
-  const suffix = locale === "en" ? "en" : "de";
+  // Persian order-form copy has no dedicated settings yet; use English as its
+  // first fallback, matching localeFallbacks("fa").
+  const suffix = locale === "de" ? "de" : "en";
   return {
     deadlineVisible: settings.orderform_field_deadline_visible !== "false",
     deadlineRequired: settings.orderform_field_deadline_required === "true",
@@ -68,7 +71,7 @@ export function buildOrderFormConfig(
 }
 
 export async function getOrderFormConfig(
-  locale: "de" | "en",
+  locale: Locale,
   channel: IntakeChannel = "public",
 ): Promise<OrderFormConfig> {
   return buildOrderFormConfig(await getSettings(), locale, channel);
