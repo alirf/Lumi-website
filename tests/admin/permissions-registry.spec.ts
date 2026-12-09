@@ -4,7 +4,7 @@ import {
   PERMISSION_GROUPS,
   DEFAULT_ROLE_PERMISSIONS,
 } from "../../lib/permissions";
-import de from "../../messages/de.json";
+import fa from "../../messages/fa.json";
 import en from "../../messages/en.json";
 
 // Guards the permission registry itself. A permission with no label renders as a
@@ -12,7 +12,7 @@ import en from "../../messages/en.json";
 // silently breaks that language — neither shows up in a functional test.
 
 const messages: Record<string, Record<string, string>> = {
-  de: de.admin as Record<string, string>,
+  fa: fa.admin as Record<string, string>,
   en: en.admin as Record<string, string>,
 };
 
@@ -35,7 +35,7 @@ test.describe("permission registry", () => {
     }
   });
 
-  for (const locale of ["de", "en"] as const) {
+  for (const locale of ["fa", "en"] as const) {
     test(`every permission has a label and description in ${locale}`, () => {
       const missing: string[] = [];
       for (const p of PERMISSIONS) {
