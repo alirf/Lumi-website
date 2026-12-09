@@ -1,155 +1,79 @@
-# Installation Guide (Docker)
+# Docker setup
 
 ## Prerequisites
 
-- [Docker](https://docs.docker.com/get-docker/) with Compose plugin (v2)
-
-## Setup
-
-### 1. Configure environment
+- Docker Desktop with the Compose v2 plugin.
+- A configured `.env` file:
 
 ```bash
 cp .env.docker.example .env
 ```
 
-Edit `.env` and set a secure `AUTH_SECRET` (random 32+ character string):
+Set a secure `AUTH_SECRET` in `.env`.
 
-```
-AUTH_SECRET=change-me-to-a-random-32-char-string
-```
+## Local development (default)
 
-### 2. Build and start
+The default Compose file runs Next.js in development mode. It builds only the
+Dockerfile's `deps` stage; it does not run `next build`, copy a production
+runtime image, or recursively change ownership of the entire application.
+Source files are bind-mounted for hot reload. `node_modules` and the Next.js
+development cache live in named volumes and survive container recreation.
 
-```bash
-docker compose up --build
-```
+First run (or after changing the dependency lockfile) can take longer because
+npm must install dependencies. Once those volumes are initialized, normal
+starts and source-code changes should not reinstall packages or rebuild the
+production app.
 
-Migrations run automatically on startup. Wait until you see the Next.js ready message.
-
-### 3. Seed the admin user (first run only)
-
-```bash
-docker compose exec app node prisma/seed.js
-```
-
-### 4. Open the app
-
-Visit [http://localhost:3000](http://localhost:3000).
-
-Admin login: `admin@3dprinting.local` / `admin123`
-
----
-
-## Fast local development with Docker
-
-For day-to-day development, use the development Compose override. It runs `next dev`
-with hot reload instead of running the production `next build` on every code change.
-
-First start (the dependency image is built once):
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+```powershell
+docker compose up -d --build
+docker compose logs -f app
 ```
 
-Later starts:
+Open http://localhost:3000.
 
-```bash
-docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+The app container waits for MariaDB internally, so Compose can return promptly
+without blocking for the database healthcheck. On first database initialization,
+the app may take longer to become ready even though `docker compose up -d`
+has returned.
+
+If you change `package-lock.json` or `prisma/schema.prisma`, recreate the app
+container so the entrypoint can refresh dependencies / Prisma Client:
+
+```powershell
+docker compose up -d --build app
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Source files are bind-mounted, so
-ordinary code changes appear without rebuilding the image. Installed packages and the
-Next.js development cache live in named Docker volumes. The startup script compares
-the installed dependency fingerprint with `package-lock.json` and runs `npm ci`
-only when the lockfile changes. It separately fingerprints `prisma/schema.prisma`,
-regenerating Prisma Client when only the schema changes. If you change dependencies
-or the Prisma schema while the stack is already running, restart only the app service:
+Stop the stack without deleting persistent data:
 
-```bash
-docker compose -f docker-compose.yml -f docker-compose.dev.yml restart app
+```powershell
+docker compose down
 ```
 
-The npm download cache is persisted too. Pending Prisma migrations are applied before Next starts.
+Do not use `docker compose down -v` unless you intend to delete the database,
+uploads, installed dependencies, and development caches.
 
-Stop the development stack without deleting the database or dependency caches:
+## Production
 
-```bash
-docker compose -f docker-compose.yml -f docker-compose.dev.yml down
+Production remains a separate, explicit workflow. It runs `next build` and
+uses the Dockerfile's production runner stage:
+
+```powershell
+docker compose -f docker-compose.prod.yml up -d --build
 ```
 
-Do not use `down -v` unless you intentionally want to delete the database, uploads,
-and development caches. The production Compose setup remains separate and uses the
-optimized multi-stage Dockerfile with `next build`.
+Seed the admin user once, after the production app is running:
 
----
-
-## Raspberry Pi Setup
-
-### Install Docker on Raspberry Pi OS
-
-```bash
-curl -fsSL https://get.docker.com | sh
-sudo usermod -aG docker $USER
-# Log out and back in for the group change to take effect
+```powershell
+docker compose -f docker-compose.prod.yml exec app node prisma/seed.js
 ```
-
-### Set AUTH_URL to your Pi's IP
-
-Auth.js requires `AUTH_URL` to match the URL users access the app from. Find your Pi's local IP:
-
-```bash
-hostname -I
-```
-
-Then set it in `.env`:
-
-```
-AUTH_URL=http://192.168.1.42:3000
-```
-
-Replace `192.168.1.42` with your Pi's actual IP address.
-
-### Build the image on the Pi (recommended)
-
-Building directly on the Pi produces a native ARM64 image without cross-compilation overhead:
-
-```bash
-docker compose up --build
-```
-
-### Cross-compile from a Mac (alternative)
-
-If you prefer to build on your Mac and push to the Pi, use `--platform`:
-
-```bash
-docker buildx build --platform linux/arm64 -t 3dprinting-cms:latest .
-```
-
-Then transfer the image to the Pi (`docker save` / `docker load`) or push to a registry.
-
----
 
 ## Useful commands
 
-```bash
-# Start in background
-docker compose up -d --build
-
-# View logs
+```powershell
 docker compose logs -f app
-
-# Stop
+docker compose ps
 docker compose down
-
-# Stop and remove volumes (deletes all data)
-docker compose down -v
-
-# Check migration status
-docker compose exec app npx prisma migrate status
 ```
 
-## Notes
-
-- Uploaded files are stored in the `uploads` Docker volume (`/app/public/uploads` inside the container).
-- The MariaDB database is stored in the `dbdata` volume and is not exposed to the host.
-- The admin user seed is not run automatically — only run it once after the first start.
+Uploaded files are stored in the `uploads` volume. MariaDB data is stored in
+the `mariadbdata` volume.
