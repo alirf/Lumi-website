@@ -41,12 +41,12 @@ export function WikiSidebar({ pages }: WikiSidebarProps) {
   return (
     <aside className="w-56 flex-shrink-0 flex flex-col gap-3">
       <div className="relative">
-        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground pointer-events-none" />
+        <Search className="absolute start-2.5 top-2.5 h-4 w-4 text-muted-foreground pointer-events-none" />
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("search_placeholder")}
-          className="pl-8 text-sm h-9"
+          className="ps-8 text-sm h-9"
           data-testid="wiki-search"
         />
       </div>
@@ -79,11 +79,11 @@ export function WikiSidebar({ pages }: WikiSidebarProps) {
                   >
                     {active && (
                       <span
-                        className="absolute left-0 top-1 bottom-1 w-[3px] rounded-full"
+                        className="absolute start-0 top-1 bottom-1 w-[3px] rounded-full"
                         style={{ backgroundColor: "var(--brand-accent)" }}
                       />
                     )}
-                    <span className="pl-1">{page.title}</span>
+                    <span className="ps-1">{page.title}</span>
                   </Link>
                 </li>
               );
