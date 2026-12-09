@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import type Mail from "nodemailer/lib/mailer";
 import { getSettings, renderTemplate } from "@/lib/settings";
-import { getRecipientLocale, localeSuffix, getEmailWrappers } from "@/lib/email-locale";
+import { getRecipientLocale, getEmailWrappers, getEmailSignature, getLocalizedEmailSetting, getDefaultEmailCopy, getEmailDateLocale } from "@/lib/email-locale";
 
 // Cached Ethereal test account (created once per process)
 let etherealTransport: nodemailer.Transporter | null = null;
@@ -75,20 +75,19 @@ export async function sendPhaseChangeEmail({
     getRecipientLocale(customerEmail),
   ]);
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
   const trackingUrl = `${BASE_URL}/track/${trackingToken}`;
   const vars = { customerName, phaseName, trackingUrl };
 
   const subject = renderTemplate(
-    settings[`email_phase_subject${suffix}`] ?? settings.email_phase_subject ?? "Ihr Auftrag ist jetzt: {{phaseName}}",
+    getLocalizedEmailSetting(settings, "email_phase_subject", locale) ?? getDefaultEmailCopy(locale, "phase_subject") ?? "Ihr Auftrag ist jetzt: {{phaseName}}",
     vars
   );
   const bodyText = renderTemplate(
-    settings[`email_phase_body${suffix}`] ?? settings.email_phase_body ??
+    getLocalizedEmailSetting(settings, "email_phase_body", locale) ?? getDefaultEmailCopy(locale, "phase_body") ??
       "der Status Ihres 3D-Druck-Auftrags wurde aktualisiert:\nNeuer Status: {{phaseName}}",
     vars
   );
@@ -123,20 +122,19 @@ export async function sendOrderRejectedEmail({
     getRecipientLocale(customerEmail),
   ]);
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
   const trackingUrl = `${BASE_URL}/track/${trackingToken}`;
   const vars = { customerName, reason, trackingUrl };
 
   const subject = renderTemplate(
-    settings[`email_reject_subject${suffix}`] ?? settings.email_reject_subject ?? "Ihr 3D-Druck-Auftrag: Absage",
+    getLocalizedEmailSetting(settings, "email_reject_subject", locale) ?? getDefaultEmailCopy(locale, "reject_subject") ?? "Ihr 3D-Druck-Auftrag: Absage",
     vars
   );
   const bodyText = renderTemplate(
-    settings[`email_reject_body${suffix}`] ?? settings.email_reject_body ??
+    getLocalizedEmailSetting(settings, "email_reject_body", locale) ?? getDefaultEmailCopy(locale, "reject_body") ??
       "leider können wir Ihren Auftrag nicht annehmen.\n\nGrund: {{reason}}",
     vars
   );
@@ -168,20 +166,19 @@ export async function sendOrderOnHoldEmail({
     getRecipientLocale(customerEmail),
   ]);
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
   const trackingUrl = `${BASE_URL}/track/${trackingToken}`;
   const vars = { customerName, trackingUrl };
 
   const subject = renderTemplate(
-    settings[`email_onhold_subject${suffix}`] ?? settings.email_onhold_subject ?? "Ihr 3D-Druck-Auftrag wurde vorgemerkt",
+    getLocalizedEmailSetting(settings, "email_onhold_subject", locale) ?? getDefaultEmailCopy(locale, "onhold_subject") ?? "Ihr 3D-Druck-Auftrag wurde vorgemerkt",
     vars
   );
   const bodyText = renderTemplate(
-    settings[`email_onhold_body${suffix}`] ?? settings.email_onhold_body ??
+    getLocalizedEmailSetting(settings, "email_onhold_body", locale) ?? getDefaultEmailCopy(locale, "onhold_body") ??
       "wir nehmen Ihren Auftrag gerne an, haben aktuell aber leider keine freien Kapazitäten. Wir haben ihn vorgemerkt und melden uns.",
     vars
   );
@@ -214,20 +211,19 @@ export async function sendOrderConfirmationEmail({
     getRecipientLocale(customerEmail),
   ]);
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
   const trackingUrl = `${BASE_URL}/track/${trackingToken}`;
   const vars = { customerName, trackingUrl };
 
   const subject = renderTemplate(
-    settings[`email_confirm_subject${suffix}`] ?? settings.email_confirm_subject ?? "Ihr 3D-Druck-Auftrag wurde eingereicht",
+    getLocalizedEmailSetting(settings, "email_confirm_subject", locale) ?? getDefaultEmailCopy(locale, "confirm_subject") ?? "Ihr 3D-Druck-Auftrag wurde eingereicht",
     vars
   );
   const bodyText = renderTemplate(
-    settings[`email_confirm_body${suffix}`] ?? settings.email_confirm_body ??
+    getLocalizedEmailSetting(settings, "email_confirm_body", locale) ?? getDefaultEmailCopy(locale, "confirm_body") ??
       "vielen Dank für Ihren Auftrag! Wir haben ihn erhalten und werden ihn so schnell wie möglich bearbeiten.",
     vars
   );
@@ -260,19 +256,18 @@ export async function sendPasswordResetEmail({
     getRecipientLocale(email),
   ]);
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
   const vars = { name, resetUrl };
 
   const subject = renderTemplate(
-    settings[`email_reset_subject${suffix}`] ?? settings.email_reset_subject ?? "Passwort zurücksetzen",
+    getLocalizedEmailSetting(settings, "email_reset_subject", locale) ?? getDefaultEmailCopy(locale, "reset_subject") ?? "Passwort zurücksetzen",
     vars
   );
   const bodyText = renderTemplate(
-    settings[`email_reset_body${suffix}`] ?? settings.email_reset_body ??
+    getLocalizedEmailSetting(settings, "email_reset_body", locale) ?? getDefaultEmailCopy(locale, "reset_body") ??
       "Sie haben eine Anfrage zum Zurücksetzen Ihres Passworts gestellt.\n\nDieser Link ist 1 Stunde gültig. Falls Sie diese Anfrage nicht gestellt haben, können Sie diese E-Mail ignorieren.",
     vars
   );
@@ -305,20 +300,19 @@ export async function sendSurveyEmail({
     getRecipientLocale(customerEmail),
   ]);
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
   const surveyUrl = `${BASE_URL}/survey/${surveyToken}`;
   const vars = { customerName, surveyUrl };
 
   const subject = renderTemplate(
-    settings[`survey_email_subject${suffix}`] ?? settings.survey_email_subject ?? "Wie war Ihr 3D-Druck-Erlebnis?",
+    getLocalizedEmailSetting(settings, "survey_email_subject", locale) ?? getDefaultEmailCopy(locale, "survey_subject") ?? "Wie war Ihr 3D-Druck-Erlebnis?",
     vars
   );
   const bodyText = renderTemplate(
-    settings[`survey_email_body${suffix}`] ?? settings.survey_email_body ??
+    getLocalizedEmailSetting(settings, "survey_email_body", locale) ?? getDefaultEmailCopy(locale, "survey_body") ??
       "wir würden uns sehr über Ihr Feedback freuen. Es dauert nur 1–2 Minuten.",
     vars
   );
@@ -357,10 +351,9 @@ export async function sendVerificationEmail({
     getRecipientLocale(customerEmail),
   ]);
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
   const trackingUrl = `${BASE_URL}/track/${trackingToken}`;
   const price = priceEstimate != null ? priceEstimate.toFixed(2) : "0.00";
@@ -373,21 +366,21 @@ export async function sendVerificationEmail({
 
   if (type === "DESIGN_REVIEW") {
     subject = renderTemplate(
-      settings[`email_verification_design_subject${suffix}`] ?? settings.email_verification_design_subject ?? "Designfreigabe erforderlich",
+      getLocalizedEmailSetting(settings, "email_verification_design_subject", locale) ?? getDefaultEmailCopy(locale, "verification_design_subject") ?? "Designfreigabe erforderlich",
       vars
     );
     bodyText = renderTemplate(
-      settings[`email_verification_design_body${suffix}`] ?? settings.email_verification_design_body ??
+      getLocalizedEmailSetting(settings, "email_verification_design_body", locale) ?? getDefaultEmailCopy(locale, "verification_design_body") ??
         "Ihre Designdateien sind bereit und warten auf Ihre Freigabe.\n\nBitte besuchen Sie Ihre Auftragsseite, um die Freigabe zu erteilen oder abzulehnen.",
       vars
     );
   } else {
     subject = renderTemplate(
-      settings[`email_verification_price_subject${suffix}`] ?? settings.email_verification_price_subject ?? "Angebotsfreigabe erforderlich: {{price}} €",
+      getLocalizedEmailSetting(settings, "email_verification_price_subject", locale) ?? getDefaultEmailCopy(locale, "verification_price_subject") ?? "Angebotsfreigabe erforderlich: {{price}} €",
       vars
     );
     bodyText = renderTemplate(
-      settings[`email_verification_price_body${suffix}`] ?? settings.email_verification_price_body ??
+      getLocalizedEmailSetting(settings, "email_verification_price_body", locale) ?? getDefaultEmailCopy(locale, "verification_price_body") ??
         "Ihr Angebot in Höhe von {{price}} € wartet auf Ihre Freigabe.\n\nBitte besuchen Sie Ihre Auftragsseite, um das Angebot zu bestätigen oder abzulehnen.",
       vars
     );
@@ -421,7 +414,7 @@ export async function sendCustomerPasswordResetEmail({
     getRecipientLocale(email),
   ]);
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
 
@@ -430,8 +423,8 @@ export async function sendCustomerPasswordResetEmail({
   const subjectDe = "Kunden-Passwort zurücksetzen";
   const subjectEn = "Reset your customer account password";
 
-  const bodyText = locale === "en" ? bodyTextEn : bodyTextDe;
-  const subject = locale === "en" ? subjectEn : subjectDe;
+  const bodyText = locale === "fa" ? getDefaultEmailCopy(locale, "customer_reset_body")! : locale === "en" ? bodyTextEn : bodyTextDe;
+  const subject = locale === "fa" ? getDefaultEmailCopy(locale, "customer_reset_subject")! : locale === "en" ? subjectEn : subjectDe;
 
   const bodyHtml = `
     <p>${escapeHtml(wrap.greeting(name))}</p>
@@ -461,18 +454,17 @@ export async function sendCustomerVerificationEmail({
     getRecipientLocale(email),
   ]);
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
   const vars = { name, verificationUrl, companyName };
   const subject = renderTemplate(
-    settings[`email_customer_verify_subject${suffix}`] ?? settings.email_customer_verify_subject ?? "{{companyName}}: Konto bestätigen",
+    getLocalizedEmailSetting(settings, "email_customer_verify_subject", locale) ?? getDefaultEmailCopy(locale, "customer_verify_subject") ?? "{{companyName}}: Konto bestätigen",
     vars
   );
   const bodyText = renderTemplate(
-    settings[`email_customer_verify_body${suffix}`] ?? settings.email_customer_verify_body ??
+    getLocalizedEmailSetting(settings, "email_customer_verify_body", locale) ?? getDefaultEmailCopy(locale, "customer_verify_body") ??
       "Hallo {{name}},\n\nbitte bestätigen Sie Ihre E-Mail-Adresse, um Ihr Konto zu aktivieren.\nDieser Link ist 24 Stunden gültig.",
     vars
   );
@@ -505,18 +497,17 @@ export async function sendCustomerInviteEmail({
     getRecipientLocale(email),
   ]);
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
   const vars = { companyName, inviteUrl, expiresInDays: String(expiresInDays) };
   const subject = renderTemplate(
-    settings[`email_customer_invite_subject${suffix}`] ?? "{{companyName}}: Ihre Einladung zum Kundenportal",
+    getLocalizedEmailSetting(settings, "email_customer_invite_subject", locale) ?? getDefaultEmailCopy(locale, "customer_invite_subject") ?? "{{companyName}}: Ihre Einladung zum Kundenportal",
     vars
   );
   const bodyText = renderTemplate(
-    settings[`email_customer_invite_body${suffix}`] ??
+    getLocalizedEmailSetting(settings, "email_customer_invite_body", locale) ?? getDefaultEmailCopy(locale, "customer_invite_body") ??
       "Sie wurden eingeladen, ein Konto im Kundenportal von {{companyName}} anzulegen.\n\nÜber den folgenden Link können Sie Ihr Konto erstellen. Die Einladung ist {{expiresInDays}} Tage gültig und kann nur einmal verwendet werden.",
     vars
   );
@@ -549,18 +540,17 @@ export async function sendTeamInviteEmail({
     getRecipientLocale(email),
   ]);
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
   const vars = { companyName, inviteUrl, expiresInDays: String(expiresInDays) };
   const subject = renderTemplate(
-    settings[`email_team_invite_subject${suffix}`] ?? "{{companyName}}: Ihre Einladung ins Team",
+    getLocalizedEmailSetting(settings, "email_team_invite_subject", locale) ?? getDefaultEmailCopy(locale, "team_invite_subject") ?? "{{companyName}}: Ihre Einladung ins Team",
     vars
   );
   const bodyText = renderTemplate(
-    settings[`email_team_invite_body${suffix}`] ??
+    getLocalizedEmailSetting(settings, "email_team_invite_body", locale) ?? getDefaultEmailCopy(locale, "team_invite_body") ??
       "Sie wurden eingeladen, als Teammitglied bei {{companyName}} mitzuarbeiten.\n\nÜber den folgenden Link können Sie Ihr Konto erstellen. Die Einladung ist {{expiresInDays}} Tage gültig und kann nur einmal verwendet werden.",
     vars
   );
@@ -595,20 +585,19 @@ export async function sendCustomerMessageEmail({
     getRecipientLocale(customerEmail),
   ]);
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
   const trackingUrl = `${BASE_URL}/track/${trackingToken}`;
   const vars = { customerName, messageBody, trackingUrl, companyName };
 
   const subject = renderTemplate(
-    settings[`email_customer_message_subject${suffix}`] ?? settings.email_customer_message_subject_de ?? "Nachricht zu deinem Auftrag bei {{companyName}}",
+    getLocalizedEmailSetting(settings, "email_customer_message_subject", locale) ?? getDefaultEmailCopy(locale, "customer_message_subject") ?? "Nachricht zu deinem Auftrag bei {{companyName}}",
     vars
   );
   const bodyText = renderTemplate(
-    settings[`email_customer_message_body${suffix}`] ?? settings.email_customer_message_body_de ??
+    getLocalizedEmailSetting(settings, "email_customer_message_body", locale) ?? getDefaultEmailCopy(locale, "customer_message_body") ??
       "wir haben eine Nachricht zu deinem 3D-Druck-Auftrag:\n\n{{messageBody}}\n\nDen aktuellen Status deines Auftrags kannst du jederzeit einsehen:",
     vars
   );
@@ -648,15 +637,14 @@ export async function sendQuoteEmail({
     getSettings(),
     getRecipientLocale(customerEmail),
   ]);
-  const locale: "de" | "en" = rawLocale === "en" ? "en" : "de";
+  const locale = rawLocale;
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
   const trackingUrl = `${BASE_URL}/track/${trackingToken}`;
-  const price = (totalCents / 100).toLocaleString(locale === "en" ? "en-GB" : "de-DE", {
+  const price = (totalCents / 100).toLocaleString(getEmailDateLocale(locale), {
     style: "currency",
     currency: "EUR",
   });
@@ -665,11 +653,11 @@ export async function sendQuoteEmail({
   void verificationToken;
 
   const subject = renderTemplate(
-    settings[`email_quote_subject${suffix}`] ?? settings.email_quote_subject_de ?? "Ihr Angebot {{quoteNumber}}",
+    getLocalizedEmailSetting(settings, "email_quote_subject", locale) ?? getDefaultEmailCopy(locale, "quote_subject") ?? "Ihr Angebot {{quoteNumber}}",
     vars
   );
   const bodyText = renderTemplate(
-    settings[`email_quote_body${suffix}`] ?? settings.email_quote_body_de ??
+    getLocalizedEmailSetting(settings, "email_quote_body", locale) ?? getDefaultEmailCopy(locale, "quote_body") ??
       "wir haben Ihnen ein neues Angebot erstellt. Die Details finden Sie im angehängten PDF.\n\nÜber den folgenden Link können Sie das Angebot bestätigen oder ablehnen.",
     vars
   );
@@ -690,9 +678,8 @@ export async function sendQuoteEmail({
     });
     if (fullQuote) {
       const branding = await buildBranding(settings);
-      if (locale === "en" && settings.billing_footer_en) {
-        branding.footer = settings.billing_footer_en;
-      }
+      const localizedFooter = getLocalizedEmailSetting(settings, "billing_footer", locale);
+      if (localizedFooter) branding.footer = localizedFooter;
       const doc = quoteToDocumentData(
         {
           ...fullQuote,
@@ -753,26 +740,25 @@ export async function sendInvoiceEmail({
   ]);
   const locale: "de" | "en" = rawLocale === "en" ? "en" : "de";
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
 
-  const price = (totalCents / 100).toLocaleString(locale === "en" ? "en-GB" : "de-DE", {
+  const price = (totalCents / 100).toLocaleString(getEmailDateLocale(locale), {
     style: "currency",
     currency: "EUR",
   });
   const dueDate = dueAt
-    ? dueAt.toLocaleDateString(locale === "en" ? "en-GB" : "de-DE")
+    ? dueAt.toLocaleDateString(getEmailDateLocale(locale))
     : "";
   const vars = { customerName, invoiceNumber, price, dueDate, companyName };
 
   const subject = renderTemplate(
-    settings[`email_invoice_subject${suffix}`] ?? settings.email_invoice_subject_de ?? "Ihre Rechnung {{invoiceNumber}}",
+    getLocalizedEmailSetting(settings, "email_invoice_subject", locale) ?? getDefaultEmailCopy(locale, "invoice_subject") ?? "Ihre Rechnung {{invoiceNumber}}",
     vars
   );
   const bodyText = renderTemplate(
-    settings[`email_invoice_body${suffix}`] ?? settings.email_invoice_body_de ??
+    getLocalizedEmailSetting(settings, "email_invoice_body", locale) ?? getDefaultEmailCopy(locale, "invoice_body") ??
       "anbei erhalten Sie Ihre Rechnung {{invoiceNumber}} über {{price}}.\nZahlungsziel: {{dueDate}}.\n\nVielen Dank für Ihren Auftrag.",
     vars
   );
@@ -820,14 +806,13 @@ export async function sendPaymentReminderEmail({
   ]);
   const locale: "de" | "en" = rawLocale === "en" ? "en" : "de";
   const companyName = settings.company_name ?? "3D Print CMS";
-  const signature = settings.company_signature ?? (locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team");
+  const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
-  const suffix = localeSuffix(locale);
   const stageKey = stage === 0 ? "pre" : String(stage);
 
   const fmt = (cents: number) =>
-    (cents / 100).toLocaleString(locale === "en" ? "en-GB" : "de-DE", {
+    (cents / 100).toLocaleString(getEmailDateLocale(locale), {
       style: "currency",
       currency: "EUR",
     });
@@ -839,19 +824,17 @@ export async function sendPaymentReminderEmail({
     outstanding: fmt(outstandingCents),
     fee: fmt(feeCents),
     newTotal: fmt(outstandingCents + feeCents),
-    dueDate: dueAt ? dueAt.toLocaleDateString(locale === "en" ? "en-GB" : "de-DE") : "",
+    dueDate: dueAt ? dueAt.toLocaleDateString(getEmailDateLocale(locale)) : "",
     companyName,
   };
 
   const subject = renderTemplate(
-    settings[`email_payment_reminder_${stageKey}_subject${suffix}`] ??
-      settings[`email_payment_reminder_${stageKey}_subject_de`] ??
+    getLocalizedEmailSetting(settings, `email_payment_reminder_${stageKey}_subject`, locale) ?? getDefaultEmailCopy(locale, "payment_reminder_subject") ??
       `Erinnerung: ${invoiceNumber}`,
     vars
   );
   const bodyText = renderTemplate(
-    settings[`email_payment_reminder_${stageKey}_body${suffix}`] ??
-      settings[`email_payment_reminder_${stageKey}_body_de`] ??
+    getLocalizedEmailSetting(settings, `email_payment_reminder_${stageKey}_body`, locale) ?? getDefaultEmailCopy(locale, "payment_reminder_body") ??
       "",
     vars
   );
