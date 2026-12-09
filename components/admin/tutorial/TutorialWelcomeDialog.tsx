@@ -74,7 +74,7 @@ export function TutorialWelcomeDialog({ onStart, onSkip }: Props) {
             className="flex-1 sm:flex-none"
             style={{ backgroundColor: "var(--brand-accent)" }}
           >
-            <Sparkles className="h-4 w-4 mr-2" />
+            <Sparkles className="h-4 w-4 me-2" />
             {t("welcome.start")}
           </Button>
         </DialogFooter>
