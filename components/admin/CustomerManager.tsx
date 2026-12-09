@@ -172,10 +172,10 @@ function CreditDialog({
           <div className="space-y-3">
             <div className="flex gap-2">
               <Button variant={mode === "add" ? "default" : "outline"} size="sm" className="flex-1" onClick={() => setMode("add")}>
-                <Plus className="h-3.5 w-3.5 mr-1" />Aufladen
+                <Plus className="h-3.5 w-3.5 me-1" />Aufladen
               </Button>
               <Button variant={mode === "deduct" ? "default" : "outline"} size="sm" className="flex-1" onClick={() => setMode("deduct")}>
-                <Minus className="h-3.5 w-3.5 mr-1" />Abziehen
+                <Minus className="h-3.5 w-3.5 me-1" />Abziehen
               </Button>
             </div>
             <div className="space-y-2">
@@ -471,24 +471,24 @@ export function CustomerManager({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button size="sm">
-                <Plus className="h-4 w-4 mr-1.5" />
+                <Plus className="h-4 w-4 me-1.5" />
                 Hinzufügen
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={() => setShowCreate(true)}>
-                <UserPlus className="h-4 w-4 mr-2" />
+                <UserPlus className="h-4 w-4 me-2" />
                 Neuer Kunde
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setInviteOpen(true)}>
-                <Mail className="h-4 w-4 mr-2" />
+                <Mail className="h-4 w-4 me-2" />
                 Einladen
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         ) : (
           <Button size="sm" onClick={() => setShowCreate(true)}>
-            <Plus className="h-4 w-4 mr-1.5" />
+            <Plus className="h-4 w-4 me-1.5" />
             Hinzufügen
           </Button>
         )}
@@ -520,13 +520,13 @@ export function CustomerManager({
                     onClick={() => handleVerify(customer)}
                     disabled={verifying === customer.id}
                   >
-                    <ShieldCheck className="h-3.5 w-3.5 mr-1.5" />
+                    <ShieldCheck className="h-3.5 w-3.5 me-1.5" />
                     {verifying === customer.id ? "..." : t("customer_activate")}
                   </Button>
                 )}
 
                 <Button variant="outline" size="sm" onClick={() => setActiveCredit(customer)}>
-                  <Wallet className="h-3.5 w-3.5 mr-1.5" />
+                  <Wallet className="h-3.5 w-3.5 me-1.5" />
                   Guthaben
                 </Button>
 
