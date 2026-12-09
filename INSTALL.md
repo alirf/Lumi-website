@@ -61,7 +61,14 @@ Open [http://localhost:3000](http://localhost:3000). Source files are bind-mount
 ordinary code changes appear without rebuilding the image. Installed packages and the
 Next.js development cache live in named Docker volumes. The startup script compares
 the installed dependency fingerprint with `package-lock.json` and runs `npm ci`
-only when the lockfile changes. Pending Prisma migrations are applied before Next starts.
+only when the lockfile changes. If you change dependencies while the stack is already
+running, restart only the app service so it can refresh them:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml restart app
+```
+
+The npm download cache is persisted too. Pending Prisma migrations are applied before Next starts.
 
 Stop the development stack without deleting the database or dependency caches:
 
