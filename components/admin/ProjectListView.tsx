@@ -102,14 +102,14 @@ export function ProjectListView({ projects: initialProjects }: ProjectListViewPr
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
               )}
             >
-              {tab.label} <span className="ml-1 text-xs opacity-70">{count}</span>
+              {tab.label} <span className="ms-1 text-xs opacity-70">{count}</span>
             </button>
           );
         })}
       </div>
 
       {/* Project cards */}
-      <div className="flex-1 overflow-auto p-6">
+      <div className="flex-1 overflow-auto p-3 sm:p-4 lg:p-6">
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center text-muted-foreground">
             <FolderOpen className="h-10 w-10 mb-3 opacity-40" />
@@ -170,8 +170,8 @@ function ProjectCard({
   return (
     <button
       onClick={onClick}
-      className="text-left bg-card border border-l-4 rounded-lg p-4 hover:shadow-md transition-all space-y-3 group"
-      style={{ borderLeftColor: accentColor }}
+      className="text-start bg-card border border-s-4 rounded-lg p-4 hover:shadow-md transition-all space-y-3 group"
+      style={{ borderInlineStartColor: accentColor }}
     >
       {/* Name + status */}
       <div className="flex items-start justify-between gap-2">
