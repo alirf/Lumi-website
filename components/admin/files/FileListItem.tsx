@@ -68,7 +68,7 @@ export function FileListItem({
   const fileUrl = `/api/files/${orderId}/${file.filename}`;
 
   return (
-    <div className={cn("space-y-2", !isCurrent && "ml-4 mt-2")}>
+    <div className={cn("space-y-2", !isCurrent && "ms-4 mt-2")}>
       <div className="flex items-center gap-2 text-sm">
         <FileText className="h-4 w-4 text-muted-foreground shrink-0" />
         {is3DModel(file.filename) && onOpenViewer ? (
@@ -76,7 +76,7 @@ export function FileListItem({
             type="button"
             data-tutorial="stl-file"
             onClick={() => onOpenViewer(file)}
-            className="flex-1 truncate font-medium text-left hover:underline cursor-pointer"
+            className="flex-1 truncate font-medium text-start hover:underline cursor-pointer"
           >
             {file.originalName}
           </button>
@@ -184,7 +184,7 @@ export function FileListItem({
         </div>
       )}
       {is3DModel(file.filename) && onOpenViewer && (
-        <div className="ml-6 border-l-2 border-muted pl-3 w-40">
+        <div className="ms-6 border-s-2 border-muted ps-3 w-40">
           <ModelThumbnail
             url={fileUrl}
             filename={file.filename}
