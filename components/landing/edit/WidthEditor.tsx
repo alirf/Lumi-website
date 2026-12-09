@@ -24,7 +24,7 @@ export function WidthEditor({ blockId }: { blockId: string }) {
           type="button"
           aria-label={edit.labels.width}
           title={edit.labels.width}
-          className="landing-edit-chrome ml-2 inline-flex h-6 w-6 items-center justify-center rounded-full border border-border bg-popover align-middle text-muted-foreground shadow-sm hover:text-foreground"
+          className="landing-edit-chrome ms-2 inline-flex h-6 w-6 items-center justify-center rounded-full border border-border bg-popover align-middle text-muted-foreground shadow-sm hover:text-foreground"
         >
           <Maximize2 className="h-3 w-3" />
         </button>
@@ -37,7 +37,7 @@ export function WidthEditor({ blockId }: { blockId: string }) {
             type="button"
             // Changes the server-rendered class → needs a re-render.
             onClick={() => edit.update(blockId, { ...edit.data(blockId), width: w }, true)}
-            className={`w-full rounded px-2 py-1.5 text-left text-sm hover:bg-muted ${
+            className={`w-full rounded px-2 py-1.5 text-start text-sm hover:bg-muted ${
               current === w ? "font-semibold" : ""
             }`}
           >
@@ -57,7 +57,7 @@ export function ImageSideEditor({ blockId }: { blockId: string }) {
   const side = (live.imageSide ?? "right") as string;
 
   return (
-    <div className="landing-edit-chrome absolute left-3 top-3 z-30 flex gap-0.5 rounded-lg border border-border bg-popover/95 p-1 shadow-sm backdrop-blur">
+    <div className="landing-edit-chrome absolute start-3 top-3 z-30 flex gap-0.5 rounded-lg border border-border bg-popover/95 p-1 shadow-sm backdrop-blur">
       {(["left", "right"] as const).map((s) => {
         const Icon = s === "left" ? PanelLeft : PanelRight;
         return (
