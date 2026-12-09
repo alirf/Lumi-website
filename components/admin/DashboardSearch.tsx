@@ -58,7 +58,7 @@ export function DashboardSearch({ results = [] }: { results?: SearchResult[] }) 
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}
       tabIndex={-1}
     >
-      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+      <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
       <Input
         placeholder="Aufträge suchen..."
         value={query}
@@ -69,25 +69,25 @@ export function DashboardSearch({ results = [] }: { results?: SearchResult[] }) 
             handleItemClick(results[0].id);
           }
         }}
-        className="pl-9 pr-8"
+        className="ps-9 pe-8"
       />
       {query && (
         <button
           onClick={clearSearch}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+          className="absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
         >
           <X className="h-3.5 w-3.5" />
         </button>
       )}
       {showDropdown && (
-        <div className="absolute top-full mt-1 left-0 right-0 z-50 bg-popover border border-border rounded-lg shadow-lg overflow-hidden max-h-72 overflow-y-auto">
+        <div className="absolute top-full mt-1 inset-x-0 z-50 bg-popover border border-border rounded-lg shadow-lg overflow-hidden max-h-72 overflow-y-auto">
           {results.map((r) => (
             <button
               key={r.id}
               type="button"
               tabIndex={0}
               onClick={() => handleItemClick(r.id)}
-              className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-accent text-sm transition-colors"
+              className="w-full flex items-center gap-2.5 px-3 py-2 text-start hover:bg-accent text-sm transition-colors"
             >
               <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: r.phase.color }} />
               <span className="flex-1 min-w-0">
