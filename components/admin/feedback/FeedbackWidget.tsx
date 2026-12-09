@@ -168,7 +168,7 @@ export function FeedbackWidget() {
         data-html2canvas-ignore
         onClick={() => setOpen(true)}
         aria-label={t("open")}
-        className="fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition hover:scale-105 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="fixed bottom-4 end-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition hover:scale-105 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <MessageSquarePlus className="h-5 w-5" />
       </button>
@@ -238,7 +238,7 @@ export function FeedbackWidget() {
                   onClick={captureScreenshot}
                   disabled={capturing}
                 >
-                  {capturing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Camera className="mr-2 h-4 w-4" />}
+                  {capturing ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : <Camera className="me-2 h-4 w-4" />}
                   {t("add_screenshot")}
                 </Button>
               ) : (
@@ -246,7 +246,7 @@ export function FeedbackWidget() {
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-muted-foreground">{t("screenshot_hint")}</span>
                     <Button type="button" variant="ghost" size="sm" onClick={() => setScreenshot(null)}>
-                      <X className="mr-1 h-3.5 w-3.5" />
+                      <X className="me-1 h-3.5 w-3.5" />
                       {t("remove_screenshot")}
                     </Button>
                   </div>
@@ -269,7 +269,7 @@ export function FeedbackWidget() {
               {t("cancel")}
             </Button>
             <Button onClick={submit} disabled={submitting} data-testid="feedback-submit">
-              {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {submitting && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
               {t("submit")}
             </Button>
           </DialogFooter>
