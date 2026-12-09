@@ -52,7 +52,7 @@ export function CustomerVerificationBanner({
               onClick={handleResend}
               disabled={sending}
             >
-              <Mail className="h-3.5 w-3.5 mr-1.5" />
+              <Mail className="h-3.5 w-3.5 me-1.5" />
               {sending ? tc("sending") : t("resend_cta")}
             </Button>
           </div>
