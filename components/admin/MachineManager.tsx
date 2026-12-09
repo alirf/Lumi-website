@@ -382,7 +382,7 @@ export function MachineManager({
           </p>
         </div>
         <Button onClick={openCreate}>
-          <Plus className="h-4 w-4 mr-2" />
+          <Plus className="h-4 w-4 me-2" />
           {t("machine_add")}
         </Button>
       </div>
@@ -480,7 +480,7 @@ export function MachineManager({
                       title={t("machine_downtime_history")}
                       data-testid="machine-history-toggle"
                     >
-                      {isExpanded ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
+                      {isExpanded ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" />}
                     </Button>
                   )}
                   <Button
@@ -532,7 +532,7 @@ export function MachineManager({
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-6 w-6 ml-auto text-destructive hover:text-destructive shrink-0"
+                          className="h-6 w-6 ms-auto text-destructive hover:text-destructive shrink-0"
                           onClick={() => deleteDowntime(machine, d.id)}
                         >
                           <Trash2 className="h-3 w-3" />
@@ -807,9 +807,9 @@ export function MachineManager({
                     data-testid="conn-test"
                   >
                     {testing ? (
-                      <Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" />
+                      <Loader2 className="h-3.5 w-3.5 me-2 animate-spin" />
                     ) : (
-                      <Printer className="h-3.5 w-3.5 mr-2" />
+                      <Printer className="h-3.5 w-3.5 me-2" />
                     )}
                     {t("machine_conn_test")}
                   </Button>
