@@ -84,14 +84,14 @@ function SortablePartPhaseRow({
 
       {phase.isDefault && (
         <Badge variant="secondary" className="text-xs shrink-0">
-          <Star className="h-3 w-3 mr-1" />
+          <Star className="h-3 w-3 me-1" />
           {t("part_phase_badge_standard")}
         </Badge>
       )}
 
       {phase.isPrintReady && (
         <Badge className="text-xs shrink-0 bg-green-100 text-green-700 hover:bg-green-100">
-          <Printer className="h-3 w-3 mr-1" />
+          <Printer className="h-3 w-3 me-1" />
           {t("part_phase_badge_print_ready")}
         </Badge>
       )}
@@ -239,7 +239,7 @@ export function PartPhaseManager({ initialPartPhases }: { initialPartPhases: Par
           </p>
         </div>
         <Button onClick={openCreate}>
-          <Plus className="h-4 w-4 mr-2" />
+          <Plus className="h-4 w-4 me-2" />
           {t("part_phase_add")}
         </Button>
       </div>
