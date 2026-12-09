@@ -171,7 +171,7 @@ function ProjectGanttRows({
 
               {/* Inline project label at left edge */}
               <div
-                className="absolute left-2 top-0 bottom-0 flex items-center gap-1.5 z-10 pointer-events-none"
+                className="absolute left-2 rtl:left-auto rtl:right-2 top-0 bottom-0 flex items-center gap-1.5 z-10 pointer-events-none"
                 style={{ maxWidth: 220 }}
               >
                 <button
@@ -180,7 +180,7 @@ function ProjectGanttRows({
                   onClick={() => toggleCollapsed(project.id)}
                 >
                   {isCollapsed ? (
-                    <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
+                    <ChevronRight className="h-3.5 w-3.5 text-muted-foreground rtl:rotate-180" />
                   ) : (
                     <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
                   )}
@@ -219,7 +219,7 @@ function ProjectGanttRows({
               {/* Add milestone button */}
               <button
                 type="button"
-                className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-muted transition-all z-10"
+                className="absolute right-2 rtl:right-auto rtl:left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-muted transition-all z-10"
                 onClick={(e) => {
                   e.stopPropagation();
                   setMilestoneDialog({ open: true, projectId: project.id, milestone: null });
