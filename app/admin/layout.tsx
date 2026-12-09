@@ -49,7 +49,7 @@ export default async function AdminLayout({
       <div className="flex h-screen bg-background">
         <AdminNav userRole={userRole} companyName={branding.companyName} logoUrl={branding.logoUrl} enabledFeatures={enabledFeatures} betaEnabled={betaEnabled} />
         <main id="main-content" className="flex-1 flex flex-col overflow-hidden pt-14 md:pt-0">
-          <div className="p-6 flex flex-col flex-1 min-h-0 overflow-y-auto overflow-x-hidden">{children}</div>
+          <div className="p-3 sm:p-4 lg:p-6 flex flex-col flex-1 min-h-0 overflow-y-auto overflow-x-hidden">{children}</div>
         </main>
         {betaEnabled && <FeedbackWidget />}
         <Toaster />
