@@ -19,7 +19,7 @@ function getSecret(): Uint8Array {
 }
 
 export async function createCustomerSession(customer: CustomerPayload): Promise<string> {
-  return new SignJWT({ id: customer.id, email: customer.email, name: customer.name, locale: customer.locale ?? "de" })
+  return new SignJWT({ id: customer.id, email: customer.email, name: customer.name, locale: customer.locale ?? "fa" })
     .setProtectedHeader({ alg: "HS256" })
     .setExpirationTime(EXPIRY)
     .setIssuedAt()
