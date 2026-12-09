@@ -115,7 +115,7 @@ export default async function Home({
   );
 
   return (
-    <div lang={locale} dir={locale === "fa" ? "rtl" : "ltr"} className={`${serif.variable} min-h-screen`}>
+    <div lang={locale} dir={locale === "fa" ? "rtl" : "ltr"} className={`${serif.variable} min-h-screen ${locale === "fa" ? "font-[var(--font-vazirmatn)]" : ""}`}>
       <Navbar companyName={companyName} t={t} tNav={tNav} />
       {editing ? (
         // The whole editing surface lives here, around the real page. The admin
