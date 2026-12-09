@@ -1,3 +1,5 @@
+# Default local-development stack.
+# Fast rebuilds only the dependency stage; application source is bind-mounted.
 services:
   mariadb:
     image: mariadb:11
@@ -11,19 +13,28 @@ services:
       - mariadbdata:/var/lib/mysql
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
 
   app:
-    build: .
+    build:
+      context: .
+      target: deps
+    command: ["/bin/sh", "./docker-dev-entrypoint.sh"]
+    init: true
     restart: unless-stopped
     ports:
       - "3000:3000"
+    # Do not make Compose wait for a cold MariaDB initialization. The app
+    # entrypoint waits for the TCP port before running Prisma migrations.
     depends_on:
       mariadb:
-        condition: service_healthy
+        condition: service_started
     environment:
+      NODE_ENV: development
+      NEXT_DIST_DIR: .next-docker
       DATABASE_URL: mysql://cms_user:cms_password@mariadb:3306/3dprinting_cms
       AUTH_SECRET: ${AUTH_SECRET}
       AUTH_URL: ${AUTH_URL:-http://localhost:3000}
@@ -37,8 +48,15 @@ services:
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
       GITHUB_REPO: ${GITHUB_REPO:-}
     volumes:
+      - .:/app
+      - dev_node_modules:/app/node_modules
+      - dev_next_cache:/app/.next-docker
+      - dev_npm_cache:/root/.npm
       - uploads:/app/public/uploads
 
 volumes:
   mariadbdata:
   uploads:
+  dev_node_modules:
+  dev_next_cache:
+  dev_npm_cache:
