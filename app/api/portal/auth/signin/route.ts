@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
   const ip = getClientIp(req);
   if (rateLimit(`portal-signin:${ip}`, 5, 60_000)) {
     return NextResponse.json(
-      { error: "Zu viele Anfragen. Bitte warte kurz." },
+      { errorCode: "RATE_LIMITED" },
       { status: 429, headers: { "Retry-After": "60" } }
     );
   }
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   const body = await req.json();
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Ungültige Eingabe" }, { status: 400 });
+    return NextResponse.json({ errorCode: "INVALID_INPUT" }, { status: 400 });
   }
 
   const { email, password } = parsed.data;
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
   const valid = customer ? await bcrypt.compare(password, customer.password) : false;
 
   if (!customer || !valid) {
-    return NextResponse.json({ error: "Ungültige E-Mail oder Passwort" }, { status: 401 });
+    return NextResponse.json({ errorCode: "INVALID_CREDENTIALS" }, { status: 401 });
   }
 
   const jwt = await createCustomerSession({ id: customer.id, email: customer.email, name: customer.name, locale: customer.locale });
