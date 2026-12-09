@@ -25,7 +25,7 @@ function AgendaRow({ e, today, hideCust, onSelect, t }: { e: PlanEntry; today: D
   return (
     <button
       className={cn(
-        "flex w-full items-center gap-3 rounded-lg border bg-card px-3 py-2.5 text-left transition hover:border-muted-foreground/40 hover:shadow-sm",
+        "flex w-full items-center gap-3 rounded-lg border bg-card px-3 py-2.5 text-start transition hover:border-muted-foreground/40 hover:shadow-sm",
         e.done && "opacity-70"
       )}
       onClick={() => onSelect(e)}
@@ -68,7 +68,7 @@ function AgendaRow({ e, today, hideCust, onSelect, t }: { e: PlanEntry; today: D
         ) : (
           e.phase && <PhaseBadge name={e.phase.name} color={e.phase.color} />
         )}
-        <span className={cn("min-w-[92px] text-right text-[12px] font-medium text-muted-foreground", e.overdue && "font-semibold text-[color:var(--destructive)]")}>
+        <span className={cn("min-w-[92px] text-start text-[12px] font-medium text-muted-foreground", e.overdue && "font-semibold text-[color:var(--destructive)]")}>
           {e.done ? t("planning_done") : formatRel(diff, t)}
         </span>
       </div>
@@ -105,7 +105,7 @@ export function PlanningAgenda({ focus, today, entries, hideCust, onSelect }: Pr
         <div className="rounded-lg bg-[color:var(--destructive)]/5 p-2">
           <div className="flex items-center gap-2 px-2.5 py-2 text-[12px] font-semibold uppercase tracking-wide text-[color:var(--destructive)]">
             <AlertTriangle className="h-3.5 w-3.5" /> {t("planning_overdue")}
-            <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{overdue.length}</span>
+            <span className="ms-auto rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{overdue.length}</span>
           </div>
           <div className="flex flex-col gap-1">
             {overdue
