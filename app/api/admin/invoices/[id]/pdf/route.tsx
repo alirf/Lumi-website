@@ -6,7 +6,6 @@ import { prisma } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import { buildBranding, invoiceToDocumentData, buildSepaQrDataUrl } from "@/lib/billing-pdf";
 import { renderInvoicePdf } from "@/lib/billing-render";
-import { getRecipientLocale } from "@/lib/email-locale";
 import { getUploadDir } from "@/lib/uploads";
 
 export async function GET(
@@ -46,8 +45,7 @@ export async function GET(
 
   // Live render for DRAFT (or fallback if archive read failed)
   const settings = await getSettings();
-  const rawLocale = await getRecipientLocale(invoice.order.customerEmail);
-  const locale: "de" | "en" = rawLocale === "en" ? "en" : "de";
+  const locale = "en" as const;
   const branding = await buildBranding(settings);
   if (locale === "en" && settings.billing_footer_en) {
     branding.footer = settings.billing_footer_en;
