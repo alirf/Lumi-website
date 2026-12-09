@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Noto_Sans_Arabic } from "next/font/google";
+import { Geist, Vazirmatn } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthSessionProvider } from "@/components/SessionProvider";
@@ -12,9 +12,10 @@ const geist = Geist({
   subsets: ["latin"],
 });
 
-const notoArabic = Noto_Sans_Arabic({
-  variable: "--font-noto-arabic",
+const vazirmatn = Vazirmatn({
+  variable: "--font-vazirmatn",
   subsets: ["arabic", "latin"],
+  display: "swap",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,7 +43,7 @@ export default async function RootLayout({
           <style dangerouslySetInnerHTML={{ __html: accentCss }} />
         </head>
       ) : null}
-      <body className={`${geist.variable} ${notoArabic.variable} ${locale === "fa" ? "font-[var(--font-noto-arabic)]" : ""} antialiased`}>
+      <body className={`${geist.variable} ${vazirmatn.variable} ${locale === "fa" ? "font-[var(--font-vazirmatn)]" : ""} antialiased`}>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-background focus:text-foreground focus:rounded-md focus:shadow-lg focus:border focus:outline-none"
