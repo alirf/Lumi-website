@@ -1,12 +1,17 @@
+# syntax=docker/dockerfile:1.7
+
 FROM node:20-alpine AS deps
 WORKDIR /app
 
 RUN apk add --no-cache openssl
 
 COPY package*.json ./
-COPY prisma ./prisma/
+# Prisma's install hook only needs the schema. Copying all migrations here
+# would invalidate the dependency-install layer whenever a migration changes.
+COPY prisma/schema.prisma ./prisma/schema.prisma
 
-RUN npm ci --legacy-peer-deps
+# Reuse downloaded npm tarballs even when the dependency layer must be rebuilt.
+RUN --mount=type=cache,target=/root/.npm npm ci --legacy-peer-deps
 
 # ─── builder ──────────────────────────────────────────────────────────────────
 FROM node:20-alpine AS builder
@@ -51,9 +56,9 @@ COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/lib/permissions.js ./lib/permissions.js
 # Wiki markdown files (read at runtime by lib/wiki.ts)
 COPY --from=builder /app/docs ./docs
-# Full node_modules for Prisma CLI + engines
+# Keep the full dependency tree for the Prisma CLI used by the entrypoint.
+# Prisma Client was generated in the builder and is already included here.
 COPY --from=builder /app/node_modules ./node_modules
-RUN npx prisma generate
 
 COPY docker-entrypoint.sh ./
 RUN chmod +x docker-entrypoint.sh && \
