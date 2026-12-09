@@ -358,8 +358,8 @@ export const BLOCK_DEFS: BlockDef[] = [
     icon: "Columns2",
     defaults: () => ({
       background: "white",
-      headline: { de: "Überschrift", en: "Headline" },
-      body: { de: "Dein Text …", en: "" },
+      headline: { fa: "عنوان", de: "Überschrift", en: "Headline" },
+      body: { fa: "متن شما…", de: "Dein Text …", en: "" },
       image: "",
       alt: emptyLocalized(),
       imageSide: "right",
