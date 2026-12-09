@@ -824,7 +824,7 @@ export function OrderDetail({ order, phases, teamMembers, currentUserId, isAdmin
                           {item.data.user && <span className="font-medium text-foreground">{item.data.user.name}</span>}
                           {" "}{getActionLabel(item.data.action)}
                           {item.data.details && <span className="italic"> · {item.data.details}</span>}
-                          <span className="ml-2">{formatDate(item.data.createdAt, locale)}</span>
+                          <span className="ms-2">{formatDate(item.data.createdAt, locale)}</span>
                         </p>
                       </div>
                     ) : (
@@ -843,7 +843,7 @@ export function OrderDetail({ order, phases, teamMembers, currentUserId, isAdmin
                               {" "}{formatDate(item.data.createdAt, locale)}
                             </span>
                             {item.data.sentToCustomer && (
-                              <span className="ml-2 inline-flex items-center gap-1 text-xs text-muted-foreground border rounded-full px-2 py-0.5 align-middle">
+                              <span className="ms-2 inline-flex items-center gap-1 text-xs text-muted-foreground border rounded-full px-2 py-0.5 align-middle">
                                 <Mail className="h-3 w-3" />
                                 {t("order_detail_customer_message_sent_badge")}
                               </span>
@@ -867,14 +867,14 @@ export function OrderDetail({ order, phases, teamMembers, currentUserId, isAdmin
                       value={comment} onChange={(e) => setComment(e.target.value)} rows={3}
                       onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) handleAddComment(); }} />
                   </div>
-                  <div className="flex items-center justify-between pl-11">
+                  <div className="flex items-center justify-between ps-11">
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground select-none">
                       <span>@ @mention</span><span>·</span>
                       <KbdGroup><Kbd>⌘</Kbd><Kbd>↩</Kbd></KbdGroup>
                       <span>senden</span>
                     </div>
                     <Button size="sm" onClick={handleAddComment} disabled={!comment.trim() || commenting}>
-                      <Send className="h-3 w-3 mr-1.5" />
+                      <Send className="h-3 w-3 me-1.5" />
                       {commenting ? t("order_detail_comment_submitting") : t("order_detail_comment_submit")}
                     </Button>
                   </div>
@@ -918,14 +918,14 @@ export function OrderDetail({ order, phases, teamMembers, currentUserId, isAdmin
                       value={comment} onChange={(e) => setComment(e.target.value)} rows={3}
                       onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) handleAddComment(); }} />
                   </div>
-                  <div className="flex items-center justify-between pl-11">
+                  <div className="flex items-center justify-between ps-11">
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground select-none">
                       <span>@ @mention</span><span>·</span>
                       <KbdGroup><Kbd>⌘</Kbd><Kbd>↩</Kbd></KbdGroup>
                       <span>senden</span>
                     </div>
                     <Button size="sm" onClick={handleAddComment} disabled={!comment.trim() || commenting}>
-                      <Send className="h-3 w-3 mr-1.5" />
+                      <Send className="h-3 w-3 me-1.5" />
                       {commenting ? t("order_detail_comment_submitting") : t("order_detail_comment_submit")}
                     </Button>
                   </div>
@@ -949,7 +949,7 @@ export function OrderDetail({ order, phases, teamMembers, currentUserId, isAdmin
                         {l.user && <span className="font-medium text-foreground">{l.user.name}</span>}
                         {" "}{getActionLabel(l.action)}
                         {l.details && <span className="italic"> · {l.details}</span>}
-                        <span className="ml-2">{formatDate(l.createdAt, locale)}</span>
+                        <span className="ms-2">{formatDate(l.createdAt, locale)}</span>
                       </p>
                     </div>
                   ))}
@@ -976,7 +976,7 @@ export function OrderDetail({ order, phases, teamMembers, currentUserId, isAdmin
                             <span className="font-semibold">{c.author.name}</span>
                             {" "}
                             <span className="text-muted-foreground">{t("order_detail_activity_messaged")} {formatDate(c.createdAt, locale)}</span>
-                            <span className="ml-2 inline-flex items-center gap-1 text-xs text-muted-foreground border rounded-full px-2 py-0.5 align-middle">
+                            <span className="ms-2 inline-flex items-center gap-1 text-xs text-muted-foreground border rounded-full px-2 py-0.5 align-middle">
                               <Mail className="h-3 w-3" />
                               {t("order_detail_customer_message_sent_badge")}
                             </span>
@@ -1002,14 +1002,14 @@ export function OrderDetail({ order, phases, teamMembers, currentUserId, isAdmin
                       value={customerMessage} onChange={(e) => setCustomerMessage(e.target.value)} rows={3}
                       onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) handleSendCustomerMessage(); }} />
                   </div>
-                  <div className="flex items-center justify-between pl-11">
+                  <div className="flex items-center justify-between ps-11">
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground select-none">
                       <span>@ @mention</span><span>·</span>
                       <KbdGroup><Kbd>⌘</Kbd><Kbd>↩</Kbd></KbdGroup>
                       <span>senden</span>
                     </div>
                     <Button size="sm" onClick={handleSendCustomerMessage} disabled={!customerMessage.trim() || sendingCustomerMessage}>
-                      <Send className="h-3 w-3 mr-1.5" />
+                      <Send className="h-3 w-3 me-1.5" />
                       {sendingCustomerMessage ? t("order_detail_customer_message_submitting") : t("order_detail_customer_message_submit")}
                     </Button>
                   </div>
@@ -1156,7 +1156,7 @@ export function OrderDetail({ order, phases, teamMembers, currentUserId, isAdmin
                   <p className="text-green-600 font-medium">
                     {t("order_detail_survey_received")}{" "}
                     {order.surveyResponse.answers && order.surveyResponse.answers.length > 0 && (
-                      <span className="ml-1 text-foreground font-normal">
+                      <span className="ms-1 text-foreground font-normal">
                         ⭐{" "}
                         {(
                           order.surveyResponse.answers.reduce((s, a) => s + a.rating, 0) /
