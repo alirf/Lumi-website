@@ -738,7 +738,7 @@ export async function sendInvoiceEmail({
     getSettings(),
     getRecipientLocale(customerEmail),
   ]);
-  const locale: "de" | "en" = rawLocale === "en" ? "en" : "de";
+  const locale = rawLocale;
   const companyName = settings.company_name ?? "3D Print CMS";
   const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
@@ -804,7 +804,7 @@ export async function sendPaymentReminderEmail({
     getSettings(),
     getRecipientLocale(customerEmail),
   ]);
-  const locale: "de" | "en" = rawLocale === "en" ? "en" : "de";
+  const locale = rawLocale;
   const companyName = settings.company_name ?? "3D Print CMS";
   const signature = getEmailSignature(settings, locale);
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
