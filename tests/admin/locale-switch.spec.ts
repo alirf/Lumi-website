@@ -1,4 +1,5 @@
 import { test, expect } from "../fixtures/test-base";
+import { prismaTest } from "../fixtures/db";
 
 test.use({ storageState: "tests/.auth/admin.json" });
 
@@ -33,6 +34,11 @@ test.describe("Locale switch — admin user", () => {
     await expect(page.getByText("Orders & Production", { exact: false })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     expect((await page.context().cookies()).find((cookie) => cookie.name === "locale")?.value).toBe("en");
+    const englishPreference = await prismaTest.user.findUnique({
+      where: { email: "admin@3dprinting.local" },
+      select: { locale: true },
+    });
+    expect(englishPreference?.locale).toBe("en");
 
     await page.getByRole("button", { name: /Switch to Deutsch/i }).click();
     await expect(page.getByText("Aufträge & Produktion", { exact: false })).toBeVisible();
@@ -42,6 +48,11 @@ test.describe("Locale switch — admin user", () => {
     await expect(page.getByText("سفارش‌ها و تولید", { exact: false })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "fa");
     expect((await page.context().cookies()).find((cookie) => cookie.name === "locale")?.value).toBe("fa");
+    const persianPreference = await prismaTest.user.findUnique({
+      where: { email: "admin@3dprinting.local" },
+      select: { locale: true },
+    });
+    expect(persianPreference?.locale).toBe("fa");
 
     await page.reload();
     await expect(page.getByRole("heading", { name: "داشبورد" })).toBeVisible();
