@@ -173,7 +173,7 @@ function PhaseChip({
                   setOpen(false);
                 }}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[13px] hover:bg-accent",
+                  "flex items-center gap-2.5 rounded-md px-2 py-1.5 text-start text-[13px] hover:bg-accent",
                   active && "bg-accent font-medium"
                 )}
               >
@@ -250,7 +250,7 @@ function OrderTypeChip({
                   setOpen(false);
                 }}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[13px] hover:bg-accent",
+                  "flex items-center gap-2.5 rounded-md px-2 py-1.5 text-start text-[13px] hover:bg-accent",
                   active && "bg-accent font-medium"
                 )}
               >
@@ -372,7 +372,7 @@ function DeadlineChip({
               key={p.key}
               type="button"
               onClick={() => setOffset(p.offset)}
-              className="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[13px] hover:bg-accent"
+              className="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-start text-[13px] hover:bg-accent"
             >
               <Calendar className="h-3 w-3 opacity-55" />
               <span>{t(`order_header_preset_${p.key}` as const)}</span>
@@ -402,7 +402,7 @@ function DeadlineChip({
                 onChange(null);
                 setOpen(false);
               }}
-              className="mt-2 w-full rounded-md px-2 py-1.5 text-left text-[12px] text-muted-foreground hover:bg-accent hover:text-foreground"
+              className="mt-2 w-full rounded-md px-2 py-1.5 text-start text-[12px] text-muted-foreground hover:bg-accent hover:text-foreground"
             >
               {t("order_header_clear_deadline")}
             </button>
@@ -459,7 +459,7 @@ function AssigneeStack({
               ? t("order_header_assign_count", { count: assignees.length })
               : t("order_header_assign_tooltip")
           }
-          className="group inline-flex items-center rounded-full border border-dashed border-border/80 bg-background py-[3px] pl-[3px] pr-1.5 transition-all hover:border-foreground/30 hover:bg-accent/40"
+          className="group inline-flex items-center rounded-full border border-dashed border-border/80 bg-background py-[3px] ps-[3px] pe-1.5 transition-all hover:border-foreground/30 hover:bg-accent/40"
         >
           <span className="flex -space-x-1.5">
             {assignees.length === 0 && (
@@ -528,9 +528,9 @@ function AssigneeStack({
               key={p.id}
               type="button"
               onClick={() => toggle(p.id)}
-              className="group/row relative flex w-full items-center gap-2.5 px-2.5 py-1.5 text-left transition-colors hover:bg-accent"
+              className="group/row relative flex w-full items-center gap-2.5 px-2.5 py-1.5 text-start transition-colors hover:bg-accent"
             >
-              <span className="absolute bottom-1.5 left-0 top-1.5 w-[2px] rounded-r-sm bg-primary/70" />
+              <span className="absolute bottom-1.5 start-0 top-1.5 w-[2px] rounded-r-sm bg-primary/70" />
               <Avatar size="sm" className="ring-1 ring-primary/20">
                 <AvatarFallback className="bg-primary/15 text-[9px] font-medium text-primary">
                   {getInitials(p.name)}
@@ -558,7 +558,7 @@ function AssigneeStack({
               key={p.id}
               type="button"
               onClick={() => toggle(p.id)}
-              className="flex w-full items-center gap-2.5 px-2.5 py-1.5 text-left transition-colors hover:bg-accent"
+              className="flex w-full items-center gap-2.5 px-2.5 py-1.5 text-start transition-colors hover:bg-accent"
             >
               <Avatar size="sm" className="opacity-80">
                 <AvatarFallback className="bg-muted text-[9px] font-medium text-muted-foreground">
@@ -664,7 +664,7 @@ function PrototypeChip({
               onToggle();
             }}
             disabled={toggling || disabled}
-            className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-[13px] transition-colors hover:bg-accent disabled:opacity-50"
+            className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-start text-[13px] transition-colors hover:bg-accent disabled:opacity-50"
           >
             <span>{t("order_header_prototype_deactivate")}</span>
             <X className="h-3.5 w-3.5 opacity-50" />
@@ -721,7 +721,7 @@ function HeaderOverflowMenu({
             onToggleArchive();
           }}
           disabled={archiving || readOnly}
-          className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[13px] hover:bg-accent disabled:opacity-50"
+          className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-start text-[13px] hover:bg-accent disabled:opacity-50"
         >
           {isArchived ? (
             <>
@@ -742,7 +742,7 @@ function HeaderOverflowMenu({
                 type="button"
                 disabled={rejecting}
                 data-testid="order-reject-trigger"
-                className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[13px] text-destructive hover:bg-destructive/10 disabled:opacity-50"
+                className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-start text-[13px] text-destructive hover:bg-destructive/10 disabled:opacity-50"
               >
                 <Ban className="h-3.5 w-3.5" />
                 {rejecting ? t("order_reject_rejecting") : t("order_reject_action")}
@@ -788,7 +788,7 @@ function HeaderOverflowMenu({
               <button
                 type="button"
                 disabled={deleting}
-                className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[13px] text-destructive hover:bg-destructive/10 disabled:opacity-50"
+                className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-start text-[13px] text-destructive hover:bg-destructive/10 disabled:opacity-50"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 {deleting ? t("order_detail_deleting") : t("order_detail_delete")}
@@ -929,7 +929,7 @@ export function OrderHeaderMinimal({
                 href="/admin/orders"
                 className="inline-flex items-center gap-1 hover:text-foreground"
               >
-                <ArrowLeft className="h-3 w-3" />
+                <ArrowLeft className="h-3 w-3 rtl:rotate-180" />
                 <span>{t("order_detail_back")}</span>
               </Link>
               <span className="opacity-40">/</span>
