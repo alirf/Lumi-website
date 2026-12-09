@@ -2,8 +2,8 @@
 set -eu
 
 # The named node_modules volume survives container rebuilds. Compare its
-# installed lockfile fingerprint with the bind-mounted project lockfile so
-# dependency installation runs only when package-lock.json actually changes.
+# dependency and Prisma-schema fingerprints with the bind-mounted project so
+# npm ci runs only when the lockfile changes and Prisma Client only when schema changes.
 lock_hash="$(sha256sum package-lock.json | cut -d ' ' -f 1)"
 schema_hash="$(sha256sum prisma/schema.prisma | cut -d ' ' -f 1)"
 installed_lock_hash="$(cat node_modules/.package-lock.sha256 2>/dev/null || true)"
