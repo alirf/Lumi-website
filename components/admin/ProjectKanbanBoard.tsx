@@ -351,7 +351,7 @@ export function ProjectKanbanBoard({ phases: initialPhases, initialProjects, vie
               >
                 <span className="w-2 h-2 rounded-full" style={{ backgroundColor: phase.color }} />
                 {phase.name}
-                <span className="ml-0.5 px-1.5 py-0.5 rounded-full text-xs bg-muted text-muted-foreground">
+                <span className="ms-0.5 px-1.5 py-0.5 rounded-full text-xs bg-muted text-muted-foreground">
                   {getProjectsForPhase(phase.id).length}
                 </span>
               </button>
