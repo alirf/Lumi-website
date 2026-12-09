@@ -101,7 +101,10 @@
     "iteration_start_failed": "Error starting iteration",
     "all": "All",
     "none": "None",
-    "language": "Language"
+    "language": "Language",
+    "switch_to_fa": "Switch to Persian",
+    "switch_to_en": "Switch to English",
+    "switch_to_de": "Switch to German"
   },
   "nav": {
     "dashboard": "Dashboard",
