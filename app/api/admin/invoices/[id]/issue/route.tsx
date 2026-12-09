@@ -7,7 +7,6 @@ import { renderInvoicePdf } from "@/lib/billing-render";
 import { archiveInvoicePdf } from "@/lib/billing-archive";
 import { buildBranding, invoiceToDocumentData, buildSepaQrDataUrl } from "@/lib/billing-pdf";
 import { getSettings } from "@/lib/settings";
-import { getRecipientLocale } from "@/lib/email-locale";
 import { sendInvoiceEmail } from "@/lib/email";
 import { assertFeature } from "@/lib/features";
 
@@ -39,8 +38,7 @@ export async function POST(
       });
       if (!fullInvoice || !invoice.number) return null;
 
-      const rawLocale = await getRecipientLocale(fullInvoice.order.customerEmail);
-      const locale: "de" | "en" = rawLocale === "en" ? "en" : "de";
+      const locale = "en" as const;
       const branding = await buildBranding(settings);
       if (locale === "en" && settings.billing_footer_en) {
         branding.footer = settings.billing_footer_en;
