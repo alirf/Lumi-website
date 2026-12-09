@@ -1,0 +1,51 @@
+name: Temporary dependency refresh
+
+on:
+  push:
+    branches:
+      - feat/persian-localization
+    paths:
+      - .github/workflows/temporary-dependency-refresh.yml
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out target branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/persian-localization
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+
+      - name: Upgrade Next.js
+        run: npm install --legacy-peer-deps --no-audit --no-fund next@16.5.1
+
+      - name: Upgrade ESLint and shadcn CLI
+        run: npm install --legacy-peer-deps --save-dev --no-audit --no-fund eslint@10.16.0 eslint-config-next@16.5.1 shadcn@4.24.1
+
+      - name: Verify clean reproducible installation
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+
+      - name: Verify resolved package versions
+        run: |
+          npm ls eslint eslint-config-next next shadcn
+          node -e "const p=require('./package-lock.json'); const bad=Object.keys(p.packages).filter(k=>k.split('node_modules/').pop()==='node-domexception'); if(bad.length){console.error('Deprecated node-domexception remains:',bad); process.exit(1)} console.log('Verified: node-domexception is absent from package-lock.json')"
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Commit package manifests and lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "chore(deps): upgrade ESLint and remove deprecated transitive dependency"
+          git push origin HEAD:feat/persian-localization
