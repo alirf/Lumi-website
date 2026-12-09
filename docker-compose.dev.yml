@@ -1,0 +1,22 @@
+# Development-only override.
+# Run with: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+services:
+  app:
+    build:
+      context: .
+      target: deps
+    command: ["/bin/sh", "./docker-dev-entrypoint.sh"]
+    init: true
+    environment:
+      NODE_ENV: development
+      NEXT_DIST_DIR: .next-docker
+    volumes:
+      # Live source edits are reflected by Next.js without rebuilding an image.
+      - .:/app
+      # Keep dependencies and Next's dev cache outside the source bind mount.
+      - dev_node_modules:/app/node_modules
+      - dev_next_cache:/app/.next-docker
+
+volumes:
+  dev_node_modules:
+  dev_next_cache:
