@@ -55,7 +55,7 @@ export function ItemToolbar({
   const items = (edit.data(blockId).items as Record<string, unknown>[]) ?? [];
 
   return (
-    <div className="landing-edit-chrome absolute -top-3 right-2 z-30 rounded-lg border border-border bg-popover/95 p-0.5 shadow-sm backdrop-blur">
+    <div className="landing-edit-chrome absolute -top-3 end-2 z-30 rounded-lg border border-border bg-popover/95 p-0.5 shadow-sm backdrop-blur">
       <button
         type="button"
         aria-label={edit.labels.removeItem}
