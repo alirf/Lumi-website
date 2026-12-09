@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Keine Dateien gefunden" }, { status: 400 });
     }
 
-    const config = await getOrderFormConfig("de");
+    const config = await getOrderFormConfig("fa");
     const maxBytes = config.maxFileMb * 1024 * 1024;
     const allowedExtensions = new Set(config.acceptedFormats);
     if (config.maxFiles > 0 && files.length > config.maxFiles) {
