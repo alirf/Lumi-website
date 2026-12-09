@@ -36,23 +36,23 @@ function MonthBar({ e, onClick }: { e: Seg; onClick: (e: PlanEntry) => void }) {
   return (
     <button
       className={cn(
-        "pointer-events-auto absolute flex items-center gap-1.5 overflow-hidden whitespace-nowrap border border-l-[3px] px-1.5 text-[11px] font-medium text-foreground transition hover:brightness-95",
+        "pointer-events-auto absolute flex items-center gap-1.5 overflow-hidden whitespace-nowrap border border-s-[3px] px-1.5 text-[11px] font-medium text-foreground transition hover:brightness-95",
         e.done && "line-through opacity-70"
       )}
       style={{
-        left: `calc(${leftPct}% + 4px)`,
+        insetInlineStart: `calc(${leftPct}% + 4px)`,
         width: `calc(${widthPct}% - 8px)`,
         top,
         height: M_BAR_H,
         background: isMs ? "var(--card)" : c.background,
         borderColor: c.borderColor,
-        borderLeftColor: c.accent,
+        borderInlineStartColor: c.accent,
         borderStyle: isMs ? "dashed" : "solid",
-        borderLeftStyle: "solid",
-        borderTopLeftRadius: e.contL ? 0 : 5,
-        borderBottomLeftRadius: e.contL ? 0 : 5,
-        borderTopRightRadius: e.contR ? 0 : 5,
-        borderBottomRightRadius: e.contR ? 0 : 5,
+        borderInlineStartStyle: "solid",
+        borderStartStartRadius: e.contL ? 0 : 5,
+        borderEndStartRadius: e.contL ? 0 : 5,
+        borderStartEndRadius: e.contR ? 0 : 5,
+        borderEndEndRadius: e.contR ? 0 : 5,
       }}
       onClick={() => onClick(e)}
       title={isMs ? e.title : `${e.title} · ${e.customer}`}
@@ -162,7 +162,7 @@ export function PlanningMonth({ focus, today, entries, onSelect }: Props) {
                   return (
                     <div
                       key={ymd(d)}
-                      className={cn("border-r p-1.5 last:border-r-0", we && "bg-muted/40", !inMonth && "bg-muted/25")}
+                      className={cn("border-e p-1.5 last:border-e-0", we && "bg-muted/40", !inMonth && "bg-muted/25")}
                       style={{ background: isToday ? BRAND_SOFT : undefined }}
                     >
                       <div className="flex px-0.5 pt-0.5">
