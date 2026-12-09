@@ -9,6 +9,11 @@ export const STORAGE_STATE = path.join(__dirname, "tests/.auth/admin.json");
 
 const TEST_PORT = 3001;
 const TEST_BASE_URL = `http://localhost:${TEST_PORT}`;
+// Keep the app server on the same isolated database URL as tests/fixtures/db.ts.
+// This database is reset by the Playwright global setup; never point it at dev/prod.
+const TEST_DATABASE_URL =
+  process.env.DATABASE_URL_TEST ??
+  "mysql://joberndo@localhost:3306/3dprinting_cms_test";
 
 export default defineConfig({
   testDir: "./tests",
@@ -73,7 +78,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
     env: {
-      DATABASE_URL: process.env.DATABASE_URL_TEST ?? "",
+      DATABASE_URL: TEST_DATABASE_URL,
       AUTH_SECRET: process.env.AUTH_SECRET ?? "test-secret-key-change-in-production-min-32-chars",
       AUTH_URL: TEST_BASE_URL,
       UPLOAD_DIR: process.env.UPLOAD_DIR ?? "public/uploads",
