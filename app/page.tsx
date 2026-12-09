@@ -18,7 +18,7 @@ import { InlineText } from "@/components/landing/edit/InlineText";
 import { AddBlockBar } from "@/components/landing/edit/AddBlockBar";
 import { editLabels } from "@/lib/landing/edit-labels";
 import { getActor, can } from "@/lib/authz";
-import { isValidLocale, type Locale } from "@/i18n/locale";
+import { DEFAULT_LOCALE, isValidLocale, type Locale } from "@/i18n/locale";
 import { CONTENT } from "./content";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
@@ -55,9 +55,10 @@ export default async function Home({
 
   // The admin editor previews this page in an iframe and needs to see the
   // language it is currently editing, which is not the admin's own cookie
-  // locale. Harmless as a public param — the page carries a DE|EN switcher.
+  // locale. Harmless as a public param — the page carries a three-locale switcher.
   const { preview_locale, edit } = await searchParams;
-  const cookieLocale: Locale = (await getLocale()) === "en" ? "en" : "de";
+  const currentLocale = await getLocale();
+  const cookieLocale: Locale = isValidLocale(currentLocale) ? currentLocale : DEFAULT_LOCALE;
   const locale: Locale =
     preview_locale && isValidLocale(preview_locale) ? preview_locale : cookieLocale;
 
@@ -114,7 +115,7 @@ export default async function Home({
   );
 
   return (
-    <div className={`${serif.variable} min-h-screen`}>
+    <div lang={locale} dir={locale === "fa" ? "rtl" : "ltr"} className={`${serif.variable} min-h-screen`}>
       <Navbar companyName={companyName} t={t} tNav={tNav} />
       {editing ? (
         // The whole editing surface lives here, around the real page. The admin
