@@ -50,7 +50,7 @@ function TimelineBar({ e, onClick, hideCust }: { e: Positioned; onClick: (e: Pla
   return (
     <button
       className={cn(
-        "absolute flex items-center gap-1.5 overflow-hidden whitespace-nowrap border border-l-[3px] px-2 transition hover:brightness-95",
+        "absolute flex items-center gap-1.5 overflow-hidden whitespace-nowrap border border-s-[3px] px-2 transition hover:brightness-95",
         e.done && "opacity-70"
       )}
       style={{
@@ -120,7 +120,7 @@ export function PlanningTimeline({ focus, today, entries, teamOrder, hideCust, h
           {/* header */}
           <div className="flex border-b bg-card">
             <div
-              className="sticky left-0 z-10 flex items-center border-r bg-card px-3.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground"
+              className="sticky start-0 z-10 flex items-center border-e bg-card px-3.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground"
               style={{ width: NAME_W, minHeight: 48 }}
             >
               Team / Tag
