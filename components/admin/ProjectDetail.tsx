@@ -202,7 +202,7 @@ function PhaseChip({
                   setOpen(false);
                 }}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[13px] hover:bg-accent",
+                  "flex items-center gap-2.5 rounded-md px-2 py-1.5 text-start text-[13px] hover:bg-accent",
                   active && "bg-accent font-medium"
                 )}
               >
@@ -255,7 +255,7 @@ function CommentComposer({
           }}
         />
       </div>
-      <div className="flex items-center justify-between pl-11">
+      <div className="flex items-center justify-between ps-11">
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground select-none">
           <KbdGroup>
             <Kbd>⌘</Kbd>
@@ -264,7 +264,7 @@ function CommentComposer({
           <span>{t("project_detail_comment_hint_send")}</span>
         </div>
         <Button size="sm" onClick={onSubmit} disabled={!comment.trim() || commenting}>
-          <Send className="h-3 w-3 mr-1.5" />
+          <Send className="h-3 w-3 me-1.5" />
           {commenting ? t("project_detail_saving") : t("project_detail_comment_send")}
         </Button>
       </div>
@@ -528,7 +528,7 @@ export function ProjectDetail({
             className="gap-1.5 shrink-0"
             onClick={() => router.push("/admin/projects")}
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
             {t("project_detail_back")}
           </Button>
           <span className="text-muted-foreground">/</span>
@@ -758,7 +758,7 @@ export function ProjectDetail({
                           {item.data.user && <span className="font-medium text-foreground">{item.data.user.name}</span>}
                           {" "}{auditActionLabel(item.data.action)}
                           {item.data.details && <span className="italic"> · {item.data.details}</span>}
-                          <span className="ml-2">{formatDate(item.data.createdAt, dateLocale)}</span>
+                          <span className="ms-2">{formatDate(item.data.createdAt, dateLocale)}</span>
                         </p>
                       </div>
                     ) : (
@@ -842,7 +842,7 @@ export function ProjectDetail({
                         {l.user && <span className="font-medium text-foreground">{l.user.name}</span>}
                         {" "}{auditActionLabel(l.action)}
                         {l.details && <span className="italic"> · {l.details}</span>}
-                        <span className="ml-2">{formatDate(l.createdAt, dateLocale)}</span>
+                        <span className="ms-2">{formatDate(l.createdAt, dateLocale)}</span>
                       </p>
                     </div>
                   ))}
@@ -868,7 +868,7 @@ export function ProjectDetail({
                   className="h-7 px-2 text-xs"
                   onClick={() => setLinkOrderOpen(true)}
                 >
-                  <Plus className="h-3.5 w-3.5 mr-1" />
+                  <Plus className="h-3.5 w-3.5 me-1" />
                   {t("project_detail_link_order")}
                 </Button>
               </div>
