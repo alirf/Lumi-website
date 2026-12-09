@@ -150,7 +150,7 @@ function Navbar({
 }) {
   return (
     <nav
-      aria-label="Hauptnavigation"
+      aria-label={tNav("public_navigation")}
       className="fixed top-0 inset-x-0 z-50 border-b backdrop-blur-md"
       style={{
         backgroundColor: "color-mix(in oklch, var(--landing-hero-bg) 80%, transparent)",
@@ -158,11 +158,11 @@ function Navbar({
       }}
     >
       <div className="container mx-auto flex flex-wrap items-center justify-between gap-3 px-3 py-3 sm:px-6 sm:py-4">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <Printer className="h-5 w-5" style={{ color: "var(--landing-accent)" }} />
           <span className="max-w-[7rem] truncate text-white font-semibold text-base sm:max-w-none sm:text-lg">{companyName}</span>
         </div>
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
           <div className="text-white/70 hover:text-white">
             <LanguageSwitcher />
           </div>
