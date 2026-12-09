@@ -22,7 +22,7 @@ test("customer locale is restored from the account and synced to the cookie on l
   await expect(page.locator("html")).toHaveAttribute("lang", "fa");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 
-  await page.getByRole("button", { name: /Switch to English/i }).click();
+  await page.locator('[data-locale="en"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
 
