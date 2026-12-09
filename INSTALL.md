@@ -40,6 +40,41 @@ Admin login: `admin@3dprinting.local` / `admin123`
 
 ---
 
+## Fast local development with Docker
+
+For day-to-day development, use the development Compose override. It runs `next dev`
+with hot reload instead of running the production `next build` on every code change.
+
+First start (the dependency image is built once):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+```
+
+Later starts:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+```
+
+Open [http://localhost:3000](http://localhost:3000). Source files are bind-mounted, so
+ordinary code changes appear without rebuilding the image. Installed packages and the
+Next.js development cache live in named Docker volumes. The startup script compares
+the installed dependency fingerprint with `package-lock.json` and runs `npm ci`
+only when the lockfile changes. Pending Prisma migrations are applied before Next starts.
+
+Stop the development stack without deleting the database or dependency caches:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml down
+```
+
+Do not use `down -v` unless you intentionally want to delete the database, uploads,
+and development caches. The production Compose setup remains separate and uses the
+optimized multi-stage Dockerfile with `next build`.
+
+---
+
 ## Raspberry Pi Setup
 
 ### Install Docker on Raspberry Pi OS
