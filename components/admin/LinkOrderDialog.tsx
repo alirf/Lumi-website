@@ -92,12 +92,12 @@ export function LinkOrderDialog({
         </DialogHeader>
 
         <div className="relative">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute start-3 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Aufträge suchen..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
+            className="ps-9"
             autoFocus
           />
         </div>
@@ -141,7 +141,7 @@ export function LinkOrderDialog({
                   variant="outline"
                   onClick={() => handleLink(order.id)}
                   disabled={linking === order.id}
-                  className="shrink-0 ml-3"
+                  className="shrink-0 ms-3"
                 >
                   {linking === order.id ? "..." : "Verknüpfen"}
                 </Button>
