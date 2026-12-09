@@ -84,7 +84,7 @@
 
 درخت مخزن فاقد فایل Workflow زیر `.github/workflows` بود؛ بنابراین CI خودکار در این مخزن پیدا نشد.
 
-**مهم:** خطاهای بالا بر اساس اجرای محلی ثبت‌شده هستند. اصلاحات اولیه برای دو مانع اصلی در همین شاخه اعمال شده‌اند، اما تا بازتولید Lockfile و اجرای دوباره تست‌ها، سلامت نهایی Build و Docker تأییدشده محسوب نمی‌شود.
+**مهم:** موارد بالا تاریخچه اجرای اولیه روی سیستم توسعه‌دهنده‌اند. در ۹ دسامبر ۲۰۲۶، Lockfile با npm در Runner اوبونتو و Node.js 22 بازتولید شد؛ سپس `npm ci` و بررسی تطابق کامل وابستگی‌های ریشه با Manifest با موفقیت انجام شدند. این نتیجه، اجرای موفق `npm ci` را در Runner تأیید می‌کند، نه روی دستگاه محلی توسعه‌دهنده. Lint، Build و Docker هنوز جداگانه تأیید نشده‌اند.
 
 ## چک‌لیست ادامه فاز صفر در محیط توسعه
 
@@ -140,7 +140,7 @@ docker compose up --build
 - نوع `FeatureKey` از ماژول اجرایی `features.ts` به فایل مستقل و بدون وابستگی `feature-types.ts` منتقل شده تا کامپایل مستقل Seed به alias پروژه وابسته نباشد.
 - Dockerfile اکنون خروجی کامپایل‌شده `lib/permissions.js` را نیز به Image نهایی کپی می‌کند؛ فایل Seed در زمان اجرا به آن نیاز دارد.
 - نسخه `@react-three/fiber` به خط 9 و `@react-three/drei` به خط 10 ارتقا داده شده‌اند تا با React 19 سازگار باشند.
-- Lockfile هنوز باید روی محیط محلی با `npm install` بازتولید و سپس دوباره با `npm ci` بررسی شود.
+- Lockfile در ۹ دسامبر ۲۰۲۶ با npm بازتولید و در همین شاخه Commit شد. نصب تمیز `npm ci` نیز در Runner اوبونتو با Node.js 22 موفق بود.
 
 ### وضعیت جدید معیار پایان فاز صفر
 
@@ -148,8 +148,20 @@ docker compose up --build
 - [x] شناسایی تعارض Peer Dependency و خطای کامپایل Seed
 - [x] اصلاح وابستگی‌های React Three در Manifest
 - [x] حذف وابستگی TypeScript seed به alias مربوط به نوع FeatureKey
-- [ ] بازتولید و ثبت Lockfile جدید با `npm install`
-- [ ] اجرای موفق `npm ci`
+- [x] بازتولید و ثبت Lockfile جدید با npm در Runner اوبونتو / Node.js 22
+- [x] اجرای موفق `npm ci` در همان Runner
+- [ ] اجرای مجدد `npm ci` روی سیستم محلی توسعه‌دهنده
 - [ ] اجرای موفق Lint و Build محلی
 - [ ] اجرای موفق Docker Compose با `.env` کامل
 - [ ] اجرای Seed و تأیید ورود به پنل
+
+
+## نتیجه بازتولید Lockfile — ۹ دسامبر ۲۰۲۶
+
+- اجرای `npm install --package-lock-only --ignore-scripts --no-audit --no-fund` روی Runner اوبونتو با Node.js 22 موفق بود.
+- اجرای نصب تمیز `npm ci --ignore-scripts --no-audit --no-fund` موفق بود.
+- بررسی خودکار تأیید کرد که نام و نسخه بسته، فهرست کامل `dependencies` و `devDependencies` در ریشه Lockfile دقیقاً با `package.json` برابرند.
+- `lockfileVersion` برابر ۳ است؛ نسخه قفل‌شده مستقیم `@react-three/fiber` برابر `9.8.2` و نسخه `@react-three/drei` برابر `10.7.9` است.
+- Workflow یک‌باره پس از ثبت Lockfile خود را از شاخه حذف کرد؛ Workflow دائمی به مخزن اضافه نشده است.
+- نتیجه اجرای GitHub Actions: [Regenerate npm lockfile](https://github.com/alirf/Lumi-website/actions/runs/48275718835) — موفق.
+- این اجرا جایگزین تست‌های محلی Lint/Build، تست‌های Playwright و اجرای Docker نیست.
