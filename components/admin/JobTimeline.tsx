@@ -1087,7 +1087,7 @@ export function JobTimeline({ machines, jobs, attendance, onJobCreated, onJobUpd
           >
             {/* Machine column header */}
             <div
-              className="sticky left-0 rtl:left-auto rtl:right-0 z-30 bg-muted/80 backdrop-blur-sm border-r flex items-center px-3 text-xs font-medium text-muted-foreground flex-shrink-0"
+              className="sticky left-0 rtl:left-auto rtl:right-0 z-30 bg-muted/80 backdrop-blur-sm border-e flex items-center px-3 text-xs font-medium text-muted-foreground flex-shrink-0"
               style={{ width: MACHINE_COL_W, minWidth: MACHINE_COL_W }}
             >
               Maschine
@@ -1115,7 +1115,7 @@ export function JobTimeline({ machines, jobs, attendance, onJobCreated, onJobUpd
               <div key={machine.id} className="flex border-b hover:bg-muted/10 group" style={{ height: ROW_H }}>
                 {/* Machine label — sticky left */}
                 <div
-                  className="sticky left-0 z-10 bg-background border-r flex items-center px-3 text-sm font-medium flex-shrink-0 group-hover:bg-muted/10"
+                  className="sticky left-0 rtl:left-auto rtl:right-0 z-10 bg-background border-e flex items-center px-3 text-sm font-medium flex-shrink-0 group-hover:bg-muted/10"
                   style={{ width: MACHINE_COL_W, minWidth: MACHINE_COL_W }}
                 >
                   {machine.name}
