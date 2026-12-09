@@ -36,7 +36,12 @@ export function PortalSignInForm({
       });
       const json = await res.json();
       if (!res.ok) {
-        toast.error(json.error ?? t("signin_failed"));
+        const messages: Record<string, string> = {
+          RATE_LIMITED: t("auth_rate_limited"),
+          INVALID_INPUT: t("auth_invalid_input"),
+          INVALID_CREDENTIALS: t("auth_invalid_credentials"),
+        };
+        toast.error(messages[json.errorCode] ?? t("signin_failed"));
         return;
       }
       router.push(callbackUrl);
