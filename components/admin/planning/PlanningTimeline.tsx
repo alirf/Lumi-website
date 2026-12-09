@@ -3,6 +3,7 @@
 import { useLocale } from "next-intl";
 
 import { Package, Calendar } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   parseYMD,
   dayDiff,
@@ -15,7 +16,7 @@ import {
   UNASSIGNED,
   type PlanEntry,
 } from "@/lib/planning-entries";
-import { cn, barColors, PlanAvatar, BRAND, BRAND_SOFT, useDateNames } from "./shared";
+import { cn, barColors, PlanAvatar, BRAND, BRAND_SOFT, isWeekendDay, useDateNames } from "./shared";
 
 const DAY_W = 44;
 const BAR_H = 26;
@@ -107,6 +108,7 @@ function MilestoneDiamond({ m, onClick }: { m: Positioned & { idx: number }; onC
 
 export function PlanningTimeline({ focus, today, entries, teamOrder, hideCust, hideCounts, onSelect, activeLabel }: Props) {
   const locale = useLocale();
+  const t = useTranslations("admin");
   const names = useDateNames();
   const rangeStart = startOfWeek(focus, locale === "fa" ? 6 : 1);
   const days = Array.from({ length: RANGE_DAYS }, (_, i) => addDays(rangeStart, i));
@@ -126,11 +128,11 @@ export function PlanningTimeline({ focus, today, entries, teamOrder, hideCust, h
               className="sticky start-0 z-10 flex items-center border-e bg-card px-3.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground"
               style={{ width: NAME_W, minHeight: 48 }}
             >
-              Team / Tag
+              {t("planning_resource")}
             </div>
             <div className="flex shrink-0" style={{ width: RANGE_DAYS * DAY_W }}>
               {days.map((d, i) => {
-                const we = d.getDay() === 0 || d.getDay() === 6;
+                const we = isWeekendDay(d, locale);
                 const isToday = sameDay(d, today);
                 const firstOfMonth = d.getDate() === 1 || i === 0;
                 return (
@@ -219,7 +221,7 @@ export function PlanningTimeline({ focus, today, entries, teamOrder, hideCust, h
                   style={{
                     width: RANGE_DAYS * DAY_W,
                     height: trackH,
-                    backgroundImage: "linear-gradient(90deg, var(--border) 1px, transparent 1px)",
+                    backgroundImage: locale === "fa" ? "linear-gradient(to left, var(--border) 1px, transparent 1px)" : "linear-gradient(90deg, var(--border) 1px, transparent 1px)",
                     backgroundSize: `${DAY_W}px 100%`,
                   }}
                 >
