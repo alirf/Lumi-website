@@ -292,7 +292,7 @@ export function QuoteEditor({
                 onClick={() => handleCreate()}
                 disabled={busy === "create"}
               >
-                <FilePlus className="h-3.5 w-3.5 mr-2" />
+                <FilePlus className="h-3.5 w-3.5 me-2" />
                 {busy === "create" ? t("quote_creating") : t("quote_create")}
               </Button>
             </>
@@ -350,7 +350,7 @@ export function QuoteEditor({
                     className="h-8 text-xs flex-1"
                     onClick={() => setDialogOpen(true)}
                   >
-                    <Pencil className="h-3 w-3 mr-1.5" />
+                    <Pencil className="h-3 w-3 me-1.5" />
                     {tc("edit")}
                   </Button>
                 )}
@@ -362,7 +362,7 @@ export function QuoteEditor({
                     onClick={() => handleCreate(active.id)}
                     disabled={busy === "create"}
                   >
-                    <FilePlus className="h-3 w-3 mr-1.5" />
+                    <FilePlus className="h-3 w-3 me-1.5" />
                     {t("quote_new_version")}
                   </Button>
                 )}
@@ -388,7 +388,7 @@ export function QuoteEditor({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <FileDown className="h-3 w-3 mr-1.5" />
+                      <FileDown className="h-3 w-3 me-1.5" />
                       PDF
                     </a>
                   </Button>
@@ -657,7 +657,7 @@ function QuoteEditDialog({
                     disabled={busy !== null}
                     title={t("quote_sync_hint") as string}
                   >
-                    <Wand2 className="h-3 w-3 mr-1" />
+                    <Wand2 className="h-3 w-3 me-1" />
                     {busy === "sync" ? t("quote_syncing") : t("quote_sync_from_parts")}
                   </Button>
                   {items.length === 0 && (
@@ -668,7 +668,7 @@ function QuoteEditDialog({
                       onClick={addItem}
                       disabled={busy !== null}
                     >
-                      <Plus className="h-3 w-3 mr-1" />
+                      <Plus className="h-3 w-3 me-1" />
                       {t("quote_add_item")}
                     </Button>
                   )}
@@ -685,7 +685,7 @@ function QuoteEditDialog({
                 <table className="w-full text-sm border-collapse">
                   <thead className="bg-muted/40">
                     <tr className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                      <th className="text-left font-medium px-3 py-2">
+                      <th className="text-start font-medium px-3 py-2">
                         {t("quote_item_description")}
                       </th>
                       <th className="text-right font-medium px-2 py-2 w-[72px]">
@@ -697,10 +697,10 @@ function QuoteEditDialog({
                       <th className="text-right font-medium px-2 py-2 w-[80px]">
                         {t("quote_item_tax")}
                       </th>
-                      <th className="text-left font-medium px-2 py-2 w-[144px]">
+                      <th className="text-start font-medium px-2 py-2 w-[144px]">
                         {t("quote_item_category")}
                       </th>
-                      <th className="text-left font-medium px-2 py-2 w-[124px]">
+                      <th className="text-start font-medium px-2 py-2 w-[124px]">
                         {t("quote_item_source")}
                       </th>
                       <th className="text-right font-medium px-3 py-2 w-[96px]">
@@ -718,7 +718,7 @@ function QuoteEditDialog({
                         <td className="p-0">
                           <div className="relative flex items-center">
                             <Input
-                              className="h-10 text-sm border-0 shadow-none bg-transparent rounded-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:bg-background px-3 pr-7"
+                              className="h-10 text-sm border-0 shadow-none bg-transparent rounded-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:bg-background px-3 pe-7"
                               placeholder={t("quote_item_description")}
                               value={it.description}
                               disabled={!isDraft}
@@ -729,7 +729,7 @@ function QuoteEditDialog({
                             {it.source === "ESTIMATE" && it.unitPriceCents === 0 && (
                               <span
                                 title={t("quote_incomplete_estimate") as string}
-                                className="absolute right-2 text-amber-600 dark:text-amber-400 pointer-events-none"
+                                className="absolute end-2 text-amber-600 dark:text-amber-400 pointer-events-none"
                               >
                                 <AlertCircle className="h-3.5 w-3.5" />
                               </span>
@@ -753,7 +753,7 @@ function QuoteEditDialog({
                             }
                             decimals={2}
                             suffix="€"
-                            className="h-10 text-sm text-right tabular-nums border-0 shadow-none bg-transparent rounded-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:bg-background px-2 pr-6"
+                            className="h-10 text-sm text-right tabular-nums border-0 shadow-none bg-transparent rounded-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:bg-background px-2 pe-6"
                             disabled={!isDraft}
                             ariaLabel={t("quote_item_unit_price")}
                           />
@@ -763,7 +763,7 @@ function QuoteEditDialog({
                             value={it.taxRatePercent}
                             onChange={(n) => updateItem(idx, { taxRatePercent: n })}
                             suffix="%"
-                            className="h-10 text-sm text-right tabular-nums border-0 shadow-none bg-transparent rounded-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:bg-background px-2 pr-5"
+                            className="h-10 text-sm text-right tabular-nums border-0 shadow-none bg-transparent rounded-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:bg-background px-2 pe-5"
                             disabled={!isDraft}
                             ariaLabel={t("quote_item_tax")}
                           />
@@ -833,7 +833,7 @@ function QuoteEditDialog({
                             type="button"
                             onClick={addItem}
                             disabled={busy !== null}
-                            className="w-full text-left text-xs text-muted-foreground hover:text-foreground hover:bg-muted/30 transition-colors px-3 py-2 flex items-center gap-1.5"
+                            className="w-full text-start text-xs text-muted-foreground hover:text-foreground hover:bg-muted/30 transition-colors px-3 py-2 flex items-center gap-1.5"
                           >
                             <Plus className="h-3 w-3" />
                             {t("quote_add_item")}
@@ -912,7 +912,7 @@ function QuoteEditDialog({
                     className="text-destructive hover:text-destructive hover:bg-destructive/10"
                     disabled={busy !== null}
                   >
-                    <Trash2 className="h-3.5 w-3.5 mr-1.5" />
+                    <Trash2 className="h-3.5 w-3.5 me-1.5" />
                     {t("quote_delete")}
                   </Button>
                 </AlertDialogTrigger>
@@ -960,7 +960,7 @@ function QuoteEditDialog({
                   onClick={handleSend}
                   disabled={busy !== null || items.length === 0}
                 >
-                  <Send className="h-3.5 w-3.5 mr-1.5" />
+                  <Send className="h-3.5 w-3.5 me-1.5" />
                   {busy === "send" ? t("quote_sending") : t("quote_send")}
                 </Button>
               </>
