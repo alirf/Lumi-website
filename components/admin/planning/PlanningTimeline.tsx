@@ -223,10 +223,11 @@ export function PlanningTimeline({ focus, today, entries, teamOrder, hideCust, h
                     height: trackH,
                     backgroundImage: locale === "fa" ? "linear-gradient(to left, var(--border) 1px, transparent 1px)" : "linear-gradient(90deg, var(--border) 1px, transparent 1px)",
                     backgroundSize: `${DAY_W}px 100%`,
+                    backgroundPosition: locale === "fa" ? "right top" : "left top",
                   }}
                 >
                   {days.map((d, i) => {
-                    const we = d.getDay() === 0 || d.getDay() === 6;
+                    const we = isWeekendDay(d, locale);
                     if (!we) return null;
                     return <div key={i} className="absolute top-0 bottom-0 bg-muted/40" style={{ insetInlineStart: i * DAY_W, width: DAY_W }} />;
                   })}
