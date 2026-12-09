@@ -130,7 +130,8 @@
     "help": "راهنما",
     "start_tutorial": "شروع آموزش",
     "feedback": "بازخورد",
-    "navigation": "ناوبری مدیریت"
+    "navigation": "ناوبری مدیریت",
+    "public_navigation": "ناوبری اصلی"
   },
   "wiki": {
     "title": "راهنمای راهبری",
