@@ -74,10 +74,10 @@ export function ArchiveList({ orders, isAdmin }: ArchiveListProps) {
       <table className="hidden md:table w-full text-sm">
         <thead>
           <tr className="bg-muted/50 text-muted-foreground">
-            <th className="text-left px-4 py-3 font-medium">{t("archive_customer")}</th>
-            <th className="text-left px-4 py-3 font-medium">{tc("email")}</th>
-            <th className="text-left px-4 py-3 font-medium">{tc("status")}</th>
-            <th className="text-left px-4 py-3 font-medium">{t("archive_archived_at")}</th>
+            <th className="text-start px-4 py-3 font-medium">{t("archive_customer")}</th>
+            <th className="text-start px-4 py-3 font-medium">{tc("email")}</th>
+            <th className="text-start px-4 py-3 font-medium">{tc("status")}</th>
+            <th className="text-start px-4 py-3 font-medium">{t("archive_archived_at")}</th>
             <th className="px-4 py-3" />
           </tr>
         </thead>
@@ -126,7 +126,7 @@ export function ArchiveList({ orders, isAdmin }: ArchiveListProps) {
                     onClick={() => handleRestore(order.id)}
                     disabled={loadingId === order.id}
                   >
-                    <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                    <RotateCcw className="h-3.5 w-3.5 me-1" />
                     {t("archive_restore")}
                   </Button>
                   {isAdmin && (
@@ -136,7 +136,7 @@ export function ArchiveList({ orders, isAdmin }: ArchiveListProps) {
                       onClick={() => handleDelete(order.id)}
                       disabled={loadingId === order.id}
                     >
-                      <Trash2 className="h-3.5 w-3.5 mr-1" />
+                      <Trash2 className="h-3.5 w-3.5 me-1" />
                       {tc("delete")}
                     </Button>
                   )}
@@ -182,7 +182,7 @@ export function ArchiveList({ orders, isAdmin }: ArchiveListProps) {
                 onClick={() => handleRestore(order.id)}
                 disabled={loadingId === order.id}
               >
-                <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                <RotateCcw className="h-3.5 w-3.5 me-1" />
                 {t("archive_restore")}
               </Button>
               {isAdmin && (
@@ -192,7 +192,7 @@ export function ArchiveList({ orders, isAdmin }: ArchiveListProps) {
                   onClick={() => handleDelete(order.id)}
                   disabled={loadingId === order.id}
                 >
-                  <Trash2 className="h-3.5 w-3.5 mr-1" />
+                  <Trash2 className="h-3.5 w-3.5 me-1" />
                   {tc("delete")}
                 </Button>
               )}
