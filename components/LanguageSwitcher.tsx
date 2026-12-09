@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { setLocale } from "@/i18n/set-locale-action";
@@ -14,6 +14,7 @@ const LANGUAGES: { locale: Locale; label: string; name: string }[] = [
 
 export function LanguageSwitcher() {
   const locale = useLocale() as Locale;
+  const t = useTranslations("common");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -26,7 +27,7 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <div className="flex items-center gap-1 text-xs font-medium text-muted-foreground" aria-label="Language">
+    <div className="flex items-center gap-1 text-xs font-medium text-muted-foreground" aria-label={t("language") === "language" ? "Language" : t("language")}>
       {LANGUAGES.map((language, index) => (
         <span key={language.locale} className="flex items-center gap-1">
           {index > 0 && <span aria-hidden="true" className="opacity-40">|</span>}
