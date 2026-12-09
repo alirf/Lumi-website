@@ -2,6 +2,7 @@ import nodemailer from "nodemailer";
 import type Mail from "nodemailer/lib/mailer";
 import { getSettings, renderTemplate } from "@/lib/settings";
 import { getRecipientLocale, getEmailWrappers, getEmailSignature, getLocalizedEmailSetting, getDefaultEmailCopy, getEmailDateLocale } from "@/lib/email-locale";
+import type { Locale } from "@/i18n/locale";
 
 // Cached Ethereal test account (created once per process)
 let etherealTransport: nodemailer.Transporter | null = null;
@@ -47,8 +48,10 @@ async function sendMail(options: Mail.Options) {
 
 const BASE_URL = process.env.AUTH_URL ?? "http://localhost:3000";
 
-function buildHtml(companyName: string, bodyHtml: string, signature: string): string {
-  return `<div style="font-family:sans-serif;max-width:560px;margin:0 auto">
+function buildHtml(companyName: string, bodyHtml: string, signature: string, locale: Locale): string {
+  const direction = locale === "fa" ? "rtl" : "ltr";
+  const alignment = locale === "fa" ? "right" : "left";
+  return `<div lang="${locale}" dir="${direction}" style="font-family:sans-serif;max-width:560px;margin:0 auto;direction:${direction};text-align:${alignment}">
   <div style="background:#6366f1;padding:20px 24px;border-radius:8px 8px 0 0">
     <h1 style="color:#fff;margin:0;font-size:18px">${escapeHtml(companyName)}</h1>
   </div>
@@ -102,7 +105,7 @@ export async function sendPhaseChangeEmail({
     to: customerEmail,
     subject,
     text: [wrap.greeting(customerName), "", bodyText, "", `${wrap.trackLink}: ${trackingUrl}`, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
   });
 }
 
@@ -148,7 +151,7 @@ export async function sendOrderRejectedEmail({
     to: customerEmail,
     subject,
     text: [wrap.greeting(customerName), "", bodyText, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
   });
 }
 
@@ -193,7 +196,7 @@ export async function sendOrderOnHoldEmail({
     to: customerEmail,
     subject,
     text: [wrap.greeting(customerName), "", bodyText, "", `${wrap.trackLink}: ${trackingUrl}`, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
   });
 }
 
@@ -238,7 +241,7 @@ export async function sendOrderConfirmationEmail({
     to: customerEmail,
     subject,
     text: [wrap.greeting(customerName), "", bodyText, "", `${wrap.trackLink}: ${trackingUrl}`, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
   });
 }
 
@@ -282,7 +285,7 @@ export async function sendPasswordResetEmail({
     to: email,
     subject,
     text: [wrap.greeting(name), "", bodyText, "", `${wrap.resetLink}: ${resetUrl}`, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
   });
 }
 
@@ -327,7 +330,7 @@ export async function sendSurveyEmail({
     to: customerEmail,
     subject,
     text: [wrap.greeting(customerName), "", bodyText, "", `${wrap.surveyLink}: ${surveyUrl}`, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
   });
 }
 
@@ -396,7 +399,7 @@ export async function sendVerificationEmail({
     to: customerEmail,
     subject,
     text: [wrap.greeting(customerName), "", bodyText, "", `${wrap.approvalLink}: ${trackingUrl}`, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
   });
 }
 
@@ -436,7 +439,7 @@ export async function sendCustomerPasswordResetEmail({
     to: email,
     subject,
     text: [wrap.greeting(name), "", bodyText, "", `${wrap.resetLink}: ${resetUrl}`, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
   });
 }
 
@@ -479,7 +482,7 @@ export async function sendCustomerVerificationEmail({
     to: email,
     subject,
     text: [bodyText, "", `${wrap.verifyLink}: ${verificationUrl}`, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
   });
 }
 
@@ -522,7 +525,7 @@ export async function sendCustomerInviteEmail({
     to: email,
     subject,
     text: [bodyText, "", `${wrap.inviteLink}: ${inviteUrl}`, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
   });
 }
 
@@ -565,7 +568,7 @@ export async function sendTeamInviteEmail({
     to: email,
     subject,
     text: [bodyText, "", `${wrap.inviteLink}: ${inviteUrl}`, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
   });
 }
 
@@ -612,7 +615,7 @@ export async function sendCustomerMessageEmail({
     to: customerEmail,
     subject,
     text: [wrap.greeting(customerName), "", bodyText, "", `${wrap.trackLink}: ${trackingUrl}`, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
   });
 }
 
@@ -709,7 +712,7 @@ export async function sendQuoteEmail({
     to: customerEmail,
     subject,
     text: [wrap.greeting(customerName), "", bodyText, "", `${wrap.approvalLink}: ${trackingUrl}`, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
     attachments: pdfBuffer
       ? [{ filename: `${quoteNumber}.pdf`, content: pdfBuffer, contentType: "application/pdf" }]
       : undefined,
@@ -772,7 +775,7 @@ export async function sendInvoiceEmail({
     to: customerEmail,
     subject,
     text: [wrap.greeting(customerName), "", bodyText, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
     attachments: pdfBuffer
       ? [{ filename: `${invoiceNumber}.pdf`, content: pdfBuffer, contentType: "application/pdf" }]
       : undefined,
@@ -848,7 +851,7 @@ export async function sendPaymentReminderEmail({
     to: customerEmail,
     subject,
     text: [wrap.greeting(customerName), "", bodyText, "", wrap.closing, signature].join("\n"),
-    html: buildHtml(companyName, bodyHtml, signature),
+    html: buildHtml(companyName, bodyHtml, signature, locale),
     attachments: pdfBuffer
       ? [{ filename: `${invoiceNumber}.pdf`, content: pdfBuffer, contentType: "application/pdf" }]
       : undefined,
