@@ -30,7 +30,7 @@ test.describe("Locale switch — admin user", () => {
     await page.getByRole("button", { name: /ورود/i }).click();
     await page.waitForURL("**/admin");
 
-    await page.getByRole("button", { name: /Switch to English/i }).click();
+    await page.locator('[data-locale="en"]').click();
     await expect(page.getByText("Orders & Production", { exact: false })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     expect((await page.context().cookies()).find((cookie) => cookie.name === "locale")?.value).toBe("en");
@@ -40,11 +40,11 @@ test.describe("Locale switch — admin user", () => {
     });
     expect(englishPreference?.locale).toBe("en");
 
-    await page.getByRole("button", { name: /Switch to Deutsch/i }).click();
+    await page.locator('[data-locale="de"]').click();
     await expect(page.getByText("Aufträge & Produktion", { exact: false })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "de");
 
-    await page.getByRole("button", { name: /Switch to فارسی/i }).click();
+    await page.locator('[data-locale="fa"]').click();
     await expect(page.getByText("سفارش‌ها و تولید", { exact: false })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "fa");
     expect((await page.context().cookies()).find((cookie) => cookie.name === "locale")?.value).toBe("fa");
