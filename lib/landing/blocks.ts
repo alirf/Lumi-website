@@ -20,20 +20,26 @@ import type { Locale } from "@/i18n/locale";
 // ---------------------------------------------------------------------------
 
 export const localized = z.object({
-  de: z.string(),
+  de: z.string().default(""),
   en: z.string().default(""),
+  fa: z.string().default(""),
 });
 
 export type Localized = z.infer<typeof localized>;
 
-/** Empty English falls back to German — an admin may leave EN blank. */
+/** Resolve localized CMS copy using the shared locale fallback order. */
 export function pick(value: Localized | undefined, locale: Locale): string {
   if (!value) return "";
-  return (locale === "en" ? value.en : value.de) || value.de;
+  const fallbacks: Locale[] = locale === "fa" ? ["fa", "en", "de"] : locale === "en" ? ["en", "de", "fa"] : ["de", "en", "fa"];
+  for (const candidate of fallbacks) {
+    const text = value[candidate];
+    if (text?.trim()) return text;
+  }
+  return "";
 }
 
 export function emptyLocalized(): Localized {
-  return { de: "", en: "" };
+  return { fa: "", en: "", de: "" };
 }
 
 // ---------------------------------------------------------------------------
