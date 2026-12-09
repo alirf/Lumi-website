@@ -582,7 +582,7 @@ function InvoiceIssueDialog({
       <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Send className="h-4 w-4 rtl:rotate-180" />
+            <Send className="h-4 w-4" />
             {t("invoice_issue_dialog_title")}
           </DialogTitle>
           <DialogDescription>
@@ -595,7 +595,7 @@ function InvoiceIssueDialog({
           <div className="grid grid-cols-[1fr_auto_1fr] gap-3 text-[10px] uppercase tracking-wider text-muted-foreground font-semibold pb-1 border-b">
             <div>{t("invoice_diff_quote_header", { ref: quote.number ?? "v?" })}</div>
             <div />
-            <div className="text-right">{t("invoice_diff_invoice_header")}</div>
+            <div className="text-start">{t("invoice_diff_invoice_header")}</div>
           </div>
 
           {/* Diff rows */}
@@ -621,11 +621,11 @@ function InvoiceIssueDialog({
 
                 {/* Arrow */}
                 <ArrowRight
-                  className={`h-3.5 w-3.5 shrink-0 ${replaced ? "text-amber-600" : "text-muted-foreground/40"}`}
+                  className={`h-3.5 w-3.5 shrink-0 rtl:rotate-180 ${replaced ? "text-amber-600" : "text-muted-foreground/40"}`}
                 />
 
                 {/* Invoice side */}
-                <div className="min-w-0 text-right">
+                <div className="min-w-0 text-start">
                   {ii ? (
                     <>
                       <div className={`text-sm truncate ${replaced ? "font-medium" : ""}`}>{ii.description}</div>
