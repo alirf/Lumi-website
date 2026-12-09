@@ -6,7 +6,8 @@
 
 /* Use the bundled Arabic-script family consistently throughout the Persian UI,
    including components that explicitly request the Tailwind font-sans utility. */
-html[lang="fa"] {
+html[lang="fa"] body {
+  /* Override the Geist variable attached directly to body. */
   --font-geist-sans: var(--font-vazirmatn), sans-serif;
   --font-sans: var(--font-vazirmatn), sans-serif;
   font-family: var(--font-vazirmatn), sans-serif;
