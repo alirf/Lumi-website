@@ -6,8 +6,8 @@ test.describe("Locale switch — anonymous visitor", () => {
     await page.goto("/");
 
     await expect(page.getByRole("heading", { name: /ایده شما/i })).toBeVisible();
-    await expect(page.getByRole("button", { name: /Switch to English/i })).toBeVisible();
-    await expect(page.getByRole("button", { name: /Switch to Deutsch/i })).toBeVisible();
+    await expect(page.locator('[data-locale="en"]')).toBeVisible();
+    await expect(page.locator('[data-locale="de"]')).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "fa");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   });
@@ -16,7 +16,7 @@ test.describe("Locale switch — anonymous visitor", () => {
     await page.context().clearCookies();
     await page.goto("/");
 
-    await page.getByRole("button", { name: /Switch to English/i }).click();
+    await page.locator('[data-locale="en"]').click();
     await expect(page.getByRole("heading", { name: /Your idea/i })).toBeVisible();
     await expect(page.getByText("Start print order").first()).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -31,12 +31,12 @@ test.describe("Locale switch — anonymous visitor", () => {
     await page.context().clearCookies();
     await page.goto("/");
 
-    await page.getByRole("button", { name: /Switch to Deutsch/i }).click();
+    await page.locator('[data-locale="de"]').click();
     await expect(page.getByRole("heading", { name: /Deine Idee/i })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "de");
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
 
-    await page.getByRole("button", { name: /Switch to فارسی/i }).click();
+    await page.locator('[data-locale="fa"]').click();
     await expect(page.getByRole("heading", { name: /ایده شما/i })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "fa");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
@@ -46,7 +46,7 @@ test.describe("Locale switch — anonymous visitor", () => {
     await page.context().clearCookies();
     await page.goto("/");
 
-    await page.getByRole("button", { name: /Switch to English/i }).click();
+    await page.locator('[data-locale="en"]').click();
     await expect(page.getByRole("heading", { name: /Your idea/i })).toBeVisible();
 
     await page.goto("/auth/signin");
