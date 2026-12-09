@@ -90,7 +90,7 @@ export function ImageEditor({
           aria-label={edit.labels.editImage}
           title={edit.labels.editImage}
           data-landing-image-edit=""
-          className="landing-edit-target block w-full text-left"
+          className="landing-edit-target block w-full text-start"
         >
           {children}
         </button>
