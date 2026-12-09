@@ -34,10 +34,35 @@ jobs:
       - name: Verify clean reproducible installation
         run: npm ci --legacy-peer-deps --no-audit --no-fund
 
-      - name: Verify resolved package versions
+      - name: Verify resolved package versions and dependency tree
         run: |
-          npm ls eslint eslint-config-next next shadcn
-          node -e "const p=require('./package-lock.json'); const bad=Object.keys(p.packages).filter(k=>k.split('node_modules/').pop()==='node-domexception'); if(bad.length){console.error('Deprecated node-domexception remains:',bad); process.exit(1)} console.log('Verified: node-domexception is absent from package-lock.json')"
+          node <<'NODE'
+          const lock = require('./package-lock.json');
+          const expected = {
+            'node_modules/eslint': '10.16.0',
+            'node_modules/eslint-config-next': '16.5.1',
+            'node_modules/next': '16.5.1',
+            'node_modules/shadcn': '4.24.1',
+          };
+          for (const [path, version] of Object.entries(expected)) {
+            const actual = lock.packages[path]?.version;
+            if (actual !== version) {
+              console.error(`${path}: expected ${version}, got ${actual}`);
+              process.exitCode = 1;
+            } else {
+              console.log(`${path}: ${actual}`);
+            }
+          }
+          const deprecated = Object.keys(lock.packages).filter(
+            (path) => path.split('node_modules/').pop() === 'node-domexception'
+          );
+          if (deprecated.length) {
+            console.error('Deprecated node-domexception remains:', deprecated);
+            process.exitCode = 1;
+          } else {
+            console.log('Verified: node-domexception is absent from package-lock.json');
+          }
+          NODE
 
       - name: Run ESLint
         run: npm run lint
