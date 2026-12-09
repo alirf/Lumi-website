@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
 
-npx prisma migrate deploy
+./node_modules/.bin/prisma migrate deploy
 
 exec node server.js
