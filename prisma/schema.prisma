@@ -179,7 +179,7 @@ model User {
   teamRole             TeamRole?               @relation(fields: [teamRoleId], references: [id], onDelete: SetNull)
   /// Per-member override of TeamRole.restricted. Null = inherit from the role.
   restrictedToAssigned Boolean?
-  locale               String                  @default("de")
+  locale               String                  @default("fa")
   createdAt            DateTime                @default(now())
   onboardedAt          DateTime?
   assignedOrders       OrderAssignee[]
@@ -1039,7 +1039,7 @@ model Customer {
   name               String
   password           String
   creditBalanceCents Int                              @default(0)
-  locale             String                           @default("de")
+  locale             String                           @default("fa")
   emailVerifiedAt    DateTime?
   createdAt          DateTime                         @default(now())
   updatedAt          DateTime                         @updatedAt
