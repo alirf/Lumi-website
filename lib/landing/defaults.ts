@@ -5,25 +5,23 @@
 // hardcoded in app/page.tsx. That keeps the update invisible for existing shops
 // and keeps tests/public/visual.spec.ts green without a new baseline.
 //
-// The copy is read from messages/{fa,en,de}.json (namespace `landing`), which is
+// The copy is read from messages/{fa,en}.json (namespace `landing`), which is
 // where it already lived, and materialized into *literal* {fa,en,de} values rather
 // than i18n keys — otherwise every renderer would need a second code path for
 // "default" blocks. Once the editor writes real rows, these are never consulted
 // again; the i18n keys stay only as the source of this seed.
 
-import de from "@/messages/de.json";
 import en from "@/messages/en.json";
 import fa from "@/messages/fa.json";
 import { parseBlock, type LandingBlock, type Localized } from "./blocks";
 
-type LandingKey = keyof typeof de.landing;
+type LandingKey = keyof typeof en.landing;
 
-/** Pull one key from all message files into a {fa, en, de} object. */
+/** Pull one key from the supported message files into a {fa, en} object. */
 function t(key: LandingKey): Localized {
   return {
     fa: (fa.landing[key] as string) ?? "",
     en: (en.landing[key] as string) ?? "",
-    de: (de.landing[key] as string) ?? "",
   };
 }
 
