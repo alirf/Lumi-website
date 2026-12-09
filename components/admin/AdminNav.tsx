@@ -237,7 +237,7 @@ export function AdminNav({ userRole, companyName = "3D Print CMS", logoUrl = nul
 
       {/* Mobile Sheet */}
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side={isRtl ? "right" : "left"} className="w-64 p-0">
+        <SheetContent side="left" className="w-64 p-0">
           <VisuallyHidden>
             <SheetTitle>{t("open_menu")}</SheetTitle>
           </VisuallyHidden>
