@@ -101,7 +101,10 @@
     "iteration_start_failed": "شروع تکرار ناموفق بود",
     "all": "همه",
     "none": "هیچ‌کدام",
-    "language": "زبان"
+    "language": "زبان",
+    "switch_to_fa": "تغییر زبان به فارسی",
+    "switch_to_en": "تغییر زبان به انگلیسی",
+    "switch_to_de": "تغییر زبان به آلمانی"
   },
   "nav": {
     "dashboard": "داشبورد",
