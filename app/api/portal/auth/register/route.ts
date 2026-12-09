@@ -6,6 +6,7 @@ import { createCustomerSession, setCustomerSessionCookie } from "@/lib/customer-
 import { getSetting } from "@/lib/settings";
 import { getRegistrationMode } from "@/lib/order-intake";
 import { sendCustomerVerificationEmail } from "@/lib/email";
+import { DEFAULT_LOCALE, isValidLocale } from "@/i18n/locale";
 
 const BASE_URL = process.env.AUTH_URL ?? "http://localhost:3000";
 
@@ -39,6 +40,8 @@ export async function POST(req: NextRequest) {
   }
 
   const { name, email, password, inviteToken } = parsed.data;
+  const requestedLocale = req.cookies.get("locale")?.value;
+  const locale = requestedLocale && isValidLocale(requestedLocale) ? requestedLocale : DEFAULT_LOCALE;
 
   const registrationMode = await getRegistrationMode();
   if (registrationMode === "closed") {
@@ -79,11 +82,11 @@ export async function POST(req: NextRequest) {
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  let customer: { id: string; email: string; name: string };
+  let customer: { id: string; email: string; name: string; locale: string };
   try {
     customer = await prisma.$transaction(async (tx) => {
       const created = await tx.customer.create({
-        data: { name, email, password: hashedPassword, emailVerifiedAt },
+        data: { name, email, password: hashedPassword, emailVerifiedAt, locale },
       });
       if (invite) {
         // Guarded update: loses to a concurrent redemption of the same invite,
@@ -120,8 +123,10 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const jwt = await createCustomerSession({ id: customer.id, email: customer.email, name: customer.name });
+  const jwt = await createCustomerSession({ id: customer.id, email: customer.email, name: customer.name, locale: customer.locale });
   const response = NextResponse.json({ success: true, requiresVerification });
   setCustomerSessionCookie(response, jwt);
+  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+  response.headers.append("Set-Cookie", `locale=${customer.locale}; Path=/; SameSite=Lax; Max-Age=${365 * 24 * 60 * 60}${secure}`);
   return response;
 }
