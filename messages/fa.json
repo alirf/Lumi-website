@@ -100,7 +100,8 @@
     "prototype_iteration_started": "تکرار نمونه اولیه شماره {count} آغاز شد",
     "iteration_start_failed": "شروع تکرار ناموفق بود",
     "all": "همه",
-    "none": "هیچ‌کدام"
+    "none": "هیچ‌کدام",
+    "language": "زبان"
   },
   "nav": {
     "dashboard": "داشبورد",
