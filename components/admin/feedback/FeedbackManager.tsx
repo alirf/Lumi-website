@@ -155,7 +155,7 @@ export function FeedbackManager({ initialItems }: { initialItems: FeedbackItem[]
                   {item.githubIssueUrl && (
                     <Button variant="outline" size="sm" asChild>
                       <a href={item.githubIssueUrl} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="mr-1 h-3.5 w-3.5" />
+                        <ExternalLink className="me-1 h-3.5 w-3.5" />
                         {t("issue")} #{item.githubIssueNumber}
                       </a>
                     </Button>
@@ -164,11 +164,11 @@ export function FeedbackManager({ initialItems }: { initialItems: FeedbackItem[]
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="ml-auto text-destructive"
+                    className="ms-auto text-destructive"
                     onClick={() => remove(item.id)}
                     data-testid="feedback-delete"
                   >
-                    <Trash2 className="mr-1 h-3.5 w-3.5" />
+                    <Trash2 className="me-1 h-3.5 w-3.5" />
                     {t("delete")}
                   </Button>
                 </div>
