@@ -130,7 +130,8 @@
     "help": "Help",
     "start_tutorial": "Start tutorial",
     "feedback": "Feedback",
-    "navigation": "Admin navigation"
+    "navigation": "Admin navigation",
+    "public_navigation": "Main navigation"
   },
   "wiki": {
     "title": "Help Wiki",
