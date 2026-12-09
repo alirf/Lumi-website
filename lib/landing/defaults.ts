@@ -13,6 +13,7 @@
 
 import de from "@/messages/de.json";
 import en from "@/messages/en.json";
+import fa from "@/messages/fa.json";
 import { parseBlock, type LandingBlock, type Localized } from "./blocks";
 
 type LandingKey = keyof typeof de.landing;
@@ -20,8 +21,9 @@ type LandingKey = keyof typeof de.landing;
 /** Pull one key from both message files into a {de, en} pair. */
 function t(key: LandingKey): Localized {
   return {
-    de: de.landing[key] as string,
+    fa: (fa.landing[key] as string) ?? "",
     en: (en.landing[key] as string) ?? "",
+    de: (de.landing[key] as string) ?? "",
   };
 }
 
