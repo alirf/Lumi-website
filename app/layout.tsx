@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthSessionProvider } from "@/components/SessionProvider";
@@ -10,6 +10,11 @@ import { getBranding, brandAccentCss } from "@/lib/branding";
 const geist = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const notoArabic = Noto_Sans_Arabic({
+  variable: "--font-noto-arabic",
+  subsets: ["arabic", "latin"],
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,18 +36,18 @@ export default async function RootLayout({
   const accentCss = brandAccentCss(await getBranding());
 
   return (
-    <html lang={locale}>
+    <html lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
       {accentCss ? (
         <head>
           <style dangerouslySetInnerHTML={{ __html: accentCss }} />
         </head>
       ) : null}
-      <body className={`${geist.variable} antialiased`}>
+      <body className={`${geist.variable} ${notoArabic.variable} ${locale === "fa" ? "font-[var(--font-noto-arabic)]" : ""} antialiased`}>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-background focus:text-foreground focus:rounded-md focus:shadow-lg focus:border focus:outline-none"
         >
-          {locale === "de" ? "Zum Hauptinhalt springen" : "Skip to main content"}
+          {locale === "fa" ? "رفتن به محتوای اصلی" : locale === "de" ? "Zum Hauptinhalt springen" : "Skip to main content"}
         </a>
         <NextIntlClientProvider messages={messages}>
           <AuthSessionProvider>
