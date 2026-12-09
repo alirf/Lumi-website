@@ -5,15 +5,28 @@ set -eu
 # installed lockfile fingerprint with the bind-mounted project lockfile so
 # dependency installation runs only when package-lock.json actually changes.
 lock_hash="$(sha256sum package-lock.json | cut -d ' ' -f 1)"
-installed_hash="$(cat node_modules/.package-lock.sha256 2>/dev/null || true)"
+schema_hash="$(sha256sum prisma/schema.prisma | cut -d ' ' -f 1)"
+installed_lock_hash="$(cat node_modules/.package-lock.sha256 2>/dev/null || true)"
+installed_schema_hash="$(cat node_modules/.prisma-schema.sha256 2>/dev/null || true)"
+refresh_prisma=0
 
-if [ "$lock_hash" != "$installed_hash" ]; then
+if [ "$lock_hash" != "$installed_lock_hash" ]; then
   echo "package-lock.json changed; refreshing dependencies..."
   HUSKY=0 npm ci --legacy-peer-deps
-  npx prisma generate
-  printf '%s\n' "$lock_hash" > node_modules/.package-lock.sha256
+  refresh_prisma=1
 fi
 
+if [ "$schema_hash" != "$installed_schema_hash" ]; then
+  echo "prisma/schema.prisma changed; regenerating Prisma Client..."
+  refresh_prisma=1
+fi
+
+if [ "$refresh_prisma" -eq 1 ]; then
+  npx prisma generate
+fi
+
+printf '%s\n' "$lock_hash" > node_modules/.package-lock.sha256
+printf '%s\n' "$schema_hash" > node_modules/.prisma-schema.sha256
 # Apply pending migrations to the development database before starting Next.
 npx prisma migrate deploy
 
