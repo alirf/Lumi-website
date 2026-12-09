@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Order-form config gates (mirror the client-side checks, locale-independent)
-    const formConfig = await getOrderFormConfig("de", channel);
+    const formConfig = await getOrderFormConfig("fa", channel);
     if (formConfig.deadlineVisible && formConfig.deadlineRequired && !data.deadline) {
       return NextResponse.json({ error: "Liefertermin ist erforderlich." }, { status: 400 });
     }
