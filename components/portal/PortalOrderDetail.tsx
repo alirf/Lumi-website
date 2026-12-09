@@ -223,7 +223,7 @@ export function PortalOrderDetail({ order }: { order: Order }) {
                   const labels: Record<string, string> = { REFERENCE: "Referenz", DESIGN: "Design", RESULT: "Druckergebnis", OTHER: "Sonstiges" };
                   return (
                     <TabsTrigger key={cat} value={cat} className="flex-1 text-xs">
-                      {labels[cat]}{count > 0 && <span className="ml-1 opacity-60">({count})</span>}
+                      {labels[cat]}{count > 0 && <span className="ms-1 opacity-60">({count})</span>}
                     </TabsTrigger>
                   );
                 })}
@@ -247,7 +247,7 @@ export function PortalOrderDetail({ order }: { order: Order }) {
                             <button
                               type="button"
                               onClick={() => setOpenModelFileId(file.id)}
-                              className="flex-1 truncate text-left hover:underline cursor-pointer text-sm"
+                              className="flex-1 truncate text-start hover:underline cursor-pointer text-sm"
                             >
                               {file.originalName}
                             </button>
@@ -286,7 +286,7 @@ export function PortalOrderDetail({ order }: { order: Order }) {
                         )}
                         {is3DModel(file.filename) && (
                           <>
-                            <div className="ml-6 border-l-2 border-muted pl-3 w-40">
+                            <div className="ms-6 border-s-2 border-muted ps-3 w-40">
                             <ModelThumbnail
                               url={`/api/files/${order.id}/${file.filename}`}
                               filename={file.filename}
@@ -444,7 +444,7 @@ export function PortalOrderDetail({ order }: { order: Order }) {
                           disabled={verifyingToken === vr.token}
                           className="flex-1"
                         >
-                          <XCircle className="h-3.5 w-3.5 mr-1.5" />
+                          <XCircle className="h-3.5 w-3.5 me-1.5" />
                           {verifyingToken === vr.token ? "..." : "Ablehnen bestätigen"}
                         </Button>
                         <Button
@@ -465,7 +465,7 @@ export function PortalOrderDetail({ order }: { order: Order }) {
                         disabled={verifyingToken === vr.token}
                         className="flex-1"
                       >
-                        <ShieldCheck className="h-3.5 w-3.5 mr-1.5" />
+                        <ShieldCheck className="h-3.5 w-3.5 me-1.5" />
                         Freigabe erteilen
                       </Button>
                       <Button
@@ -475,7 +475,7 @@ export function PortalOrderDetail({ order }: { order: Order }) {
                         disabled={verifyingToken === vr.token}
                         className="flex-1 text-destructive hover:text-destructive"
                       >
-                        <XCircle className="h-3.5 w-3.5 mr-1.5" />
+                        <XCircle className="h-3.5 w-3.5 me-1.5" />
                         Ablehnen
                       </Button>
                     </div>
