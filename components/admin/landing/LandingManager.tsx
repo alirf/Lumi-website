@@ -139,7 +139,7 @@ export function LandingManager({
           )}
 
           <div className="flex rounded-md border p-0.5">
-            {(["fa", "en", "de"] as const).map((l) => (
+            {(["fa", "en"] as const).map((l) => (
               <button
                 key={l}
                 type="button"
