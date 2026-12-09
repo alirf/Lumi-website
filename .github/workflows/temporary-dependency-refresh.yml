@@ -67,10 +67,16 @@ jobs:
       - name: Run ESLint with global compatibility rules
         run: npm run lint
 
+      - name: Type-check the project
+        run: npx tsc --noEmit
+
       - name: Commit package manifests and lockfile
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json package-lock.json
           git commit -m "chore(deps): upgrade ESLint and remove deprecated transitive dependency"
-          git push origin HEAD:feat/persian-localization
+          # Lint and type-check have already passed above. Skip the repository's
+          # pre-push hook here because it also launches the full E2E suite, which
+          # is not provisioned in this dependency-refresh runner.
+          HUSKY=0 git push origin HEAD:feat/persian-localization
