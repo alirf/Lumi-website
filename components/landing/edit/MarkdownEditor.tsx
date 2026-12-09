@@ -49,7 +49,7 @@ export function MarkdownEditor({
           aria-label={edit.labels.editText}
           title={edit.labels.editText}
           data-landing-markdown-edit=""
-          className="landing-edit-target block w-full text-left"
+          className="landing-edit-target block w-full text-start"
         >
           {children}
         </button>
