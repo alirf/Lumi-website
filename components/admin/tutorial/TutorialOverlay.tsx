@@ -243,10 +243,10 @@ export function TutorialOverlay({ onSkip }: Props) {
       >
         <div className="bg-card rounded-lg shadow-xl border border-border overflow-hidden">
           <div
-            className="absolute left-0 top-0 bottom-0 w-1 rounded-l-lg"
+            className="absolute start-0 top-0 bottom-0 w-1 rounded-s-lg"
             style={{ backgroundColor: "var(--brand-accent)" }}
           />
-          <div className="pl-4 pr-4 pt-4 pb-3">
+          <div className="ps-4 pe-4 pt-4 pb-3">
             <div className="flex items-start justify-between gap-2 mb-2">
               <Badge variant="secondary" className="text-xs font-normal tabular-nums">
                 {t("controls.progress", { current: stepNumber, total: STEP_COUNT })}
