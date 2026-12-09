@@ -26,7 +26,7 @@ export function LinkEditor({ blockId, field }: { blockId: string; field: string 
           aria-label={edit.labels.editLink}
           title={edit.labels.editLink}
           data-landing-link-edit=""
-          className="landing-edit-chrome ml-2 inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-popover align-middle text-muted-foreground shadow-sm hover:text-foreground"
+          className="landing-edit-chrome ms-2 inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-popover align-middle text-muted-foreground shadow-sm hover:text-foreground"
         >
           <Link2 className="h-3.5 w-3.5" />
         </button>
