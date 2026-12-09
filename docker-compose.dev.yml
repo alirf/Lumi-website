@@ -16,7 +16,9 @@ services:
       # Keep dependencies and Next's dev cache outside the source bind mount.
       - dev_node_modules:/app/node_modules
       - dev_next_cache:/app/.next-docker
+      - dev_npm_cache:/root/.npm
 
 volumes:
   dev_node_modules:
   dev_next_cache:
+  dev_npm_cache:
