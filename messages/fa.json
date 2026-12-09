@@ -500,7 +500,18 @@
     "register_invite_invalid_body": "این پیوند دعوت‌نامه معتبر نیست. لطفاً پیوند موجود در ایمیل خود را بررسی کنید.",
     "register_invite_used_body": "این دعوت‌نامه قبلاً استفاده شده است. اگر با آن حساب ساخته‌اید، وارد شوید.",
     "register_invite_expired_body": "این دعوت‌نامه منقضی شده است. لطفاً دعوت‌نامه جدیدی درخواست کنید.",
-    "register_invite_email_locked": "این دعوت‌نامه به همین نشانی ایمیل اختصاص دارد."
+    "register_invite_email_locked": "این دعوت‌نامه به همین نشانی ایمیل اختصاص دارد.",
+    "auth_rate_limited": "درخواست‌های زیادی ارسال شده است. کمی بعد دوباره تلاش کنید.",
+    "auth_invalid_input": "اطلاعات واردشده معتبر نیست.",
+    "auth_invalid_credentials": "ایمیل یا گذرواژه نادرست است.",
+    "register_invalid_input": "اطلاعات ثبت‌نام معتبر نیست.",
+    "register_closed_error": "در حال حاضر ثبت‌نام حساب جدید غیرفعال است.",
+    "register_invite_required_error": "برای ایجاد حساب به دعوت‌نامه نیاز دارید.",
+    "register_invite_invalid_error": "پیوند دعوت‌نامه معتبر نیست.",
+    "register_invite_used_error": "این دعوت‌نامه قبلاً استفاده شده است.",
+    "register_invite_expired_error": "مهلت استفاده از این دعوت‌نامه به پایان رسیده است.",
+    "register_invite_email_mismatch_error": "این دعوت‌نامه برای نشانی ایمیل دیگری صادر شده است.",
+    "register_email_already_registered": "این نشانی ایمیل قبلاً ثبت شده است."
   },
   "admin": {
     "dashboard_title": "داشبورد",
