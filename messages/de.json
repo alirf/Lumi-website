@@ -1764,7 +1764,8 @@
     "attendance_nobody": "niemand vor Ort",
     "attendance_saved": "Anwesenheitszeiten gespeichert",
     "attendance_save_failed": "Speichern fehlgeschlagen",
-    "attendance_invalid_row": "Ungültige Zeiten am {day} — Ende muss nach dem Beginn liegen"
+    "attendance_invalid_row": "Ungültige Zeiten am {day} — Ende muss nach dem Beginn liegen",
+    "planning_resource": "Ressource / Gruppe"
   },
   "model_viewer": {
     "no_preview": "Vorschau nicht verfügbar",
