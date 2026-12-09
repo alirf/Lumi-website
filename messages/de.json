@@ -100,7 +100,8 @@
     "prototype_iteration_started": "Prototyp-Iteration #{count} gestartet",
     "iteration_start_failed": "Fehler beim Starten der Iteration",
     "all": "Alle",
-    "none": "Keine"
+    "none": "Keine",
+    "language": "Sprache"
   },
   "nav": {
     "dashboard": "Dashboard",
