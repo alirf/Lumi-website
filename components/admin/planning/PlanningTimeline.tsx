@@ -223,10 +223,10 @@ export function PlanningTimeline({ focus, today, entries, teamOrder, hideCust, h
                   {days.map((d, i) => {
                     const we = d.getDay() === 0 || d.getDay() === 6;
                     if (!we) return null;
-                    return <div key={i} className="absolute top-0 bottom-0 bg-muted/40" style={{ left: i * DAY_W, width: DAY_W }} />;
+                    return <div key={i} className="absolute top-0 bottom-0 bg-muted/40" style={{ insetInlineStart: i * DAY_W, width: DAY_W }} />;
                   })}
                   {todayIdx >= 0 && todayIdx < RANGE_DAYS && (
-                    <div className="absolute top-0 bottom-0 z-[1] w-0.5" style={{ left: todayIdx * DAY_W, background: BRAND }} />
+                    <div className="absolute top-0 bottom-0 z-[1] w-0.5" style={{ insetInlineStart: todayIdx * DAY_W, background: BRAND }} />
                   )}
                   {(packedBars as Positioned[]).map((e) => (
                     <TimelineBar key={e.id} e={e} onClick={onSelect} hideCust={hideCust} />
