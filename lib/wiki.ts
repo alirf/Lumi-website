@@ -38,12 +38,16 @@ async function loadPage(slug: string, locale: Locale): Promise<WikiPage | null> 
     return cache.get(cacheKey) ?? null;
   }
 
-  let source = await readFile(slug, locale);
+  let source: string | null = null;
   let isFallback = false;
+  const fallbackOrder: Locale[] = locale === "fa" ? ["fa", "en", "de"] : locale === "en" ? ["en", "de", "fa"] : ["de", "en", "fa"];
 
-  if (source === null && locale !== "de") {
-    source = await readFile(slug, "de");
-    if (source !== null) isFallback = true;
+  for (const candidate of fallbackOrder) {
+    source = await readFile(slug, candidate);
+    if (source !== null) {
+      isFallback = candidate !== locale;
+      break;
+    }
   }
 
   if (source === null) {
