@@ -295,7 +295,7 @@ export function InvoiceCard({
             {t("invoice_create_hint", { quoteRef: approvedQuote.number ?? "v" + approvedQuote.id.slice(0, 4) })}
           </p>
           <Button size="sm" className="w-full" onClick={handleCreateDraft} disabled={busy === "create"}>
-            <PlusCircle className="h-3.5 w-3.5 mr-2" />
+            <PlusCircle className="h-3.5 w-3.5 me-2" />
             {busy === "create" ? t("invoice_creating") : t("invoice_create")}
           </Button>
         </CardContent>
@@ -429,7 +429,7 @@ export function InvoiceCard({
                   onClick={() => setIssueDialogOpen(true)}
                   disabled={busy !== null}
                 >
-                  <Send className="h-3 w-3 mr-1.5" />
+                  <Send className="h-3 w-3 me-1.5" />
                   {t("invoice_review_and_issue")}
                 </Button>
                 <Button
@@ -451,7 +451,7 @@ export function InvoiceCard({
                 className="h-8 text-xs flex-1"
                 onClick={() => setPaymentDialogOpen(true)}
               >
-                <BadgeEuro className="h-3 w-3 mr-1.5" />
+                <BadgeEuro className="h-3 w-3 me-1.5" />
                 {t("invoice_record_payment")}
               </Button>
             ) : null}
@@ -459,7 +459,7 @@ export function InvoiceCard({
             {active.pdfPath || active.number ? (
               <Button size="sm" variant="outline" className="h-8 text-xs" asChild>
                 <a href={`/api/admin/invoices/${active.id}/pdf`} target="_blank" rel="noopener noreferrer">
-                  <FileDown className="h-3 w-3 mr-1.5" />
+                  <FileDown className="h-3 w-3 me-1.5" />
                   PDF
                 </a>
               </Button>
@@ -582,7 +582,7 @@ function InvoiceIssueDialog({
       <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Send className="h-4 w-4" />
+            <Send className="h-4 w-4 rtl:rotate-180" />
             {t("invoice_issue_dialog_title")}
           </DialogTitle>
           <DialogDescription>
@@ -611,7 +611,7 @@ function InvoiceIssueDialog({
                   <div className="text-[11px] text-muted-foreground tabular-nums">
                     {qi.quantity} × {fmtEuro(qi.unitPriceCents, dateLocale)}
                     {qi.source === "ESTIMATE" && (
-                      <span className="ml-2 inline-flex items-center gap-0.5 text-amber-700 dark:text-amber-300">
+                      <span className="ms-2 inline-flex items-center gap-0.5 text-amber-700 dark:text-amber-300">
                         <span className="h-1 w-1 rounded-full bg-amber-500" />
                         {t("quote_estimate_label")}
                       </span>
@@ -661,7 +661,7 @@ function InvoiceIssueDialog({
               <div className={`font-semibold tabular-nums ${draft.totalCents !== quote.totalCents ? "text-amber-700 dark:text-amber-300" : ""}`}>
                 {fmtEuro(draft.totalCents, dateLocale)}
                 {draft.totalCents !== quote.totalCents && (
-                  <span className="ml-2 text-[10px] font-normal text-muted-foreground">
+                  <span className="ms-2 text-[10px] font-normal text-muted-foreground">
                     Δ {fmtEuro(draft.totalCents - quote.totalCents, dateLocale)}
                   </span>
                 )}
@@ -682,7 +682,7 @@ function InvoiceIssueDialog({
             {tc("cancel")}
           </Button>
           <Button onClick={onConfirm} disabled={busy}>
-            <Send className="h-3.5 w-3.5 mr-2" />
+            <Send className="h-3.5 w-3.5 me-2" />
             {busy ? t("invoice_issuing") : t("invoice_confirm_issue")}
           </Button>
         </DialogFooter>
@@ -789,7 +789,7 @@ function PaymentDialog({
         {hasCredit && (
           <button
             onClick={useCreditQuick}
-            className="w-full text-left rounded-md border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-2 hover:bg-emerald-100/60 dark:hover:bg-emerald-900/30 transition-colors"
+            className="w-full text-start rounded-md border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-2 hover:bg-emerald-100/60 dark:hover:bg-emerald-900/30 transition-colors"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm">
