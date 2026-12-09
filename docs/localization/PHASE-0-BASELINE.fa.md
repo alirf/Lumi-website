@@ -73,15 +73,18 @@
 | بررسی Schema محتوای صفحه اصلی | انجام شد |
 | بررسی تنظیمات فونت و Root Layout | انجام شد |
 | بررسی تطابق Manifest و Lockfile | انجام شد |
-| `npm ci` | اجرا نشده؛ محیط اجرا به GitHub دسترسی شبکه ندارد |
-| `npm run lint` | اجرا نشده |
-| `npm run build` | اجرا نشده |
-| Docker Compose | اجرا نشده |
+| `npm ci` در CMD | ناموفق؛ تعارض Peer Dependency بین React 19 و نسخه‌های قدیمی React Three |
+| `npm run lint` | فرمان اجرا شد، اما ESLint به دلیل نصب‌نشدن وابستگی‌ها پیدا نشد |
+| `npm run build` در CMD | فرمان اجرا شد، اما Next.js به دلیل نصب‌نشدن وابستگی‌ها پیدا نشد |
+| Docker dependency install | موفق با `npm ci --legacy-peer-deps` |
+| Next.js build داخل Docker | کامپایل و تولید صفحات انجام شد؛ خطاهای Prisma به علت نبود `DATABASE_URL` در زمان Build ثبت شدند |
+| Docker image build | ناموفق در کامپایل مستقل `prisma/seed.ts` به علت alias مسیر TypeScript |
+| اجرای کانتینر و ورود | انجام نشد؛ ساخت Image کامل نشد |
 | Playwright E2E | اجرا نشده |
 
-درخت مخزن فاقد فایل‌های Workflow زیر `.github/workflows` بود؛ بنابراین در حال حاضر CI خودکار در همین مخزن پیدا نشد.
+درخت مخزن فاقد فایل Workflow زیر `.github/workflows` بود؛ بنابراین CI خودکار در این مخزن پیدا نشد.
 
-**مهم:** تا زمان اجرای تست‌های محلی، سلامت Build و Docker تأییدشده محسوب نمی‌شود. نتیجه این سند یک بررسی ایستا از کد GitHub است، نه گزارش اجرای موفق برنامه.
+**مهم:** خطاهای بالا بر اساس اجرای محلی ثبت‌شده هستند. اصلاحات اولیه برای دو مانع اصلی در همین شاخه اعمال شده‌اند، اما تا بازتولید Lockfile و اجرای دوباره تست‌ها، سلامت نهایی Build و Docker تأییدشده محسوب نمی‌شود.
 
 ## چک‌لیست ادامه فاز صفر در محیط توسعه
 
@@ -90,6 +93,8 @@
 ```powershell
 git fetch origin
 git switch chore/phase-0-baseline
+git pull
+npm install
 npm ci
 npm run lint
 npm run build
