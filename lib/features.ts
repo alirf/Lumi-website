@@ -13,11 +13,11 @@
 // so the registry can be used in both server components and client UI. Only
 // `getEnabledFeatures` / `assertFeature` touch the DB / NextResponse.
 
-import type { FeatureKey } from "./feature-types";
-export type { FeatureKey } from "./feature-types";
-
 import { NextResponse } from "next/server";
 import { getSettings } from "@/lib/settings";
+import type { FeatureKey } from "./feature-types";
+
+export type { FeatureKey } from "./feature-types";
 
 export interface FeatureDef {
   key: FeatureKey;
