@@ -2,7 +2,7 @@ import { getRequestConfig } from "next-intl/server";
 import { getLocale } from "./get-locale";
 import { localeFallbacks, type Locale } from "./locale";
 
-type MessageTree = Record<string, unknown>;
+type MessageTree = { [key: string]: string | MessageTree };
 
 const loadMessages: Record<Locale, () => Promise<{ default: MessageTree }>> = {
   fa: () => import("../messages/fa.json"),
