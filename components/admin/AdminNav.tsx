@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -62,8 +62,6 @@ export function AdminNav({ userRole, companyName = "3D Print CMS", logoUrl = nul
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const t = useTranslations("nav");
-  const locale = useLocale();
-  const isRtl = locale === "fa";
   const tutorial = useTutorial();
 
   const navSections: NavSection[] = [
