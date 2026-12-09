@@ -1,7 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import matter from "gray-matter";
-import type { Locale } from "@/i18n/locale";
+import { localeFallbacks, type Locale } from "@/i18n/locale";
 
 export type WikiMeta = {
   slug: string;
@@ -40,7 +40,7 @@ async function loadPage(slug: string, locale: Locale): Promise<WikiPage | null> 
 
   let source: string | null = null;
   let isFallback = false;
-  const fallbackOrder: Locale[] = locale === "fa" ? ["fa", "en", "de"] : locale === "en" ? ["en", "de", "fa"] : ["de", "en", "fa"];
+  const fallbackOrder = localeFallbacks(locale);
 
   for (const candidate of fallbackOrder) {
     source = await readFile(slug, candidate);
@@ -73,18 +73,26 @@ async function loadPage(slug: string, locale: Locale): Promise<WikiPage | null> 
 }
 
 export async function listWikiPages(locale: Locale): Promise<WikiMeta[]> {
-  const dir = path.join(WIKI_DIR, locale, "admin");
-  let files: string[];
-  try {
-    files = await fs.readdir(dir);
-  } catch {
-    return [];
-  }
+  // Union the slugs from every fallback locale. Otherwise a locale without its
+  // own docs directory (e.g. fa before the Wiki has been translated) appears empty.
+  const slugSet = new Set<string>();
+  await Promise.all(
+    localeFallbacks(locale).map(async (candidate) => {
+      const dir = path.join(WIKI_DIR, candidate, "admin");
+      try {
+        const files = await fs.readdir(dir);
+        for (const file of files) {
+          if (file.endsWith(".md") && !file.startsWith("_")) {
+            slugSet.add(file.replace(/\.md$/, ""));
+          }
+        }
+      } catch {
+        // A missing locale directory simply contributes no slugs.
+      }
+    }),
+  );
 
-  const slugs = files
-    .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
-    .map((f) => f.replace(/\.md$/, ""));
-
+  const slugs = [...slugSet];
   const pages = await Promise.all(slugs.map((s) => loadPage(s, locale)));
   return (pages.filter(Boolean) as WikiPage[]).sort(
     (a, b) => (a.order ?? 99) - (b.order ?? 99)
