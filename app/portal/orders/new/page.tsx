@@ -29,7 +29,7 @@ export default async function NewOrderPage() {
     redirect("/portal");
   }
 
-  const locale = (await getLocale()) === "en" ? "en" : "de";
+  const locale = (await getLocale()) === "en" ? "en" : "fa";
   const config = await getOrderFormConfig(locale, "portal");
   const t = await getTranslations("portal");
 
