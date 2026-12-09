@@ -49,7 +49,17 @@ export function PortalRegisterForm({
       });
       const json = await res.json();
       if (!res.ok) {
-        toast.error(json.error ?? t("register_failed"));
+        const messages: Record<string, string> = {
+          INVALID_INPUT: t("register_invalid_input"),
+          REGISTRATION_CLOSED: t("register_closed_error"),
+          INVITE_REQUIRED: t("register_invite_required_error"),
+          INVITE_INVALID: t("register_invite_invalid_error"),
+          INVITE_USED: t("register_invite_used_error"),
+          INVITE_EXPIRED: t("register_invite_expired_error"),
+          INVITE_EMAIL_MISMATCH: t("register_invite_email_mismatch_error"),
+          EMAIL_ALREADY_REGISTERED: t("register_email_already_registered"),
+        };
+        toast.error(messages[json.errorCode] ?? t("register_failed"));
         return;
       }
       router.push("/portal");
