@@ -1764,7 +1764,8 @@
     "attendance_nobody": "هیچ‌کس در محل حضور ندارد",
     "attendance_saved": "ساعت حضور ذخیره شد",
     "attendance_save_failed": "ذخیره‌سازی ممکن نشد",
-    "attendance_invalid_row": "ساعت‌های {day} نامعتبر است؛ زمان پایان باید پس از زمان شروع باشد"
+    "attendance_invalid_row": "ساعت‌های {day} نامعتبر است؛ زمان پایان باید پس از زمان شروع باشد",
+    "planning_resource": "منبع / گروه"
   },
   "model_viewer": {
     "no_preview": "پیش‌نمایش در دسترس نیست",
