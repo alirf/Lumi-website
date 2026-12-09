@@ -14,7 +14,7 @@ import {
   packLanes,
   type PlanEntry,
 } from "@/lib/planning-entries";
-import { cn, barColors, BRAND, BRAND_SOFT, useDateNames } from "./shared";
+import { cn, barColors, BRAND, BRAND_SOFT, isWeekendDay, useDateNames } from "./shared";
 
 const M_BAR_H = 20;
 const M_BAR_GAP = 15;
@@ -109,7 +109,7 @@ export function PlanningMonth({ focus, today, entries, onSelect }: Props) {
           <div
             key={i}
             data-testid="planning-month-weekday"
-            className={cn("px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground", (i === 5 || i === 6) && "text-muted-foreground/70")}
+            className={cn("px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground", isWeekendDay(d, locale) && "text-muted-foreground/70")}
           >
             {names.weekdayShort(d)}
           </div>
@@ -162,7 +162,7 @@ export function PlanningMonth({ focus, today, entries, onSelect }: Props) {
                 {week.map((d) => {
                   const inMonth = d.getMonth() === focus.getMonth();
                   const isToday = sameDay(d, today);
-                  const we = d.getDay() === 0 || d.getDay() === 6;
+                  const we = isWeekendDay(d, locale);
                   return (
                     <div
                       key={ymd(d)}
