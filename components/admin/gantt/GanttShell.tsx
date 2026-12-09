@@ -480,11 +480,11 @@ export function GanttShell({ children }: GanttShellProps) {
       {/* Navigation header */}
       <div className="flex items-center gap-2 px-6 py-3 border-b bg-background flex-shrink-0 flex-wrap">
         <Button variant="outline" size="icon" className="h-8 w-8" aria-label="Zurück" onClick={() => navigate(-1)}>
-          <ChevronLeft className="h-4 w-4" />
+          <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
         </Button>
         <span className="text-sm font-medium min-w-[220px] text-center" data-testid="gantt-nav-label">{navLabel}</span>
         <Button variant="outline" size="icon" className="h-8 w-8" aria-label="Vor" onClick={() => navigate(1)}>
-          <ChevronRight className="h-4 w-4" />
+          <ChevronRight className="h-4 w-4 rtl:rotate-180" />
         </Button>
         <Button variant="ghost" size="sm" className="h-8 text-xs" onClick={goToday}>
           Heute
