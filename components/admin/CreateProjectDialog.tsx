@@ -157,7 +157,7 @@ export function CreateProjectDialog({
             {selectedUsers.length > 0 && (
               <div className="flex flex-wrap gap-1 mb-2">
                 {selectedUsers.map((u) => (
-                  <Badge key={u.id} variant="secondary" className="gap-1 pl-2 pr-1">
+                  <Badge key={u.id} variant="secondary" className="gap-1 ps-2 pe-1">
                     {u.name}
                     <button
                       type="button"
