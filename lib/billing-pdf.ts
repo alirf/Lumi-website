@@ -75,13 +75,13 @@ export async function buildBranding(settings: Record<string, string>): Promise<B
       bic: settings.billing_bic || "",
     },
     kleinunternehmer: settings.billing_kleinunternehmer === "true",
-    footer: settings.billing_footer_de || settings.billing_company_name || settings.company_name || "",
+    footer: settings.billing_footer_en || settings.billing_company_name || settings.company_name || "",
     accentColor: settings.billing_accent_color || "#d97706",
     contactEmail: settings.contact_email || undefined,
   };
 }
 
-export async function buildBrandingLocalized(locale: "de" | "en"): Promise<BillingBranding> {
+export async function buildBrandingLocalized(locale: "en"): Promise<BillingBranding> {
   const settings = await getSettings();
   const branding = await buildBranding(settings);
   if (locale === "en" && settings.billing_footer_en) {
