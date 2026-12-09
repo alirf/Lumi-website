@@ -104,10 +104,11 @@ export function PlanningMonth({ focus, today, entries, onSelect }: Props) {
 
   return (
     <div className="overflow-hidden rounded-lg border bg-card">
-      <div className="grid grid-cols-7 border-b">
+      <div className="grid grid-cols-7 border-b" data-testid="planning-month-weekdays">
         {weekdayHeads.map((d, i) => (
           <div
             key={i}
+            data-testid="planning-month-weekday"
             className={cn("px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground", (i === 5 || i === 6) && "text-muted-foreground/70")}
           >
             {names.weekdayShort(d)}
