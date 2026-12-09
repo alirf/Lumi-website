@@ -38,7 +38,7 @@ type Positioned = PlanEntry & { si: number; ei: number; lane: number; nextSi?: n
 function TimelineBar({ e, onClick, hideCust }: { e: Positioned; onClick: (e: PlanEntry) => void; hideCust: boolean }) {
   const si = e.si;
   const ei = e.ei;
-  const left = Math.max(si, 0) * DAY_W;
+  const inlineStart = Math.max(si, 0) * DAY_W;
   const rightIdx = Math.min(ei, RANGE_DAYS - 1);
   const width = (rightIdx - Math.max(si, 0) + 1) * DAY_W - 4;
   const contL = si < 0;
@@ -54,40 +54,40 @@ function TimelineBar({ e, onClick, hideCust }: { e: Positioned; onClick: (e: Pla
         e.done && "opacity-70"
       )}
       style={{
-        left,
+        insetInlineStart: inlineStart,
         width,
         top,
         height: BAR_H,
         background: c.background,
         borderColor: c.borderColor,
-        borderLeftColor: c.accent,
-        borderTopLeftRadius: contL ? 0 : 6,
-        borderBottomLeftRadius: contL ? 0 : 6,
-        borderTopRightRadius: contR ? 0 : 6,
-        borderBottomRightRadius: contR ? 0 : 6,
+        borderInlineStartColor: c.accent,
+        borderStartStartRadius: contL ? 0 : 6,
+        borderEndStartRadius: contL ? 0 : 6,
+        borderStartEndRadius: contR ? 0 : 6,
+        borderEndEndRadius: contR ? 0 : 6,
       }}
       onClick={() => onClick(e)}
       title={isEvent ? e.title : `${e.title} · ${e.customer}`}
     >
-      {contL && <span className="shrink-0 font-bold opacity-50">‹</span>}
+      {contL && <span className="shrink-0 font-bold opacity-50 rtl:scale-x-[-1]">‹</span>}
       {isEvent && <Calendar className="h-3 w-3 shrink-0 opacity-60" />}
       <span className="overflow-hidden text-ellipsis text-[12px] font-semibold text-foreground">{e.title}</span>
       {!isEvent && !hideCust && (
         <span className="overflow-hidden text-ellipsis text-[11px] text-muted-foreground">{e.customer}</span>
       )}
-      {contR && <span className="shrink-0 font-bold opacity-50">›</span>}
+      {contR && <span className="shrink-0 font-bold opacity-50 rtl:scale-x-[-1]">›</span>}
     </button>
   );
 }
 
 function MilestoneDiamond({ m, onClick }: { m: Positioned & { idx: number }; onClick: (e: PlanEntry) => void }) {
-  const left = m.idx * DAY_W + DAY_W / 2;
+  const inlineStart = m.idx * DAY_W + DAY_W / 2;
   const top = TRACK_PAD + m.lane * (BAR_H + BAR_GAP) + 1;
   return (
     <button
       className="absolute z-[4] h-[13px] w-[13px] rounded-[3px] border-[2.5px] shadow-sm transition hover:scale-125"
       style={{
-        left,
+        insetInlineStart: inlineStart,
         top,
         transform: "translate(-50%, -50%) rotate(45deg)",
         background: m.done ? "#22c55e" : "var(--card)",
@@ -133,7 +133,7 @@ export function PlanningTimeline({ focus, today, entries, teamOrder, hideCust, h
                 return (
                   <div
                     key={i}
-                    className={cn("flex flex-col items-center border-r pt-1 pb-1.5", we && "bg-muted/40")}
+                    className={cn("flex flex-col items-center border-e pt-1 pb-1.5", we && "bg-muted/40")}
                     style={{ width: DAY_W, background: isToday ? BRAND_SOFT : undefined }}
                   >
                     <span className="h-[11px] text-[9px] font-bold uppercase tracking-wide" style={{ color: "var(--brand-accent-dim)" }}>
@@ -196,7 +196,7 @@ export function PlanningTimeline({ focus, today, entries, teamOrder, hideCust, h
 
             return (
               <div key={name} className="flex border-b last:border-b-0" style={{ height: trackH }}>
-                <div className="sticky left-0 z-[9] flex items-center gap-2.5 border-r bg-card px-3.5" style={{ width: NAME_W }}>
+                <div className="sticky start-0 z-[9] flex items-center gap-2.5 border-e bg-card px-3.5" style={{ width: NAME_W }}>
                   {internal || isFeedLane ? (
                     <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-muted text-muted-foreground">
                       {isFeedLane ? <Calendar className="h-3 w-3" /> : <Package className="h-3 w-3" />}
