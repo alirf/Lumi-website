@@ -19,15 +19,15 @@ const schema = z.object({
 
 type InviteCheck =
   | { ok: true; invite: { token: string; email: string | null } | null }
-  | { ok: false; error: string; status: number };
+  | { ok: false; errorCode: "INVITE_INVALID" | "INVITE_USED" | "INVITE_EXPIRED" | "INVITE_EMAIL_MISMATCH"; status: number };
 
 async function checkInvite(token: string, email: string): Promise<InviteCheck> {
   const invite = await prisma.customerInvite.findUnique({ where: { token } });
-  if (!invite) return { ok: false, error: "Einladung ungültig.", status: 400 };
-  if (invite.usedAt) return { ok: false, error: "Diese Einladung wurde bereits verwendet.", status: 400 };
-  if (invite.expiresAt < new Date()) return { ok: false, error: "Diese Einladung ist abgelaufen.", status: 400 };
+  if (!invite) return { ok: false, errorCode: "INVITE_INVALID", status: 400 };
+  if (invite.usedAt) return { ok: false, errorCode: "INVITE_USED", status: 400 };
+  if (invite.expiresAt < new Date()) return { ok: false, errorCode: "INVITE_EXPIRED", status: 400 };
   if (invite.email && invite.email.toLowerCase() !== email.trim().toLowerCase()) {
-    return { ok: false, error: "Diese Einladung gilt für eine andere E-Mail-Adresse.", status: 400 };
+    return { ok: false, errorCode: "INVITE_EMAIL_MISMATCH", status: 400 };
   }
   return { ok: true, invite };
 }
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
   const body = await req.json();
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Ungültige Eingabe" }, { status: 400 });
+    return NextResponse.json({ errorCode: "INVALID_INPUT" }, { status: 400 });
   }
 
   const { name, email, password, inviteToken } = parsed.data;
@@ -46,13 +46,13 @@ export async function POST(req: NextRequest) {
   const registrationMode = await getRegistrationMode();
   if (registrationMode === "closed") {
     return NextResponse.json(
-      { error: "Die Registrierung ist derzeit deaktiviert." },
+      { errorCode: "REGISTRATION_CLOSED" },
       { status: 403 }
     );
   }
   if (registrationMode === "invite" && !inviteToken) {
     return NextResponse.json(
-      { error: "Ein Konto kann nur über eine Einladung angelegt werden." },
+      { errorCode: "INVITE_REQUIRED" },
       { status: 403 }
     );
   }
@@ -62,14 +62,14 @@ export async function POST(req: NextRequest) {
   let invite: { token: string; email: string | null } | null = null;
   if (inviteToken) {
     const check = await checkInvite(inviteToken, email);
-    if (!check.ok) return NextResponse.json({ error: check.error }, { status: check.status });
+    if (!check.ok) return NextResponse.json({ errorCode: check.errorCode }, { status: check.status });
     invite = check.invite;
   }
 
   const existing = await prisma.customer.findUnique({ where: { email } });
   if (existing) {
     return NextResponse.json(
-      { error: "E-Mail-Adresse bereits registriert" },
+      { errorCode: "EMAIL_ALREADY_REGISTERED" },
       { status: 409 }
     );
   }
@@ -102,7 +102,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     if (err instanceof Error && err.message === "INVITE_ALREADY_USED") {
       return NextResponse.json(
-        { error: "Diese Einladung wurde bereits verwendet." },
+        { errorCode: "INVITE_USED" },
         { status: 400 }
       );
     }
