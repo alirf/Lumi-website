@@ -6,7 +6,7 @@ test("registers a new account and redirects to portal", async ({ seed, page }) =
 
   await page.getByLabel("نام").fill("Max Mustermann");
   await page.getByLabel("ایمیل").fill("neu@example.com");
-  // Use the first "Passwort" label (the password field, not confirm)
+  // Use the password field, not the confirmation field.
   await page.locator("#password").fill("passwort123");
   await page.locator("#confirm").fill("passwort123");
   await page.getByRole("button", { name: "ایجاد حساب" }).click();
@@ -23,9 +23,9 @@ test("shows error on duplicate email registration", async ({ seed, page }) => {
   await page.getByLabel("ایمیل").fill("existing@example.com");
   await page.locator("#password").fill("passwort123");
   await page.locator("#confirm").fill("passwort123");
-  await page.getByRole("button", { name: "Konto erstellen" }).click();
+  await page.getByRole("button", { name: "ایجاد حساب" }).click();
 
-  await expect(page.getByText("E-Mail-Adresse bereits registriert").first()).toBeVisible();
+  await expect(page.getByText("این نشانی ایمیل قبلاً ثبت شده است").first()).toBeVisible();
 });
 
 test("signs in with valid credentials", async ({ seed, page }) => {
@@ -37,16 +37,16 @@ test("signs in with valid credentials", async ({ seed, page }) => {
   await page.locator("form").getByRole("button", { name: "ورود" }).click();
 
   await page.waitForURL("/portal");
-  await expect(page.getByRole("heading", { name: "Meine Aufträge" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "سفارش‌های من" })).toBeVisible();
 });
 
 test("shows error on invalid credentials", async ({ seed, page }) => {
   await page.goto("/portal/signin");
   await page.getByLabel("ایمیل").fill("falsch@example.com");
   await page.getByLabel("گذرواژه").fill("wrongpass");
-  await page.locator("form").getByRole("button", { name: "Anmelden" }).click();
+  await page.locator("form").getByRole("button", { name: "ورود" }).click();
 
-  await expect(page.getByText("Ungültige E-Mail oder Passwort").first()).toBeVisible();
+  await expect(page.getByText("ایمیل یا گذرواژه نادرست است").first()).toBeVisible();
 });
 
 test("signs out and redirects to signin", async ({ seed, page }) => {
