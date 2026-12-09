@@ -39,7 +39,7 @@ export function LandingManager({
   const t = useTranslations("admin");
   const [isPristine, setIsPristine] = useState(pristine);
   const [state, setState] = useState<PublishState>(publishState);
-  const [locale, setLocale] = useState<Locale>("de");
+  const [locale, setLocale] = useState<Locale>("fa");
   const [wide, setWide] = useState(true);
   const [busy, setBusy] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
@@ -139,7 +139,7 @@ export function LandingManager({
           )}
 
           <div className="flex rounded-md border p-0.5">
-            {(["de", "en"] as const).map((l) => (
+            {(["fa", "en", "de"] as const).map((l) => (
               <button
                 key={l}
                 type="button"
