@@ -122,7 +122,7 @@ export function FilterDrawer({ open, onOpenChange, users }: FilterDrawerProps) {
                 <button
                   key={opt.value}
                   onClick={() => setDeadline(opt.value)}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors text-left w-full ${
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors text-start w-full ${
                     deadline === opt.value
                       ? "bg-primary/10 text-primary font-medium"
                       : "hover:bg-accent text-foreground"
@@ -193,7 +193,7 @@ export function FilterDrawer({ open, onOpenChange, users }: FilterDrawerProps) {
           <Button className="flex-1" onClick={handleApply}>
             Anwenden
             {localActiveCount > 0 && (
-              <span className="ml-1 h-4 min-w-4 rounded-full bg-primary-foreground/25 text-[10px] font-semibold px-1 flex items-center justify-center">
+              <span className="ms-1 h-4 min-w-4 rounded-full bg-primary-foreground/25 text-[10px] font-semibold px-1 flex items-center justify-center">
                 {localActiveCount}
               </span>
             )}
