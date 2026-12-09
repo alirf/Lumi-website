@@ -130,7 +130,7 @@ export function DeadlineChip({
               key={p.key}
               type="button"
               onClick={() => setOffset(p.offset)}
-              className="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[13px] hover:bg-accent"
+              className="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-start text-[13px] hover:bg-accent"
             >
               <Calendar className="h-3 w-3 opacity-55" />
               <span>{t(`order_header_preset_${p.key}` as const)}</span>
@@ -160,7 +160,7 @@ export function DeadlineChip({
                 onChange(null);
                 setOpen(false);
               }}
-              className="mt-2 w-full rounded-md px-2 py-1.5 text-left text-[12px] text-muted-foreground hover:bg-accent hover:text-foreground"
+              className="mt-2 w-full rounded-md px-2 py-1.5 text-start text-[12px] text-muted-foreground hover:bg-accent hover:text-foreground"
             >
               {t("order_header_clear_deadline")}
             </button>
@@ -218,7 +218,7 @@ export function AssigneeStack({
               ? t("order_header_assign_count", { count: assignees.length })
               : t("order_header_assign_tooltip")
           }
-          className="group inline-flex items-center rounded-full border border-dashed border-border/80 bg-background py-[3px] pl-[3px] pr-1.5 transition-all hover:border-foreground/30 hover:bg-accent/40"
+          className="group inline-flex items-center rounded-full border border-dashed border-border/80 bg-background py-[3px] ps-[3px] pe-1.5 transition-all hover:border-foreground/30 hover:bg-accent/40"
         >
           <span className="flex -space-x-1.5">
             {assignees.length === 0 && (
@@ -282,9 +282,9 @@ export function AssigneeStack({
               key={p.id}
               type="button"
               onClick={() => toggle(p.id)}
-              className="group/row relative flex w-full items-center gap-2.5 px-2.5 py-1.5 text-left transition-colors hover:bg-accent"
+              className="group/row relative flex w-full items-center gap-2.5 px-2.5 py-1.5 text-start transition-colors hover:bg-accent"
             >
-              <span className="absolute bottom-1.5 left-0 top-1.5 w-[2px] rounded-r-sm bg-primary/70" />
+              <span className="absolute bottom-1.5 start-0 top-1.5 w-[2px] rounded-e-sm bg-primary/70" />
               <Avatar size="sm" className="ring-1 ring-primary/20">
                 <AvatarFallback className="bg-primary/15 text-[9px] font-medium text-primary">
                   {getInitials(p.name)}
@@ -312,7 +312,7 @@ export function AssigneeStack({
               key={p.id}
               type="button"
               onClick={() => toggle(p.id)}
-              className="flex w-full items-center gap-2.5 px-2.5 py-1.5 text-left transition-colors hover:bg-accent"
+              className="flex w-full items-center gap-2.5 px-2.5 py-1.5 text-start transition-colors hover:bg-accent"
             >
               <Avatar size="sm" className="opacity-80">
                 <AvatarFallback className="bg-muted text-[9px] font-medium text-muted-foreground">
