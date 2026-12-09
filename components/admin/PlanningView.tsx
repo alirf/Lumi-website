@@ -248,9 +248,9 @@ export function PlanningView({ initialOrders, users, initialEvents, feedEvents }
 
   return (
     <div className="flex flex-1 flex-col overflow-auto">
-      <div className="mx-auto w-full max-w-[1180px] px-6 py-5">
+      <div className="mx-auto w-full max-w-[1180px] px-3 py-4 sm:px-6 sm:py-5">
         {/* Header */}
-        <div className="mb-5 flex items-start justify-between gap-4">
+        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">{t("planning_title")}</h1>
             <p className="mt-1 text-sm text-muted-foreground">{t("planning_lede")}</p>
