@@ -361,17 +361,17 @@ export function TeamManager({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button>
-              <Plus className="h-4 w-4 mr-2" />
+              <Plus className="h-4 w-4 me-2" />
               {tc("add")}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={openCreate}>
-              <UserPlus className="h-4 w-4 mr-2" />
+              <UserPlus className="h-4 w-4 me-2" />
               {t("team_add_member")}
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => setInviteOpen(true)}>
-              <Mail className="h-4 w-4 mr-2" />
+              <Mail className="h-4 w-4 me-2" />
               {t("team_add_invite")}
             </DropdownMenuItem>
           </DropdownMenuContent>
