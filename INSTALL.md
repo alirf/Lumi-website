@@ -61,8 +61,9 @@ Open [http://localhost:3000](http://localhost:3000). Source files are bind-mount
 ordinary code changes appear without rebuilding the image. Installed packages and the
 Next.js development cache live in named Docker volumes. The startup script compares
 the installed dependency fingerprint with `package-lock.json` and runs `npm ci`
-only when the lockfile changes. If you change dependencies while the stack is already
-running, restart only the app service so it can refresh them:
+only when the lockfile changes. It separately fingerprints `prisma/schema.prisma`,
+regenerating Prisma Client when only the schema changes. If you change dependencies
+or the Prisma schema while the stack is already running, restart only the app service:
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.dev.yml restart app
