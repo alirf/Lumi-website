@@ -46,3 +46,32 @@ test("customer locale is restored from the account and synced to the cookie on l
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { name: "My orders" })).toBeVisible();
 });
+
+
+test("new customer registration keeps the language selected before signup", async ({ seed, page }) => {
+  void seed;
+  await page.context().clearCookies();
+  await page.goto("/portal/register");
+
+  await page.locator('[data-locale="en"]').click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+  const response = await page.request.post("/api/portal/auth/register", {
+    data: {
+      name: "Locale Registration",
+      email: "locale-registration@example.com",
+      password: "passwort123",
+    },
+  });
+  expect(response.ok()).toBeTruthy();
+
+  const customer = await prismaTest.customer.findUnique({
+    where: { email: "locale-registration@example.com" },
+    select: { locale: true },
+  });
+  expect(customer?.locale).toBe("en");
+  expect((await page.context().cookies()).find((cookie) => cookie.name === "locale")?.value).toBe("en");
+
+  await page.goto("/portal");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
