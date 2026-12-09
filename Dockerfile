@@ -11,7 +11,7 @@ COPY package*.json ./
 COPY prisma/schema.prisma ./prisma/schema.prisma
 
 # Reuse downloaded npm tarballs even when the dependency layer must be rebuilt.
-RUN --mount=type=cache,target=/root/.npm npm ci --legacy-peer-deps \
+RUN --mount=type=cache,target=/root/.npm npm ci --legacy-peer-deps --prefer-offline --no-audit --no-fund \
     && sha256sum package-lock.json | cut -d ' ' -f 1 > node_modules/.package-lock.sha256 \
     && sha256sum prisma/schema.prisma | cut -d ' ' -f 1 > node_modules/.prisma-schema.sha256
 
