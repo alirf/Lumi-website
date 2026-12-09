@@ -148,7 +148,7 @@ const NAV_GROUPS = [
 
 const SETTINGS_SECTIONS = new Set(["module", "general", "marke", "auftragsannahme", "auftragsformular", "abrechnung", "belege", "emails", "survey", "legal", "verlauf"]);
 
-// Admin-only UI → German labels, matching the rest of this form.
+// Admin-only labels are currently written directly in this form.
 const FEATURE_LABELS: Record<FeatureKey, { label: string; description: string }> = {
   quotes: { label: "Angebote", description: "Angebote im Auftrag erstellen, versenden und vom Kunden freigeben lassen." },
   invoices: { label: "Rechnungen", description: "Rechnungen aus genehmigten Angeboten erstellen, ausstellen und Zahlungen erfassen. Benötigt das Modul „Angebote“." },
@@ -163,7 +163,7 @@ const FEATURE_LABELS: Record<FeatureKey, { label: string; description: string }>
   timeline: { label: "Kundenverlauf", description: "Grafische Verlaufs-Timeline auf der Tracking-/Portal-Seite (Detailsteuerung unter „Kundenverlauf“)." },
 };
 
-// Labels for the customer-timeline visibility section (admin-only UI → German, like the rest of this form).
+// Labels for the customer-timeline visibility section.
 const TIMELINE_GROUP_LABELS: Record<TimelineGroup, string> = {
   status: "Status & Fortschritt",
   files: "Dateien",
@@ -707,25 +707,8 @@ export function SettingsForm({
                 <p className="text-xs text-muted-foreground">
                   Wird versendet, wenn das Team eine direkte Nachricht an den Kunden sendet (Tab „Kundenkontakt“ auf der Auftragsseite). Verfügbare Variablen: <code className="font-mono">{"{{customerName}}"}</code>, <code className="font-mono">{"{{messageBody}}"}</code>, <code className="font-mono">{"{{trackingUrl}}"}</code>, <code className="font-mono">{"{{companyName}}"}</code>.
                 </p>
-                <div className="space-y-2">
-                  <Label htmlFor="email_customer_message_subject_de">Betreff (Deutsch)</Label>
-                  <Input
-                    id="email_customer_message_subject_de"
-                    value={settings.email_customer_message_subject_de ?? ""}
-                    onChange={(e) => set("email_customer_message_subject_de", e.target.value)}
-                    placeholder="Nachricht zu deinem Auftrag bei {{companyName}}"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email_customer_message_body_de">Inhalt (Deutsch)</Label>
-                  <Textarea
-                    id="email_customer_message_body_de"
-                    rows={5}
-                    value={settings.email_customer_message_body_de ?? ""}
-                    onChange={(e) => set("email_customer_message_body_de", e.target.value)}
-                    placeholder={"wir haben eine Nachricht zu deinem 3D-Druck-Auftrag:\n\n{{messageBody}}\n\nDen aktuellen Status deines Auftrags kannst du jederzeit einsehen:"}
-                  />
-                </div>
+
+
                 <div className="space-y-2">
                   <Label htmlFor="email_customer_message_subject_en">Betreff (Englisch)</Label>
                   <Input
@@ -1510,15 +1493,7 @@ function AuftragsformularSection({ settings, set }: AuftragsformularSectionProps
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="orderform_intro_text_de">Einleitungstext (Deutsch)</Label>
-              <Textarea
-                id="orderform_intro_text_de"
-                rows={3}
-                value={settings.orderform_intro_text_de ?? ""}
-                onChange={(e) => set("orderform_intro_text_de", e.target.value)}
-              />
-            </div>
+
             <div className="space-y-2">
               <Label htmlFor="orderform_intro_text_en">Einleitungstext (Englisch)</Label>
               <Textarea
@@ -1539,16 +1514,7 @@ function AuftragsformularSection({ settings, set }: AuftragsformularSectionProps
             />
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="orderform_consent_text_de">Zustimmungstext (Deutsch)</Label>
-              <Textarea
-                id="orderform_consent_text_de"
-                rows={2}
-                disabled={!consentRequired}
-                value={settings.orderform_consent_text_de ?? ""}
-                onChange={(e) => set("orderform_consent_text_de", e.target.value)}
-              />
-            </div>
+
             <div className="space-y-2">
               <Label htmlFor="orderform_consent_text_en">Zustimmungstext (Englisch)</Label>
               <Textarea
@@ -1891,7 +1857,7 @@ function BelegeSection({ settings, set, onLogoChanged }: BelegeSectionProps) {
                 id="billing_company_country"
                 value={settings.billing_company_country ?? ""}
                 onChange={(e) => set("billing_company_country", e.target.value)}
-                placeholder="Deutschland"
+                placeholder="Country"
               />
             </div>
           </div>
@@ -2007,16 +1973,7 @@ function BelegeSection({ settings, set, onLogoChanged }: BelegeSectionProps) {
               Wird als Trennerlinie und Nummern-Highlight im PDF verwendet.
             </p>
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="billing_footer_de">Footer-Text (Deutsch)</Label>
-            <Textarea
-              id="billing_footer_de"
-              rows={3}
-              value={settings.billing_footer_de ?? ""}
-              onChange={(e) => set("billing_footer_de", e.target.value)}
-              placeholder="z. B. Geschäftsführer, Registergericht, Gerichtsstand …"
-            />
-          </div>
+
           <div className="space-y-2">
             <Label htmlFor="billing_footer_en">Footer-Text (Englisch)</Label>
             <Textarea

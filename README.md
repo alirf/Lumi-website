@@ -34,7 +34,7 @@ An open-source management system for 3D printing teams. Customers submit print o
 
 ### Admin wiki
 - Built-in operation manual (`docs/wiki/`) with a page for every admin route
-- Bilingual (DE/EN) Markdown pages auto-linked from the sidebar
+- English Markdown pages auto-linked from the sidebar
 - Screenshots auto-generated via Playwright (`npm run wiki:screenshots`)
 
 ### Project management (`/admin/projects`)
@@ -220,7 +220,7 @@ app/
     team/                     # Team management
     settings/                 # Settings & branding
   api/                        # API route handlers
-  content.ts                  # All German marketing copy (edit here)
+  content.ts                  # Fallback company name and access-code labels
 
 components/
   admin/

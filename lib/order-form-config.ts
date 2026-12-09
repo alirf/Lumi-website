@@ -54,9 +54,8 @@ export function buildOrderFormConfig(
   locale: Locale,
   channel: IntakeChannel = "public",
 ): OrderFormConfig {
-  // Persian order-form copy has no dedicated settings yet; use English as its
-  // first fallback, matching localeFallbacks("fa").
-  const suffix = locale === "de" ? "de" : "en";
+  // Persian order-form copy has no dedicated settings yet, so use the English fields.
+  const suffix = "en";
   return {
     deadlineVisible: settings.orderform_field_deadline_visible !== "false",
     deadlineRequired: settings.orderform_field_deadline_required === "true",

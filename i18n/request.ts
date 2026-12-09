@@ -7,7 +7,6 @@ type MessageTree = { [key: string]: string | MessageTree };
 const loadMessages: Record<Locale, () => Promise<{ default: MessageTree }>> = {
   fa: () => import("../messages/fa.json"),
   en: () => import("../messages/en.json"),
-  de: () => import("../messages/de.json"),
 };
 
 /** Deep-merge lower-priority dictionaries first; the requested locale wins. */

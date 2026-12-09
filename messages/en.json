@@ -103,8 +103,7 @@
     "none": "None",
     "language": "Language",
     "switch_to_fa": "Switch to Persian",
-    "switch_to_en": "Switch to English",
-    "switch_to_de": "Switch to German"
+    "switch_to_en": "Switch to English"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -137,7 +136,7 @@
     "title": "Help Wiki",
     "search_placeholder": "Search wiki …",
     "no_results": "No entries found.",
-    "fallback_banner": "This page is not yet available in English — showing German content.",
+    "fallback_banner": "This page is not available in the selected language. Showing the available version.",
     "back_to_overview": "Back to overview"
   },
   "landing": {

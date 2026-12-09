@@ -7,7 +7,6 @@ test.describe("Locale switch — anonymous visitor", () => {
 
     await expect(page.getByRole("heading", { name: /ایده شما/i })).toBeVisible();
     await expect(page.locator('[data-locale="en"]')).toBeVisible();
-    await expect(page.locator('[data-locale="de"]')).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "fa");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   });
@@ -27,19 +26,17 @@ test.describe("Locale switch — anonymous visitor", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 
-  test("switches across all three locales", async ({ page }) => {
+  test("unsupported legacy German locale cookie falls back to Persian", async ({ page }) => {
     await page.context().clearCookies();
+    await page.context().addCookies([
+      { name: "locale", value: "de", domain: "localhost", path: "/" },
+    ]);
     await page.goto("/");
 
-    await page.locator('[data-locale="de"]').click();
-    await expect(page.getByRole("heading", { name: /Deine Idee/i })).toBeVisible();
-    await expect(page.locator("html")).toHaveAttribute("lang", "de");
-    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
-
-    await page.locator('[data-locale="fa"]').click();
     await expect(page.getByRole("heading", { name: /ایده شما/i })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "fa");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.locator('[data-locale="de"]')).toHaveCount(0);
   });
 
   test("locale persists across navigation to auth page", async ({ page }) => {

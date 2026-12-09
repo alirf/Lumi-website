@@ -8,8 +8,8 @@ import type { Locale } from "@/i18n/locale";
  * recipients receive the English PDF rather than a document with missing or
  * broken Persian glyphs. Email subject/body and UI localization remain Persian.
  */
-function pdfLocale(locale: Locale): "de" | "en" {
-  return locale === "fa" ? "en" : locale;
+function pdfLocale(_locale: Locale): "en" {
+  return "en";
 }
 
 export async function renderQuotePdf(opts: {

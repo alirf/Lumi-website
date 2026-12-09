@@ -21,7 +21,7 @@ test.describe("Locale switch — admin user", () => {
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   });
 
-  test("admin locale preference is persisted in the account and cookie", async ({ seed, page }) => {
+  test("admin Persian and English preferences are persisted in the account and cookie", async ({ seed, page }) => {
     void seed;
     await page.context().clearCookies();
     await page.goto("/auth/signin");
@@ -39,10 +39,6 @@ test.describe("Locale switch — admin user", () => {
       select: { locale: true },
     });
     expect(englishPreference?.locale).toBe("en");
-
-    await page.locator('[data-locale="de"]').click();
-    await expect(page.getByText("Aufträge & Produktion", { exact: false })).toBeVisible();
-    await expect(page.locator("html")).toHaveAttribute("lang", "de");
 
     await page.locator('[data-locale="fa"]').click();
     await expect(page.getByText("سفارش‌ها و تولید", { exact: false })).toBeVisible();

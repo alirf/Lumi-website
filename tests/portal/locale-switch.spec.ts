@@ -6,7 +6,7 @@ test("customer locale is restored from the account and synced to the cookie on l
   const email = "locale-customer@example.com";
   const customer = await createTestCustomer({ email, password: "passwort123" });
 
-  // A stale browser cookie must not override a customer's saved preference.
+  // An unsupported legacy locale cookie must not override a customer's saved preference.
   await page.context().addCookies([
     { name: "locale", value: "de", domain: "localhost", path: "/" },
   ]);
@@ -32,7 +32,7 @@ test("customer locale is restored from the account and synced to the cookie on l
   });
   expect(saved?.locale).toBe("en");
 
-  // Simulate an old cookie after a later browser restart; login must restore EN.
+  // Simulate an unsupported legacy cookie after a later browser restart; login must restore EN.
   await page.context().addCookies([
     { name: "locale", value: "de", domain: "localhost", path: "/" },
   ]);

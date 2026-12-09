@@ -45,45 +45,10 @@ export interface BillingDocumentPDFProps {
   kind: "quote" | "invoice";
   document: BillingDocumentData;
   branding: BillingBranding;
-  locale: "de" | "en";
+  locale: "en";
 }
 
 const L = {
-  de: {
-    quote: "Angebot",
-    invoice: "Rechnung",
-    quoteNumber: "Angebots-Nr.",
-    invoiceNumber: "Rechnungs-Nr.",
-    date: "Datum",
-    validUntil: "Gültig bis",
-    dueAt: "Zahlbar bis",
-    pos: "Pos.",
-    description: "Beschreibung",
-    quantity: "Menge",
-    unitPrice: "Einzelpreis",
-    tax: "MwSt.",
-    lineTotal: "Gesamt",
-    net: "Zwischensumme (netto)",
-    taxTotal: "MwSt.",
-    grandTotal: "Gesamtbetrag",
-    notes: "Anmerkungen",
-    rejection: "Ablehnungsgrund",
-    bank: "Bankverbindung",
-    iban: "IBAN",
-    bic: "BIC",
-    page: "Seite",
-    of: "von",
-    kleinunternehmerHint:
-      "Gemäß §19 UStG wird keine Umsatzsteuer berechnet.",
-    contact: "Kontakt",
-    taxIdLabel: "USt-IdNr.",
-    steuerNrLabel: "Steuer-Nr.",
-    quoteIntro:
-      "wir freuen uns über Ihre Anfrage und unterbreiten Ihnen folgendes Angebot:",
-    invoiceIntro:
-      "vielen Dank für Ihren Auftrag. Hiermit stellen wir Ihnen folgende Leistungen in Rechnung:",
-    paymentNote: "Bitte überweisen Sie den Betrag unter Angabe der Rechnungsnummer auf folgendes Konto.",
-  },
   en: {
     quote: "Quote",
     invoice: "Invoice",
@@ -121,8 +86,8 @@ const L = {
   },
 } as const;
 
-function fmtMoney(cents: number, locale: "de" | "en"): string {
-  return new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-GB", {
+function fmtMoney(cents: number, locale: "en"): string {
+  return new Intl.NumberFormat("en-GB", {
     style: "currency",
     currency: "EUR",
   }).format(cents / 100);

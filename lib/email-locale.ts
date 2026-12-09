@@ -9,7 +9,7 @@ export async function getRecipientLocale(email: string): Promise<Locale> {
   return customer && isValidLocale(customer.locale) ? customer.locale : "fa";
 }
 
-export function localeSuffix(locale: Locale): "_de" | "_en" | "_fa" {
+export function localeSuffix(locale: Locale): "_en" | "_fa" {
   return `_${locale}`;
 }
 
@@ -65,8 +65,7 @@ export function getLocalizedEmailSetting(
   const requested = settings[`${key}_${locale}`]?.trim();
   if (requested) return settings[`${key}_${locale}`];
 
-  // When Persian has no custom template, use the built-in Persian copy before
-  // falling back to another configured language such as an old German template.
+  // Prefer built-in Persian copy when no custom Persian template is configured.
   if (locale === "fa") {
     const defaultKey = defaultKeyForSetting(key);
     const persianDefault = defaultKey ? PERSIAN_EMAIL_DEFAULTS[defaultKey]?.trim() : undefined;
@@ -82,8 +81,7 @@ export function getLocalizedEmailSetting(
 }
 
 export function getEmailDateLocale(locale: Locale): string {
-  if (locale === "fa") return "fa-IR-u-ca-persian";
-  return locale === "en" ? "en-GB" : "de-DE";
+  return locale === "fa" ? "fa-IR-u-ca-persian" : "en-GB";
 }
 
 export function getEmailSignature(settings: Record<string, string>, locale: Locale): string {
@@ -93,7 +91,7 @@ export function getEmailSignature(settings: Record<string, string>, locale: Loca
   }
   if (settings.company_signature?.trim()) return settings.company_signature;
   if (locale === "fa") return "تیم چاپ سه‌بعدی شما";
-  return locale === "en" ? "Your 3D Print Team" : "Ihr 3D-Druck-Team";
+  return "Your 3D Print Team";
 }
 
 const EMAIL_WRAPPERS = {
@@ -106,16 +104,6 @@ const EMAIL_WRAPPERS = {
     approvalLink: "تأیید سفارش",
     verifyLink: "تأیید نشانی ایمیل",
     inviteLink: "ایجاد حساب کاربری",
-  },
-  de: {
-    greeting: (name: string) => `Hallo ${name},`,
-    closing: "Mit freundlichen Grüßen",
-    trackLink: "Auftrag verfolgen",
-    resetLink: "Passwort zurücksetzen",
-    surveyLink: "Jetzt Feedback geben",
-    approvalLink: "Jetzt Freigabe erteilen",
-    verifyLink: "E-Mail-Adresse bestätigen",
-    inviteLink: "Konto jetzt anlegen",
   },
   en: {
     greeting: (name: string) => `Hello ${name},`,
@@ -168,6 +156,41 @@ const PERSIAN_EMAIL_DEFAULTS: Record<string, string> = {
   payment_reminder_body: "یادآوری می‌کنیم که مبلغ باقی‌مانده صورتحساب {{invoiceNumber}} هنوز پرداخت نشده است.\nمبلغ قابل پرداخت: {{outstanding}}\nمهلت پرداخت: {{dueDate}}",
 };
 
+const ENGLISH_EMAIL_DEFAULTS: Record<string, string> = {
+  "phase_subject": "Your order status has changed: {{phaseName}}",
+  "phase_body": "The status of your 3D print order has been updated:\nNew status: {{phaseName}}",
+  "reject_subject": "Update on your 3D print order",
+  "reject_body": "Unfortunately, we cannot accept your order.\n\nReason: {{reason}}",
+  "onhold_subject": "Your order has been placed on hold",
+  "onhold_body": "We would be happy to handle your order, but we currently have no available capacity. Your order has been placed on the waiting list, and we will contact you as soon as we can begin.",
+  "confirm_subject": "Your 3D print order has been received",
+  "confirm_body": "Thank you for submitting your order. We have received it and will review it as soon as possible.",
+  "reset_subject": "Reset your password",
+  "reset_body": "A password reset was requested for your account.\n\nThis link is valid for one hour. If you did not make this request, you can ignore this email.",
+  "survey_subject": "How was your 3D printing experience?",
+  "survey_body": "We would appreciate your feedback. The survey takes only 1–2 minutes to complete.",
+  "verification_design_subject": "Design approval required",
+  "verification_design_body": "Your design files are ready and awaiting your approval.\n\nPlease visit your order page to approve or reject the design.",
+  "verification_price_subject": "Quote approval required: {{price}} €",
+  "verification_price_body": "Your quote for {{price}} € is awaiting your approval.\n\nPlease visit your order page to approve or reject the quote.",
+  "customer_reset_subject": "Reset your customer account password",
+  "customer_reset_body": "You requested a password reset for your customer account.\nThis link is valid for one hour. If you did not make this request, you can ignore this email.",
+  "customer_verify_subject": "{{companyName}}: Confirm your account",
+  "customer_verify_body": "Hello {{name}},\n\nPlease confirm your email address to activate your account.\nThis link is valid for 24 hours.",
+  "customer_invite_subject": "{{companyName}}: Your customer portal invitation",
+  "customer_invite_body": "You have been invited to create an account in the {{companyName}} customer portal.\n\nUse the link below to create your account. This invitation is valid for {{expiresInDays}} days and can only be used once.",
+  "team_invite_subject": "{{companyName}}: Your team invitation",
+  "team_invite_body": "You have been invited to join the {{companyName}} team.\n\nUse the link below to create your account. This invitation is valid for {{expiresInDays}} days and can only be used once.",
+  "customer_message_subject": "A message about your order at {{companyName}}",
+  "customer_message_body": "We have a message about your 3D print order:\n\n{{messageBody}}\n\nYou can view the latest status of your order at any time:",
+  "quote_subject": "Quote {{quoteNumber}} from {{companyName}}",
+  "quote_body": "A new quote has been created for you. You can find the details in the attached PDF.\n\nUse the link below to approve or reject the quote.",
+  "invoice_subject": "Invoice {{invoiceNumber}}",
+  "invoice_body": "Your invoice {{invoiceNumber}} for {{price}} is attached.\nPayment due: {{dueDate}}.\n\nThank you for your order.",
+  "payment_reminder_subject": "Payment reminder: {{invoiceNumber}}",
+  "payment_reminder_body": "This is a reminder that the outstanding balance on invoice {{invoiceNumber}} has not yet been paid.\nAmount due: {{outstanding}}\nPayment due: {{dueDate}}"
+};
+
 export function getDefaultEmailCopy(locale: Locale, key: string): string | undefined {
-  return locale === "fa" ? PERSIAN_EMAIL_DEFAULTS[key] : undefined;
+  return locale === "fa" ? PERSIAN_EMAIL_DEFAULTS[key] : ENGLISH_EMAIL_DEFAULTS[key];
 }

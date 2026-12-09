@@ -224,7 +224,7 @@ export function OrderDetail({ order, phases, teamMembers, currentUserId, isAdmin
   const [showCreditForm, setShowCreditForm] = useState(false);
   const [creditEuros, setCreditEuros] = useState("");
   const [creditReason, setCreditReason] = useState(
-    `Abzug für Auftrag vom ${new Date(order.createdAt).toLocaleDateString("de-DE")}`
+    `Abzug für Auftrag vom ${new Date(order.createdAt).toLocaleDateString("en-GB")}`
   );
   const [savingCredit, setSavingCredit] = useState(false);
 
@@ -1050,7 +1050,7 @@ export function OrderDetail({ order, phases, teamMembers, currentUserId, isAdmin
               <CardContent className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">{t("order_detail_credit_balance")}</span>
-                  <span className="font-semibold text-sm">{(customerCredit.balanceCents / 100).toLocaleString("de-DE", { style: "currency", currency: "EUR" })}</span>
+                  <span className="font-semibold text-sm">{(customerCredit.balanceCents / 100).toLocaleString("en-GB", { style: "currency", currency: "EUR" })}</span>
                 </div>
                 {!showCreditForm ? (
                   <Button

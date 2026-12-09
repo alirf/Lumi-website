@@ -501,7 +501,7 @@ export function KnowledgeManager({ initialEntries, userRole }: KnowledgeManagerP
               <div className="flex items-center justify-between">
                 <p className="text-xs text-muted-foreground">
                   {entry.author?.name ?? "Unbekannt"} ·{" "}
-                  {new Date(entry.updatedAt).toLocaleDateString("de-DE")}
+                  {new Date(entry.updatedAt).toLocaleDateString("en-GB")}
                 </p>
                 {entry.files.length > 0 && (
                   <span data-testid="attachment-count" className="inline-flex items-center gap-1 text-xs text-muted-foreground">

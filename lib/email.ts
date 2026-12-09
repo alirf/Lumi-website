@@ -86,12 +86,12 @@ export async function sendPhaseChangeEmail({
   const vars = { customerName, phaseName, trackingUrl };
 
   const subject = renderTemplate(
-    getLocalizedEmailSetting(settings, "email_phase_subject", locale) ?? getDefaultEmailCopy(locale, "phase_subject") ?? "Ihr Auftrag ist jetzt: {{phaseName}}",
+    getLocalizedEmailSetting(settings, "email_phase_subject", locale) ?? getDefaultEmailCopy(locale, "phase_subject") ?? "Your order status has changed: {{phaseName}}",
     vars
   );
   const bodyText = renderTemplate(
     getLocalizedEmailSetting(settings, "email_phase_body", locale) ?? getDefaultEmailCopy(locale, "phase_body") ??
-      "der Status Ihres 3D-Druck-Auftrags wurde aktualisiert:\nNeuer Status: {{phaseName}}",
+      "The status of your 3D print order has been updated:\nNew status: {{phaseName}}",
     vars
   );
 
@@ -133,12 +133,12 @@ export async function sendOrderRejectedEmail({
   const vars = { customerName, reason, trackingUrl };
 
   const subject = renderTemplate(
-    getLocalizedEmailSetting(settings, "email_reject_subject", locale) ?? getDefaultEmailCopy(locale, "reject_subject") ?? "Ihr 3D-Druck-Auftrag: Absage",
+    getLocalizedEmailSetting(settings, "email_reject_subject", locale) ?? getDefaultEmailCopy(locale, "reject_subject") ?? "Update on your 3D print order",
     vars
   );
   const bodyText = renderTemplate(
     getLocalizedEmailSetting(settings, "email_reject_body", locale) ?? getDefaultEmailCopy(locale, "reject_body") ??
-      "leider können wir Ihren Auftrag nicht annehmen.\n\nGrund: {{reason}}",
+      "Unfortunately, we cannot accept your order.\n\nReason: {{reason}}",
     vars
   );
 
@@ -177,12 +177,12 @@ export async function sendOrderOnHoldEmail({
   const vars = { customerName, trackingUrl };
 
   const subject = renderTemplate(
-    getLocalizedEmailSetting(settings, "email_onhold_subject", locale) ?? getDefaultEmailCopy(locale, "onhold_subject") ?? "Ihr 3D-Druck-Auftrag wurde vorgemerkt",
+    getLocalizedEmailSetting(settings, "email_onhold_subject", locale) ?? getDefaultEmailCopy(locale, "onhold_subject") ?? "Your order has been placed on hold",
     vars
   );
   const bodyText = renderTemplate(
     getLocalizedEmailSetting(settings, "email_onhold_body", locale) ?? getDefaultEmailCopy(locale, "onhold_body") ??
-      "wir nehmen Ihren Auftrag gerne an, haben aktuell aber leider keine freien Kapazitäten. Wir haben ihn vorgemerkt und melden uns.",
+      "We would be happy to handle your order, but we currently have no available capacity. Your order has been placed on the waiting list, and we will contact you as soon as we can begin.",
     vars
   );
 
@@ -222,12 +222,12 @@ export async function sendOrderConfirmationEmail({
   const vars = { customerName, trackingUrl };
 
   const subject = renderTemplate(
-    getLocalizedEmailSetting(settings, "email_confirm_subject", locale) ?? getDefaultEmailCopy(locale, "confirm_subject") ?? "Ihr 3D-Druck-Auftrag wurde eingereicht",
+    getLocalizedEmailSetting(settings, "email_confirm_subject", locale) ?? getDefaultEmailCopy(locale, "confirm_subject") ?? "Your 3D print order has been received",
     vars
   );
   const bodyText = renderTemplate(
     getLocalizedEmailSetting(settings, "email_confirm_body", locale) ?? getDefaultEmailCopy(locale, "confirm_body") ??
-      "vielen Dank für Ihren Auftrag! Wir haben ihn erhalten und werden ihn so schnell wie möglich bearbeiten.",
+      "Thank you for submitting your order. We have received it and will review it as soon as possible.",
     vars
   );
 
@@ -266,12 +266,12 @@ export async function sendPasswordResetEmail({
   const vars = { name, resetUrl };
 
   const subject = renderTemplate(
-    getLocalizedEmailSetting(settings, "email_reset_subject", locale) ?? getDefaultEmailCopy(locale, "reset_subject") ?? "Passwort zurücksetzen",
+    getLocalizedEmailSetting(settings, "email_reset_subject", locale) ?? getDefaultEmailCopy(locale, "reset_subject") ?? "Reset your password",
     vars
   );
   const bodyText = renderTemplate(
     getLocalizedEmailSetting(settings, "email_reset_body", locale) ?? getDefaultEmailCopy(locale, "reset_body") ??
-      "Sie haben eine Anfrage zum Zurücksetzen Ihres Passworts gestellt.\n\nDieser Link ist 1 Stunde gültig. Falls Sie diese Anfrage nicht gestellt haben, können Sie diese E-Mail ignorieren.",
+      "A password reset was requested for your account.\n\nThis link is valid for one hour. If you did not make this request, you can ignore this email.",
     vars
   );
 
@@ -311,12 +311,12 @@ export async function sendSurveyEmail({
   const vars = { customerName, surveyUrl };
 
   const subject = renderTemplate(
-    getLocalizedEmailSetting(settings, "survey_email_subject", locale) ?? getDefaultEmailCopy(locale, "survey_subject") ?? "Wie war Ihr 3D-Druck-Erlebnis?",
+    getLocalizedEmailSetting(settings, "survey_email_subject", locale) ?? getDefaultEmailCopy(locale, "survey_subject") ?? "How was your 3D printing experience?",
     vars
   );
   const bodyText = renderTemplate(
     getLocalizedEmailSetting(settings, "survey_email_body", locale) ?? getDefaultEmailCopy(locale, "survey_body") ??
-      "wir würden uns sehr über Ihr Feedback freuen. Es dauert nur 1–2 Minuten.",
+      "We would appreciate your feedback. The survey takes only 1–2 minutes to complete.",
     vars
   );
 
@@ -374,7 +374,7 @@ export async function sendVerificationEmail({
     );
     bodyText = renderTemplate(
       getLocalizedEmailSetting(settings, "email_verification_design_body", locale) ?? getDefaultEmailCopy(locale, "verification_design_body") ??
-        "Ihre Designdateien sind bereit und warten auf Ihre Freigabe.\n\nBitte besuchen Sie Ihre Auftragsseite, um die Freigabe zu erteilen oder abzulehnen.",
+        "Your design files are ready and awaiting your approval.\n\nPlease visit your order page to approve or reject the design.",
       vars
     );
   } else {
@@ -384,7 +384,7 @@ export async function sendVerificationEmail({
     );
     bodyText = renderTemplate(
       getLocalizedEmailSetting(settings, "email_verification_price_body", locale) ?? getDefaultEmailCopy(locale, "verification_price_body") ??
-        "Ihr Angebot in Höhe von {{price}} € wartet auf Ihre Freigabe.\n\nBitte besuchen Sie Ihre Auftragsseite, um das Angebot zu bestätigen oder abzulehnen.",
+        "Your quote for {{price}} € is awaiting your approval.\n\nPlease visit your order page to approve or reject the quote.",
       vars
     );
   }
@@ -421,13 +421,11 @@ export async function sendCustomerPasswordResetEmail({
   const contactEmail = settings.contact_email ?? "noreply@3dprinting.local";
   const wrap = getEmailWrappers(locale);
 
-  const bodyTextDe = "Sie haben eine Anfrage zum Zurücksetzen Ihres Kunden-Passworts gestellt.\nDieser Link ist 1 Stunde gültig. Falls Sie diese Anfrage nicht gestellt haben, können Sie diese E-Mail ignorieren.";
-  const bodyTextEn = "You have requested to reset your customer account password.\nThis link is valid for 1 hour. If you did not request this, you can ignore this email.";
-  const subjectDe = "Kunden-Passwort zurücksetzen";
+  const bodyTextEn = "You requested a password reset for your customer account.\nThis link is valid for one hour. If you did not make this request, you can ignore this email.";
   const subjectEn = "Reset your customer account password";
 
-  const bodyText = locale === "fa" ? getDefaultEmailCopy(locale, "customer_reset_body")! : locale === "en" ? bodyTextEn : bodyTextDe;
-  const subject = locale === "fa" ? getDefaultEmailCopy(locale, "customer_reset_subject")! : locale === "en" ? subjectEn : subjectDe;
+  const bodyText = locale === "fa" ? getDefaultEmailCopy(locale, "customer_reset_body")! : bodyTextEn;
+  const subject = locale === "fa" ? getDefaultEmailCopy(locale, "customer_reset_subject")! : subjectEn;
 
   const bodyHtml = `
     <p>${escapeHtml(wrap.greeting(name))}</p>
@@ -468,7 +466,7 @@ export async function sendCustomerVerificationEmail({
   );
   const bodyText = renderTemplate(
     getLocalizedEmailSetting(settings, "email_customer_verify_body", locale) ?? getDefaultEmailCopy(locale, "customer_verify_body") ??
-      "Hallo {{name}},\n\nbitte bestätigen Sie Ihre E-Mail-Adresse, um Ihr Konto zu aktivieren.\nDieser Link ist 24 Stunden gültig.",
+      "Hello {{name}},\n\nPlease confirm your email address to activate your account.\nThis link is valid for 24 hours.",
     vars
   );
 
@@ -506,12 +504,12 @@ export async function sendCustomerInviteEmail({
 
   const vars = { companyName, inviteUrl, expiresInDays: String(expiresInDays) };
   const subject = renderTemplate(
-    getLocalizedEmailSetting(settings, "email_customer_invite_subject", locale) ?? getDefaultEmailCopy(locale, "customer_invite_subject") ?? "{{companyName}}: Ihre Einladung zum Kundenportal",
+    getLocalizedEmailSetting(settings, "email_customer_invite_subject", locale) ?? getDefaultEmailCopy(locale, "customer_invite_subject") ?? "{{companyName}}: Your customer portal invitation",
     vars
   );
   const bodyText = renderTemplate(
     getLocalizedEmailSetting(settings, "email_customer_invite_body", locale) ?? getDefaultEmailCopy(locale, "customer_invite_body") ??
-      "Sie wurden eingeladen, ein Konto im Kundenportal von {{companyName}} anzulegen.\n\nÜber den folgenden Link können Sie Ihr Konto erstellen. Die Einladung ist {{expiresInDays}} Tage gültig und kann nur einmal verwendet werden.",
+      "You have been invited to create an account in the {{companyName}} customer portal.\n\nUse the link below to create your account. This invitation is valid for {{expiresInDays}} days and can only be used once.",
     vars
   );
 
@@ -549,12 +547,12 @@ export async function sendTeamInviteEmail({
 
   const vars = { companyName, inviteUrl, expiresInDays: String(expiresInDays) };
   const subject = renderTemplate(
-    getLocalizedEmailSetting(settings, "email_team_invite_subject", locale) ?? getDefaultEmailCopy(locale, "team_invite_subject") ?? "{{companyName}}: Ihre Einladung ins Team",
+    getLocalizedEmailSetting(settings, "email_team_invite_subject", locale) ?? getDefaultEmailCopy(locale, "team_invite_subject") ?? "{{companyName}}: Your team invitation",
     vars
   );
   const bodyText = renderTemplate(
     getLocalizedEmailSetting(settings, "email_team_invite_body", locale) ?? getDefaultEmailCopy(locale, "team_invite_body") ??
-      "Sie wurden eingeladen, als Teammitglied bei {{companyName}} mitzuarbeiten.\n\nÜber den folgenden Link können Sie Ihr Konto erstellen. Die Einladung ist {{expiresInDays}} Tage gültig und kann nur einmal verwendet werden.",
+      "You have been invited to join the {{companyName}} team.\n\nUse the link below to create your account. This invitation is valid for {{expiresInDays}} days and can only be used once.",
     vars
   );
 
@@ -596,12 +594,12 @@ export async function sendCustomerMessageEmail({
   const vars = { customerName, messageBody, trackingUrl, companyName };
 
   const subject = renderTemplate(
-    getLocalizedEmailSetting(settings, "email_customer_message_subject", locale) ?? getDefaultEmailCopy(locale, "customer_message_subject") ?? "Nachricht zu deinem Auftrag bei {{companyName}}",
+    getLocalizedEmailSetting(settings, "email_customer_message_subject", locale) ?? getDefaultEmailCopy(locale, "customer_message_subject") ?? "A message about your order at {{companyName}}",
     vars
   );
   const bodyText = renderTemplate(
     getLocalizedEmailSetting(settings, "email_customer_message_body", locale) ?? getDefaultEmailCopy(locale, "customer_message_body") ??
-      "wir haben eine Nachricht zu deinem 3D-Druck-Auftrag:\n\n{{messageBody}}\n\nDen aktuellen Status deines Auftrags kannst du jederzeit einsehen:",
+      "We have a message about your 3D print order:\n\n{{messageBody}}\n\nYou can view the latest status of your order at any time:",
     vars
   );
 
@@ -656,12 +654,12 @@ export async function sendQuoteEmail({
   void verificationToken;
 
   const subject = renderTemplate(
-    getLocalizedEmailSetting(settings, "email_quote_subject", locale) ?? getDefaultEmailCopy(locale, "quote_subject") ?? "Ihr Angebot {{quoteNumber}}",
+    getLocalizedEmailSetting(settings, "email_quote_subject", locale) ?? getDefaultEmailCopy(locale, "quote_subject") ?? "Quote {{quoteNumber}} from {{companyName}}",
     vars
   );
   const bodyText = renderTemplate(
     getLocalizedEmailSetting(settings, "email_quote_body", locale) ?? getDefaultEmailCopy(locale, "quote_body") ??
-      "wir haben Ihnen ein neues Angebot erstellt. Die Details finden Sie im angehängten PDF.\n\nÜber den folgenden Link können Sie das Angebot bestätigen oder ablehnen.",
+      "A new quote has been created for you. You can find the details in the attached PDF.\n\nUse the link below to approve or reject the quote.",
     vars
   );
 
@@ -757,12 +755,12 @@ export async function sendInvoiceEmail({
   const vars = { customerName, invoiceNumber, price, dueDate, companyName };
 
   const subject = renderTemplate(
-    getLocalizedEmailSetting(settings, "email_invoice_subject", locale) ?? getDefaultEmailCopy(locale, "invoice_subject") ?? "Ihre Rechnung {{invoiceNumber}}",
+    getLocalizedEmailSetting(settings, "email_invoice_subject", locale) ?? getDefaultEmailCopy(locale, "invoice_subject") ?? "Invoice {{invoiceNumber}}",
     vars
   );
   const bodyText = renderTemplate(
     getLocalizedEmailSetting(settings, "email_invoice_body", locale) ?? getDefaultEmailCopy(locale, "invoice_body") ??
-      "anbei erhalten Sie Ihre Rechnung {{invoiceNumber}} über {{price}}.\nZahlungsziel: {{dueDate}}.\n\nVielen Dank für Ihren Auftrag.",
+      "Your invoice {{invoiceNumber}} for {{price}} is attached.\nPayment due: {{dueDate}}.\n\nThank you for your order.",
     vars
   );
 

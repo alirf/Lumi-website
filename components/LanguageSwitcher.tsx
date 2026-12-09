@@ -6,10 +6,9 @@ import { useTransition } from "react";
 import { setLocale } from "@/i18n/set-locale-action";
 import type { Locale } from "@/i18n/locale";
 
-const LANGUAGES: { locale: Locale; label: string; ariaLabelKey: "switch_to_fa" | "switch_to_en" | "switch_to_de" }[] = [
+const LANGUAGES: { locale: Locale; label: string; ariaLabelKey: "switch_to_fa" | "switch_to_en" }[] = [
   { locale: "fa", label: "FA", ariaLabelKey: "switch_to_fa" },
   { locale: "en", label: "EN", ariaLabelKey: "switch_to_en" },
-  { locale: "de", label: "DE", ariaLabelKey: "switch_to_de" },
 ];
 
 export function LanguageSwitcher() {

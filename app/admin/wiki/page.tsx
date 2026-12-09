@@ -20,7 +20,7 @@ export default async function WikiIndexPage() {
         {index ? (
           <WikiMarkdown body={index.body} pages={pages} />
         ) : (
-          <p className="text-muted-foreground">Keine Index-Seite gefunden.</p>
+          <p className="text-muted-foreground">No index page was found.</p>
         )}
       </main>
     </div>
