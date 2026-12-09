@@ -69,7 +69,7 @@
 2. **PDF فارسی:** قالب فعلی PDF از فونت‌های Latin-capable استفاده می‌کند. برای جلوگیری از حروف خراب، PDF مخاطب فارسی فعلاً با قالب انگلیسی تولید می‌شود. افزودن فونت Arabic-script و تست رندر PDF کار جداگانه‌ای است.
 3. **راهنمای Wiki:** fallback به نسخه انگلیسی/آلمانی وجود دارد، اما ترجمه کامل محتوای Wiki به فارسی در این فاز انجام نشده است.
 4. **محور زمانی گانت:** ترتیب زمان عمداً چپ‌به‌راست باقی مانده است؛ فقط عنوان ردیف‌ها و کنترل‌ها RTL شده‌اند.
-5. **Lockfile و تست Build:** نسخه‌های React Three در `package.json` به نسخه‌های سازگار با React 19 ارتقا داده شده‌اند، اما `package-lock.json` هنوز باید در محیط محلی با `npm install` بازتولید شود. تا آن زمان `npm ci` قابل اتکا نیست.
+5. **Lockfile:** بازتولید `package-lock.json` انجام شده است. نصب تمیز `npm ci` و بررسی تطابق دقیق dependencies/devDependencies با `package.json` در Runner اوبونتو با Node.js 22 موفق بوده است؛ جزئیات در گزارش فاز صفر ثبت شده‌اند.
 6. **تأیید اجرای محلی:** Lint، Build، Playwright و Docker پس از تغییرات فاز دوم اجرا نشده‌اند؛ بنابراین نتیجه موفق برای آن‌ها ادعا نمی‌شود.
 
 ## دستور تأیید در محیط توسعه‌دهنده
@@ -79,11 +79,10 @@
 ```bash
 git switch chore/phase-0-baseline
 git pull
-npm install
 npm ci
 npm run lint
 npm run build
 npx playwright test tests/admin/rtl-layout.spec.ts tests/public/locale-switch.spec.ts tests/admin/locale-switch.spec.ts tests/portal/locale-switch.spec.ts tests/portal/portal-auth.spec.ts
 ```
 
-پس از تأیید تست‌ها، Lockfile جدید و هرگونه اصلاح ناشی از خطای Build باید در همین شاخه Commit شود. شاخه `main` در این مرحله بدون تغییر باقی می‌ماند.
+Lockfile جدید در همین شاخه Commit شده است. برای ادامه تأیید محلی، ابتدا `git pull` و سپس `npm ci` را اجرا کنید؛ نیازی به اجرای `npm install` برای بازتولید Lockfile نیست، مگر آنکه Manifest تغییر کند. شاخه `main` در این مرحله بدون تغییر باقی می‌ماند.
