@@ -328,7 +328,7 @@ export function JobVerificationDialog({
                           </Button>
 
                           {/* Weight input */}
-                          <div className="flex items-center gap-1 ml-auto">
+                          <div className="flex items-center gap-1 ms-auto">
                             <Input
                               type="number"
                               min="0"
@@ -357,7 +357,7 @@ export function JobVerificationDialog({
         </div>
 
         <DialogFooter className="flex-row items-center gap-3 pt-2 border-t">
-          <div className="mr-auto text-sm text-muted-foreground flex flex-wrap gap-x-3">
+          <div className="me-auto text-sm text-muted-foreground flex flex-wrap gap-x-3">
             {totalSuccess > 0 && (
               <span className="text-green-700">✓ {totalSuccess} {t("verify_dialog_summary_ok")}</span>
             )}
@@ -376,7 +376,7 @@ export function JobVerificationDialog({
             disabled={!allDecided || submitting}
             onClick={handleSubmit}
           >
-            {submitting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
+            {submitting ? <Loader2 className="h-4 w-4 me-2 animate-spin" /> : null}
             {t("verify_dialog_complete")}
           </Button>
         </DialogFooter>
