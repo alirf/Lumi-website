@@ -18,12 +18,62 @@ export function localeSuffix(locale: Locale): "_de" | "_en" | "_fa" {
  * Language-specific values are preferred in the requested locale's fallback
  * order; the old unsuffixed value is used only after all localized values.
  */
+function defaultKeyForSetting(key: string): string | undefined {
+  const aliases: Record<string, string> = {
+    email_phase_subject: "phase_subject",
+    email_phase_body: "phase_body",
+    email_reject_subject: "reject_subject",
+    email_reject_body: "reject_body",
+    email_onhold_subject: "onhold_subject",
+    email_onhold_body: "onhold_body",
+    email_confirm_subject: "confirm_subject",
+    email_confirm_body: "confirm_body",
+    email_reset_subject: "reset_subject",
+    email_reset_body: "reset_body",
+    survey_email_subject: "survey_subject",
+    survey_email_body: "survey_body",
+    email_verification_design_subject: "verification_design_subject",
+    email_verification_design_body: "verification_design_body",
+    email_verification_price_subject: "verification_price_subject",
+    email_verification_price_body: "verification_price_body",
+    email_customer_verify_subject: "customer_verify_subject",
+    email_customer_verify_body: "customer_verify_body",
+    email_customer_invite_subject: "customer_invite_subject",
+    email_customer_invite_body: "customer_invite_body",
+    email_team_invite_subject: "team_invite_subject",
+    email_team_invite_body: "team_invite_body",
+    email_customer_message_subject: "customer_message_subject",
+    email_customer_message_body: "customer_message_body",
+    email_quote_subject: "quote_subject",
+    email_quote_body: "quote_body",
+    email_invoice_subject: "invoice_subject",
+    email_invoice_body: "invoice_body",
+  };
+
+  if (aliases[key]) return aliases[key];
+  if (/^email_payment_reminder_.+_subject$/.test(key)) return "payment_reminder_subject";
+  if (/^email_payment_reminder_.+_body$/.test(key)) return "payment_reminder_body";
+  return undefined;
+}
+
 export function getLocalizedEmailSetting(
   settings: Record<string, string>,
   key: string,
   locale: Locale,
 ): string | undefined {
-  for (const candidate of localeFallbacks(locale)) {
+  // A configured value in the requested language always wins.
+  const requested = settings[`${key}_${locale}`]?.trim();
+  if (requested) return settings[`${key}_${locale}`];
+
+  // When Persian has no custom template, use the built-in Persian copy before
+  // falling back to another configured language such as an old German template.
+  if (locale === "fa") {
+    const defaultKey = defaultKeyForSetting(key);
+    const persianDefault = defaultKey ? PERSIAN_EMAIL_DEFAULTS[defaultKey]?.trim() : undefined;
+    if (persianDefault) return PERSIAN_EMAIL_DEFAULTS[defaultKey!];
+  }
+
+  for (const candidate of localeFallbacks(locale).slice(1)) {
     const value = settings[`${key}_${candidate}`]?.trim();
     if (value) return settings[`${key}_${candidate}`];
   }
