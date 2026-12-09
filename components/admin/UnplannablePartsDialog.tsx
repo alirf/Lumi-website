@@ -53,7 +53,7 @@ export function UnplannablePartsDialog({ open, onOpenChange, parts }: Unplannabl
                   >
                     {p.partName}
                   </Link>
-                  <span className="text-muted-foreground text-xs text-right">{p.reason}</span>
+                  <span className="text-muted-foreground text-xs text-start">{p.reason}</span>
                 </div>
               ))}
             </div>
