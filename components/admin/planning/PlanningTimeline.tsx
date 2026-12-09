@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "next-intl";
+
 import { Package, Calendar } from "lucide-react";
 import {
   parseYMD,
@@ -104,8 +106,9 @@ function MilestoneDiamond({ m, onClick }: { m: Positioned & { idx: number }; onC
 }
 
 export function PlanningTimeline({ focus, today, entries, teamOrder, hideCust, hideCounts, onSelect, activeLabel }: Props) {
+  const locale = useLocale();
   const names = useDateNames();
-  const rangeStart = startOfWeek(focus);
+  const rangeStart = startOfWeek(focus, locale === "fa" ? 6 : 1);
   const days = Array.from({ length: RANGE_DAYS }, (_, i) => addDays(rangeStart, i));
   const todayIdx = dayDiff(rangeStart, today);
   const lanes = laneOrder(entries, teamOrder);
