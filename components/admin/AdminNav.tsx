@@ -133,7 +133,7 @@ export function AdminNav({ userRole, companyName = "3D Print CMS", logoUrl = nul
         <span className="font-semibold text-base leading-tight">{companyName}</span>
       </div>
 
-      <nav aria-label={t("knowledge_admin")} className="flex-1 px-3 py-4 overflow-y-auto">
+      <nav aria-label={t("navigation")} className="flex-1 px-3 py-4 overflow-y-auto">
         {navSections.map((section, sectionIndex) => {
           const visibleItems = section.items.filter(
             (item) =>
