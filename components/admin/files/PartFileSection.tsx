@@ -512,7 +512,7 @@ export function PartFileSection({
           {collapsible && (
             isExpanded
               ? <ChevronDown className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-              : <ChevronRight className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+              : <ChevronRight className="h-3.5 w-3.5 text-muted-foreground shrink-0 rtl:rotate-180" />
           )}
           {renaming && partData ? (
             <input
@@ -719,11 +719,11 @@ export function PartFileSection({
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-48">
                     <DropdownMenuItem onClick={() => setLinkJobOpen(true)}>
-                      <Plus className="h-3.5 w-3.5 mr-2" />
+                      <Plus className="h-3.5 w-3.5 me-2" />
                       Bestehendem Job zuweisen
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => setCreateJobOpen(true)}>
-                      <Printer className="h-3.5 w-3.5 mr-2" />
+                      <Printer className="h-3.5 w-3.5 me-2" />
                       Neuen Job erstellen
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -742,11 +742,11 @@ export function PartFileSection({
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuItem onClick={() => setEditOpen(true)}>
-                    <Pencil className="h-3.5 w-3.5 mr-2" />
+                    <Pencil className="h-3.5 w-3.5 me-2" />
                     Bearbeiten
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={handleDuplicateColor}>
-                    <Copy className="h-3.5 w-3.5 mr-2" />
+                    <Copy className="h-3.5 w-3.5 me-2" />
                     {t("part_file_duplicate_color")}
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
@@ -754,7 +754,7 @@ export function PartFileSection({
                     onClick={handlePartDelete}
                     className="text-destructive focus:text-destructive"
                   >
-                    <Trash2 className="h-3.5 w-3.5 mr-2" />
+                    <Trash2 className="h-3.5 w-3.5 me-2" />
                     Löschen
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -826,7 +826,7 @@ export function PartFileSection({
                         onClick={handleApproveVr}
                         disabled={approvingVr}
                       >
-                        <ShieldCheck className="h-3 w-3 mr-1" />
+                        <ShieldCheck className="h-3 w-3 me-1" />
                         {approvingVr ? "..." : t("part_file_approve")}
                       </Button>
                       <Button
@@ -963,12 +963,12 @@ export function PartFileSection({
                           {pastDesignsOpen ? (
                             <ChevronDown className="h-3 w-3" />
                           ) : (
-                            <ChevronRight className="h-3 w-3" />
+                            <ChevronRight className="h-3 w-3 rtl:rotate-180" />
                           )}
                           Frühere Designs ({filteredFiles.length - 1})
                         </button>
                         {pastDesignsOpen && (
-                          <div className="space-y-3 border-l pl-3 ml-2 mt-2">
+                          <div className="space-y-3 border-s ps-3 ms-2 mt-2">
                             {filteredFiles.slice(1).map((f) => (
                               <FileListItem
                                 key={f.id}
