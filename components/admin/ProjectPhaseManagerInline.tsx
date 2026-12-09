@@ -72,7 +72,7 @@ function SortablePhaseRow({
 
       {phase.isDefault && (
         <Badge variant="secondary" className="text-xs shrink-0">
-          <Star className="h-3 w-3 mr-1" />
+          <Star className="h-3 w-3 me-1" />
           Standard
         </Badge>
       )}
@@ -223,7 +223,7 @@ export function ProjectPhaseManagerInline({ initialPhases }: { initialPhases: Pr
           </p>
         </div>
         <Button onClick={openCreate}>
-          <Plus className="h-4 w-4 mr-2" />
+          <Plus className="h-4 w-4 me-2" />
           Phase hinzufügen
         </Button>
       </div>
