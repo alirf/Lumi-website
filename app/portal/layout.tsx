@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { getLocale } from "next-intl/server";
 import { getCustomerSessionFromCookies } from "@/lib/customer-auth";
 import { getSetting } from "@/lib/settings";
 import { getEnabledFeatures } from "@/lib/features";
@@ -14,7 +15,7 @@ export default async function PortalLayout({
 }) {
   if (!(await getEnabledFeatures()).portal) redirect("/");
 
-  const session = await getCustomerSessionFromCookies();
+  const [session, locale] = await Promise.all([getCustomerSessionFromCookies(), getLocale()]);
   const companyName = (await getSetting("company_name")) ?? "3D Print CMS";
 
   let showBanner = false;
@@ -45,7 +46,7 @@ export default async function PortalLayout({
         )}
         {children}
       </main>
-      <Toaster />
+      <Toaster position={locale === "fa" ? "bottom-left" : "bottom-right"} />
     </div>
   );
 }
