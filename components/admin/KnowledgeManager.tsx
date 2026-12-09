@@ -433,18 +433,18 @@ export function KnowledgeManager({ initialEntries, userRole }: KnowledgeManagerP
           </p>
         </div>
         <Button onClick={openCreate}>
-          <Plus className="h-4 w-4 mr-2" />
+          <Plus className="h-4 w-4 me-2" />
           {t("knowledge_new")}
         </Button>
       </div>
 
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
           placeholder={t("knowledge_search")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="pl-9"
+          className="ps-9"
         />
       </div>
 
@@ -521,7 +521,7 @@ export function KnowledgeManager({ initialEntries, userRole }: KnowledgeManagerP
             <DialogTitle>{editingEntry ? t("knowledge_dialog_edit") : t("knowledge_dialog_new")}</DialogTitle>
           </DialogHeader>
 
-          <div className="max-h-[70vh] overflow-y-auto space-y-4 py-2 pr-1">
+          <div className="max-h-[70vh] overflow-y-auto space-y-4 py-2 pe-1">
             <div className="space-y-2">
               <Label htmlFor="kb-title">{t("knowledge_title_label")}</Label>
               <Input
@@ -568,7 +568,7 @@ export function KnowledgeManager({ initialEntries, userRole }: KnowledgeManagerP
                   <div className="rounded-md border bg-popover shadow-md z-10">
                     {matches.map((e) => (
                       <button key={e.id} type="button"
-                        className="w-full text-left px-3 py-2 text-sm hover:bg-accent flex items-center gap-2"
+                        className="w-full text-start px-3 py-2 text-sm hover:bg-accent flex items-center gap-2"
                         onMouseDown={(ev) => { ev.preventDefault(); insertWikilink(e.title); }}
                       >
                         <Link2 className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
@@ -652,7 +652,7 @@ export function KnowledgeManager({ initialEntries, userRole }: KnowledgeManagerP
                   <div className="rounded-md border bg-popover shadow-md z-10">
                     {matches.map((e) => (
                       <button key={e.id} type="button"
-                        className="w-full text-left px-3 py-2 text-sm hover:bg-accent flex items-center gap-2"
+                        className="w-full text-start px-3 py-2 text-sm hover:bg-accent flex items-center gap-2"
                         onMouseDown={(ev) => { ev.preventDefault(); insertWikilink(e.title); }}
                       >
                         <Link2 className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
@@ -725,7 +725,7 @@ export function KnowledgeManager({ initialEntries, userRole }: KnowledgeManagerP
                     disabled={uploading}
                     onClick={() => fileInputRef.current?.click()}
                   >
-                    <Upload className="h-3.5 w-3.5 mr-1.5" />
+                    <Upload className="h-3.5 w-3.5 me-1.5" />
                     {uploading ? t("knowledge_uploading") : t("knowledge_upload")}
                   </Button>
                   <input
