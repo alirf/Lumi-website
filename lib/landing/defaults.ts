@@ -6,7 +6,7 @@
 // and keeps tests/public/visual.spec.ts green without a new baseline.
 //
 // The copy is read from messages/{fa,en,de}.json (namespace `landing`), which is
-// where it already lived, and materialized into *literal* {de,en} values rather
+// where it already lived, and materialized into *literal* {fa,en,de} values rather
 // than i18n keys — otherwise every renderer would need a second code path for
 // "default" blocks. Once the editor writes real rows, these are never consulted
 // again; the i18n keys stay only as the source of this seed.
