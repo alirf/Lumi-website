@@ -1764,7 +1764,8 @@
     "attendance_nobody": "nobody on site",
     "attendance_saved": "Attendance hours saved",
     "attendance_save_failed": "Could not save",
-    "attendance_invalid_row": "Invalid hours on {day} — the end must be after the start"
+    "attendance_invalid_row": "Invalid hours on {day} — the end must be after the start",
+    "planning_resource": "Resource / group"
   },
   "model_viewer": {
     "no_preview": "Preview not available",
