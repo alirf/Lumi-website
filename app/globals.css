@@ -7,9 +7,28 @@
 /* Use the bundled Arabic-script family consistently throughout the Persian UI,
    including components that explicitly request the Tailwind font-sans utility. */
 html[lang="fa"] {
-  --font-geist-sans: var(--font-noto-arabic), sans-serif;
-  font-family: var(--font-noto-arabic), sans-serif;
+  --font-geist-sans: var(--font-vazirmatn), sans-serif;
+  --font-sans: var(--font-vazirmatn), sans-serif;
+  font-family: var(--font-vazirmatn), sans-serif;
+  font-feature-settings: "ss01" 1;
 }
+
+/* Logical defaults keep shared controls aligned to the reading direction. */
+html[dir="rtl"] body { text-align: start; }
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select { text-align: start; }
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[type="password"],
+html[dir="rtl"] input[type="date"],
+html[dir="rtl"] input[type="time"] { direction: ltr; text-align: left; }
+[dir="rtl"] [data-slot="dialog-header"],
+[dir="rtl"] [data-slot="alert-dialog-header"] { text-align: right; }
+[dir="rtl"] [data-slot="table"] th,
+[dir="rtl"] [data-slot="table"] td { text-align: start; }
 
 @theme inline {
   --color-background: var(--background);
