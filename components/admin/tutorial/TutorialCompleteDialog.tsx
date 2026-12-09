@@ -64,7 +64,7 @@ export function TutorialCompleteDialog({ onFinish, onRestart }: Props) {
             style={{ backgroundColor: "var(--brand-accent)" }}
           >
             {t("complete.finish")}
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </Button>
         </DialogFooter>
       </DialogContent>
