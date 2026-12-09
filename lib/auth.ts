@@ -50,7 +50,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (user) {
         token.id = user.id;
         token.role = (user as { role?: string }).role;
-        token.locale = (user as { locale?: string }).locale ?? "de";
+        token.locale = (user as { locale?: string }).locale ?? "fa";
       }
       return token;
     },
