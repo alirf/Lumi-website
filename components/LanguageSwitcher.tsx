@@ -27,7 +27,7 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <div className="flex items-center gap-1 text-xs font-medium text-muted-foreground" aria-label={t("language")}>
+    <div role="group" className="flex items-center gap-1 text-xs font-medium text-muted-foreground" aria-label={t("language")}>
       {LANGUAGES.map((language, index) => (
         <span key={language.locale} className="flex items-center gap-1">
           {index > 0 && <span aria-hidden="true" className="opacity-40">|</span>}
