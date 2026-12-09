@@ -86,14 +86,14 @@ const L = {
   },
 } as const;
 
-function fmtMoney(cents: number, locale: "en"): string {
+function fmtMoney(cents: number, _locale: "en"): string {
   return new Intl.NumberFormat("en-GB", {
     style: "currency",
     currency: "EUR",
   }).format(cents / 100);
 }
 
-function fmtDate(iso: string | null | undefined, locale: "en"): string {
+function fmtDate(iso: string | null | undefined, _locale: "en"): string {
   if (!iso) return "";
   return new Date(iso).toLocaleDateString("en-GB", {
     day: "2-digit",
@@ -102,7 +102,7 @@ function fmtDate(iso: string | null | undefined, locale: "en"): string {
   });
 }
 
-function fmtQty(value: number, locale: "en"): string {
+function fmtQty(value: number, _locale: "en"): string {
   return new Intl.NumberFormat("en-GB", {
     maximumFractionDigits: 3,
   }).format(value);

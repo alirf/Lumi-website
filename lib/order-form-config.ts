@@ -51,7 +51,7 @@ function parseIntPositive(raw: string | undefined, fallback: number): number {
 
 export function buildOrderFormConfig(
   settings: Record<string, string>,
-  locale: Locale,
+  _locale: Locale,
   channel: IntakeChannel = "public",
 ): OrderFormConfig {
   // Persian order-form copy has no dedicated settings yet, so use the English fields.
