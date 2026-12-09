@@ -73,10 +73,11 @@ export function addDays(d: Date, n: number): Date {
   return x;
 }
 
-export function startOfWeek(d: Date): Date {
+export function startOfWeek(d: Date, weekStartsOn = 1): Date {
   const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  const wd = (x.getDay() + 6) % 7; // Mon=0 … Sun=6
-  return addDays(x, -wd);
+  const normalizedStart = ((weekStartsOn % 7) + 7) % 7;
+  const offset = (x.getDay() - normalizedStart + 7) % 7;
+  return addDays(x, -offset);
 }
 
 export function startOfMonth(d: Date): Date {
