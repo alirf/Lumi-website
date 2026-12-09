@@ -26,10 +26,6 @@ html[dir="rtl"] input[type="number"],
 html[dir="rtl"] input[type="password"],
 html[dir="rtl"] input[type="date"],
 html[dir="rtl"] input[type="time"] { direction: ltr; text-align: left; }
-[dir="rtl"] [data-slot="dialog-header"],
-[dir="rtl"] [data-slot="alert-dialog-header"] { text-align: right; }
-[dir="rtl"] [data-slot="table"] th,
-[dir="rtl"] [data-slot="table"] td { text-align: start; }
 
 @theme inline {
   --color-background: var(--background);
