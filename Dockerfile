@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-FROM node:20-alpine AS deps
+FROM node:22-alpine AS deps
 WORKDIR /app
 
 RUN apk add --no-cache openssl
@@ -16,7 +16,7 @@ RUN --mount=type=cache,target=/root/.npm npm ci --legacy-peer-deps \
     && sha256sum prisma/schema.prisma | cut -d ' ' -f 1 > node_modules/.prisma-schema.sha256
 
 # ─── builder ──────────────────────────────────────────────────────────────────
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 WORKDIR /app
 
 RUN apk add --no-cache openssl
@@ -35,7 +35,7 @@ RUN --mount=type=cache,id=lumi-next-cache,target=/app/.next/cache npm run build
 RUN node_modules/.bin/tsc --module commonjs --target ES2020 --esModuleInterop --skipLibCheck prisma/seed.ts
 
 # ─── runner ───────────────────────────────────────────────────────────────────
-FROM node:20-alpine AS runner
+FROM node:22-alpine AS runner
 WORKDIR /app
 
 RUN apk add --no-cache openssl
