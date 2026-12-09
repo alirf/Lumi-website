@@ -64,7 +64,7 @@ jobs:
           }
           NODE
 
-      - name: Run ESLint
+      - name: Run ESLint with compatibility rules
         run: npm run lint
 
       - name: Commit package manifests and lockfile
