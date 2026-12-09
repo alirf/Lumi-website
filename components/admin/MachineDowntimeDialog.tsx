@@ -288,7 +288,7 @@ export function MachineDowntimeDialog({
                       <span className="text-sm font-medium">
                         {job.shortCode ?? job.id.slice(0, 8)}
                         {running && (
-                          <span className="ml-2 text-xs text-destructive">
+                          <span className="ms-2 text-xs text-destructive">
                             {t("machine_reschedule_running")}
                           </span>
                         )}
