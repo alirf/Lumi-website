@@ -36,7 +36,7 @@ export function AddBlockBar() {
               type="button"
               disabled={(d.singleton && usedTypes.has(d.type)) || edit.busy}
               onClick={() => void edit.addBlock(d.type)}
-              className="w-full rounded px-2 py-1.5 text-left text-sm hover:bg-muted disabled:opacity-40 disabled:hover:bg-transparent"
+              className="w-full rounded px-2 py-1.5 text-start text-sm hover:bg-muted disabled:opacity-40 disabled:hover:bg-transparent"
             >
               {edit.labels[`block_${d.type}`] ?? d.type}
             </button>
