@@ -65,9 +65,9 @@ test("signs out and redirects to signin", async ({ seed, page }) => {
 test("password reset request always succeeds (no enumeration)", async ({ seed, page }) => {
   await page.goto("/portal/reset-password");
   await page.getByLabel("ایمیل").fill("irgendjemand@example.com");
-  await page.getByRole("button", { name: "Reset-Link senden" }).click();
+  await page.getByRole("button", { name: "ارسال پیوند بازنشانی" }).click();
 
   await expect(
-    page.getByText("Falls ein Konto mit")
+    page.getByText("اگر حسابی با ایمیل")
   ).toBeVisible();
 });
