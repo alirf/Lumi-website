@@ -220,7 +220,7 @@ export function InventoryManager({ filaments: initial, machines, userRole }: Inv
 
           {isAdmin && (
             <Button onClick={openAdd} size="sm">
-              <Plus className="h-4 w-4 mr-2" />
+              <Plus className="h-4 w-4 me-2" />
               {t("inventory_add")}
             </Button>
           )}
@@ -321,17 +321,17 @@ export function InventoryManager({ filaments: initial, machines, userRole }: Inv
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b bg-muted/50">
-              <th className="h-10 px-4 text-left font-medium text-muted-foreground w-10">Farbe</th>
-              <th className="h-10 px-4 text-left font-medium text-muted-foreground">Name</th>
-              <th className="h-10 px-4 text-left font-medium text-muted-foreground">Material</th>
-              <th className="h-10 px-4 text-left font-medium text-muted-foreground">Marke</th>
-              <th className="h-10 px-4 text-left font-medium text-muted-foreground">{t("inventory_available")}</th>
-              <th className="h-10 px-4 text-left font-medium text-muted-foreground">{t("inventory_reserved")}</th>
-              <th className="h-10 px-4 text-left font-medium text-muted-foreground">{t("inventory_in_stock")}</th>
-              <th className="h-10 px-4 text-left font-medium text-muted-foreground">{t("inventory_price_per_kg")}</th>
-              <th className="h-10 px-4 text-left font-medium text-muted-foreground">Aufträge</th>
-              <th className="h-10 px-4 text-left font-medium text-muted-foreground">Status</th>
-              {isAdmin && <th className="h-10 px-4 text-left font-medium text-muted-foreground w-20">Aktionen</th>}
+              <th className="h-10 px-4 text-start font-medium text-muted-foreground w-10">Farbe</th>
+              <th className="h-10 px-4 text-start font-medium text-muted-foreground">Name</th>
+              <th className="h-10 px-4 text-start font-medium text-muted-foreground">Material</th>
+              <th className="h-10 px-4 text-start font-medium text-muted-foreground">Marke</th>
+              <th className="h-10 px-4 text-start font-medium text-muted-foreground">{t("inventory_available")}</th>
+              <th className="h-10 px-4 text-start font-medium text-muted-foreground">{t("inventory_reserved")}</th>
+              <th className="h-10 px-4 text-start font-medium text-muted-foreground">{t("inventory_in_stock")}</th>
+              <th className="h-10 px-4 text-start font-medium text-muted-foreground">{t("inventory_price_per_kg")}</th>
+              <th className="h-10 px-4 text-start font-medium text-muted-foreground">Aufträge</th>
+              <th className="h-10 px-4 text-start font-medium text-muted-foreground">Status</th>
+              {isAdmin && <th className="h-10 px-4 text-start font-medium text-muted-foreground w-20">Aktionen</th>}
             </tr>
           </thead>
           <tbody>
@@ -521,9 +521,9 @@ export function InventoryManager({ filaments: initial, machines, userRole }: Inv
                   value={form.pricePerKg}
                   onChange={(e) => setForm((p) => ({ ...p, pricePerKg: e.target.value }))}
                   placeholder="z.B. 24.99"
-                  className="pr-12"
+                  className="pe-12"
                 />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">€/kg</span>
+                <span className="absolute end-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">€/kg</span>
               </div>
               <p className="text-xs text-muted-foreground">{t("inventory_no_price_warning_hint")}</p>
             </div>
