@@ -130,7 +130,8 @@
     "help": "Hilfe",
     "start_tutorial": "Tutorial starten",
     "feedback": "Feedback",
-    "navigation": "Admin-Navigation"
+    "navigation": "Admin-Navigation",
+    "public_navigation": "Hauptnavigation"
   },
   "wiki": {
     "title": "Bedienungs-Wiki",
