@@ -4,14 +4,24 @@ export async function getRecipientLocale(email: string): Promise<string> {
   const user = await prisma.user.findUnique({ where: { email }, select: { locale: true } });
   if (user) return user.locale;
   const customer = await prisma.customer.findUnique({ where: { email }, select: { locale: true } });
-  return customer?.locale ?? "de";
+  return customer?.locale ?? "fa";
 }
 
-export function localeSuffix(locale: string): "_de" | "_en" {
-  return locale === "en" ? "_en" : "_de";
+export function localeSuffix(locale: string): "_de" | "_en" | "_fa" {
+  return locale === "en" ? "_en" : locale === "fa" ? "_fa" : "_de";
 }
 
 const EMAIL_WRAPPERS = {
+  fa: {
+    greeting: (name: string) => `سلام ${name}،`,
+    closing: "با احترام",
+    trackLink: "پیگیری سفارش",
+    resetLink: "بازنشانی گذرواژه",
+    surveyLink: "ثبت بازخورد",
+    approvalLink: "تأیید سفارش",
+    verifyLink: "تأیید نشانی ایمیل",
+    inviteLink: "ایجاد حساب کاربری",
+  },
   de: {
     greeting: (name: string) => `Hallo ${name},`,
     closing: "Mit freundlichen Grüßen",
@@ -35,5 +45,5 @@ const EMAIL_WRAPPERS = {
 } as const;
 
 export function getEmailWrappers(locale: string) {
-  return EMAIL_WRAPPERS[locale === "en" ? "en" : "de"];
+  return EMAIL_WRAPPERS[locale === "en" ? "en" : locale === "fa" ? "fa" : "de"];
 }
