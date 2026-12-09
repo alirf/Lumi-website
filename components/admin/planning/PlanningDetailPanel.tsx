@@ -117,7 +117,7 @@ export function PlanningDetailPanel({ entry, today, onClose }: Props) {
               {e.orderId ? (
                 <Button asChild className="w-full">
                   <Link href={`/admin/orders/${e.orderId}`}>
-                    {t("planning_open_order")} <ChevronRight className="h-4 w-4" />
+                    {t("planning_open_order")} <ChevronRight className="h-4 w-4 rtl:rotate-180" />
                   </Link>
                 </Button>
               ) : (
